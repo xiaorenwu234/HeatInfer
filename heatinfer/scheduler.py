@@ -457,13 +457,14 @@ class FastLoop:
     """设备端百毫秒快环抢占：getevent 触摸 + /proc/stat + gpubusy 高载兖底。
     仲裁 max(thermal, fg) 原子写入 .ctl，租约 5s，死亡后 PowerServe 自动暂停。"""
 
-    def __init__(self, device, ctl_path, thermal_path, max_ms, touch_window_ms=2000, poll_ms=100):
+    def __init__(self, device, ctl_path, thermal_path, max_ms, touch_window_ms=2000, poll_ms=100, gears=None):
         self.device = device
         self.ctl_path = ctl_path
         self.thermal_path = thermal_path
         self.max_ms = max_ms
         self.touch_window_ms = touch_window_ms
         self.poll_ms = poll_ms
+        self.gears_csv = ",".join(str(g) for g in (gears or [0, 5, 10, 20, 40, 80]))
         self.process = None
         self.remote_script = f"{device.REMOTE_DIR}/fast_pace.sh"
         self.log_path = f"{ctl_path}.fast.log"
@@ -471,7 +472,7 @@ class FastLoop:
     def start(self):
         self.device.write_file(str(HERE / "fast_pace.sh"), self.remote_script)
         cmd = (f"sh {self.remote_script} {self.ctl_path} {self.thermal_path} "
-               f"{self.max_ms} {self.touch_window_ms} {self.poll_ms}")
+               f"{self.max_ms} {self.touch_window_ms} {self.poll_ms} {self.gears_csv}")
         self.process = subprocess.Popen([self.device.ADB, "-s", self.device.SERIAL, "shell", cmd],
                                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
@@ -553,7 +554,8 @@ def run_experiment(args):
     fast_loop = None
     if paced and args.fast_loop:
         max_ms = gear_table[-1][0] if gear_table else (args.npu_fixed_ms or 80)
-        fast_loop = FastLoop(device, paced_job.path, paced_job.thermal_path, max_ms)
+        gears_list = [g for g, _ in gear_table] if gear_table else None
+        fast_loop = FastLoop(device, paced_job.path, paced_job.thermal_path, max_ms, gears=gears_list)
     if paced:
         shell(device, f"test -x {PACED_BINARY} && test -r {QNN_ROOT}/qnn_libs/libQnnHtp.so")
     ema = TotalPowerEMA()

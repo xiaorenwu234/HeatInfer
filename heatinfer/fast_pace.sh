@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # HeatInfer 设备端百毫秒快环抢占
-# 用法: sh fast_pace.sh <ctl_file> <thermal_file> <max_sleep_ms> [touch_window_ms] [poll_ms]
+# 用法: sh fast_pace.sh <ctl_file> <thermal_file> <max_sleep_ms> [touch_window_ms] [poll_ms] [gears_csv]
 #
 # 双源前台触发器:
 #   1. 触摸零延迟 (getevent): 触屏瞬间拉到 max_sleep, 松手后 touch_window 内保持
@@ -16,6 +16,7 @@ THERMAL="$2"
 MAX_MS="${3:-80}"
 TOUCH_WINDOW_MS="${4:-2000}"
 POLL_MS="${5:-100}"
+GEARS_CSV="${6:-0,5,10,20,40,80}"
 MID_MS=$((MAX_MS / 2))
 LEASE_MS=5000
 CPU_HIGH_PCT=60
@@ -40,6 +41,18 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
+# --- 挡位量化: 向上取整到最近标定挡 (保证不低于意图限流) ---
+quantize() {
+    local val=$1 best=$MAX_MS g
+    local IFS=','
+    for g in $GEARS_CSV; do
+        if [ "$g" -ge "$val" ] && [ "$g" -lt "$best" ]; then
+            best=$g
+        fi
+    done
+    echo $best
+}
+
 # --- CPU 差分初始化 ---
 read_cpu() {
     awk '/^cpu /{idle=$5+$6; total=0; for(i=2;i<=NF;i++) total+=$i; print total, idle}' /proc/stat
@@ -62,9 +75,15 @@ echo "$(awk '{printf "%.0f", $1*1000}' /proc/uptime) START max=$MAX_MS window=$T
 while :; do
     now_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
 
-    # 读慢环热挡位
+    # 读慢环热挡位 + 租约校验
     thermal_ms=$(awk '{print $1}' "$THERMAL" 2>/dev/null || echo "$MAX_MS")
     thermal_ms=${thermal_ms:-$MAX_MS}
+    thermal_deadline=$(awk '{print $2}' "$THERMAL" 2>/dev/null || echo 0)
+    thermal_deadline=${thermal_deadline:-0}
+    # 慢环租约过期 (12s) → 视为失效, 用最大挡保底
+    if [ "$thermal_deadline" -gt 0 ] && [ "$now_ms" -gt "$thermal_deadline" ]; then
+        thermal_ms=$MAX_MS
+    fi
 
     # 合作停载透传
     if [ "$thermal_ms" = "-2" ]; then
@@ -95,7 +114,7 @@ while :; do
             recover_start=0
             fg_ms=0
         else
-            fg_ms=$((MAX_MS * (TOUCH_WINDOW_MS - elapsed) / TOUCH_WINDOW_MS))
+            fg_ms=$(quantize $((MAX_MS * (TOUCH_WINDOW_MS - elapsed) / TOUCH_WINDOW_MS)))
         fi
     fi
 
