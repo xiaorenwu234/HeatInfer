@@ -80,9 +80,10 @@ while :; do
     thermal_ms=${thermal_ms:-$MAX_MS}
     thermal_deadline=$(awk '{print $2}' "$THERMAL" 2>/dev/null || echo 0)
     thermal_deadline=${thermal_deadline:-0}
-    # 慢环租约过期 (12s) → 视为失效, 用最大挡保底
+    # 慢环租约过期 (12s) → 视为失效, 安全失效进入暂停 -1 (停止推理),
+    # 不回退 MAX_MS (那会在慢环死亡时反而全速加热)。
     if [ "$thermal_deadline" -gt 0 ] && [ "$now_ms" -gt "$thermal_deadline" ]; then
-        thermal_ms=$MAX_MS
+        thermal_ms=-1
     fi
 
     # 合作停载透传
@@ -134,7 +135,7 @@ while :; do
     # 高载且非触摸恢复期 → 压至 mid 挡 (仅 CPU, 不读 gpubusy)
     if [ "$fg_ms" -eq 0 ] && [ "$recovering" = "0" ]; then
         if [ "$cpu_pct" -gt "$CPU_HIGH_PCT" ]; then
-            fg_ms=$MID_MS
+            fg_ms=$(quantize "$MID_MS")
         fi
     fi
 

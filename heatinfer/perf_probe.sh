@@ -29,7 +29,7 @@ CF0=/sys/devices/system/cpu/cpu0/cpufreq
 CF4=/sys/devices/system/cpu/cpu4/cpufreq
 CF7=/sys/devices/system/cpu/cpu7/cpufreq
 
-echo "uptime,quiet,skin,cpuss_max,cpu0_cap,cpu4_cap,cpu7_cap,cpu7_cur,cpu7_hw" > "$OUT"
+echo "uptime,quiet,skin,cpuss_max,cpu0_cap,cpu4_cap,cpu7_cap,cpu7_cur,cpu7_hw,cpu4_hw" > "$OUT"
 touch "$RUNFLAG"
 echo $$ > /data/local/tmp/heatinfer.perf.pid
 
@@ -46,6 +46,7 @@ while [ -f "$RUNFLAG" ]; do
   CAP7=$(cat $CF7/scaling_max_freq 2>/dev/null)
   CUR7=$(cat $CF7/scaling_cur_freq 2>/dev/null)
   HW7=$(cat $CF7/cpuinfo_max_freq 2>/dev/null)
-  echo "$UP,$QU,$SK,$CMAX,$CAP0,$CAP4,$CAP7,$CUR7,$HW7" >> "$OUT"
+  HW4=$(cat $CF4/cpuinfo_max_freq 2>/dev/null)
+  echo "$UP,$QU,$SK,$CMAX,$CAP0,$CAP4,$CAP7,$CUR7,$HW7,$HW4" >> "$OUT"
   sleep "$IV"
 done
