@@ -16,10 +16,18 @@
 两种评测口径 (对应评审 §6 的两类验证任务):
   (a) 给定实测温度轨迹, 隔离 cap 模型质量 (sensor_T 直接实测) —— 只证明
       "温度→性能映射" 准确, 不等价于提前预测能力;
-  (b) 端到端: 仅用当前状态+动作经 RC 预测温度 → 状态机, 每 horizon 报告
-      温度 RMSE / cap RMSE / 限频事件 P/R/F1 / 首次限频时刻误差;
-      并按 horizon 标定峰值残差 e_H = max_[0,H] 实测 - max_[0,H] 预测
-      (写回 peak_residual_std_C, 不同 horizon 残差不可混用)。
+  (b) 端到端 (已知动作序列口径): 仅用 i 时刻状态 + 按 phases 重放的真实
+      未来动作序列 (启停/冷却段功率切换, estimate_sequence) 经 RC 预测
+      温度 → 状态机。旧版整条轨迹恒定功率假设会把交替 off/冷却段当满速
+      推理, 系统性高估降频事件 (评审 §3)。每 horizon 报告温度 RMSE /
+      cap RMSE / 限频事件 P/R/F1; 并按 horizon 标定峰值残差
+      e_H = max_[0,H] 实测 - max_[0,H] 预测 (写回 peak_residual_std_C)。
+      在线规划口径 (C, 当前状态+在线决策) 需接入调度器后另验。
+
+时间对齐: 采样实际间隔非严格 1s (探针每轮多次文件访问后才 sleep),
+load_traj 按设备 uptime 插值到均匀 1s 网格, i+h 即真实 h 秒 (评审 §9.1)。
+热状态初始化: GPU 热点优先用实测 gpuss (新探针采集), 旧轨迹缺列时回退
+skin 并在报告标注; 前台功率 pc/pg 为固定近似 (旧轨迹无功率采集), 同样标注。
 
 指标: 未来 5/15/30/60s cap RMSE; 限频事件 Precision/Recall/F1; 限频/恢复时刻误差;
       动作排序 (反事实增量)。
@@ -51,6 +59,8 @@ ACTION_LAG_S = 15.0
 
 # ---------------- 数据加载 ----------------
 def load_traj(csv_path, phases_path):
+    """加载轨迹并按设备 uptime 插值到均匀 1s 网格: 探针实际采样间隔
+    非严格 1s, 按行号偏移 i+h 会混入时间错位 (评审 §9.1)。"""
     with open(phases_path) as f:
         meta = json.load(f)
     phases = meta["phases"]
@@ -59,7 +69,15 @@ def load_traj(csv_path, phases_path):
     start = min(p["start"] for p in phases)
     end = max(p["end"] for p in phases)
     mask = (t >= start) & (t <= end)
-    return d, mask, meta
+    t0, t1 = float(t[mask][0]), float(t[mask][-1])
+    grid = np.arange(np.ceil(t0), np.floor(t1) + 1e-9, 1.0)
+    src = t[mask]
+    dr = {"uptime": grid}
+    for k, v in d.items():
+        if k == "uptime" or not np.issubdtype(np.asarray(v).dtype, np.number):
+            continue
+        dr[k] = np.interp(grid, src, np.asarray(v, dtype=float)[mask])
+    return dr, np.ones(len(grid), dtype=bool), meta
 
 
 def discover_test_trajs(pattern):
@@ -167,7 +185,41 @@ def eval_model_a(name, cap_model, model_levels, sensor_T, meas_cap, t, levels):
             "recovery_event": event_prf(pu, mu)}
 
 
-# ---------------- 口径 b: RC 预测温度完整管线 ----------------
+# ---------------- 口径 b: RC 预测温度完整管线 (已知动作序列重放) ----------------
+def phase_gear(p, meta):
+    """phase → 挡位 (sleep_ms 口径, -1=暂停): 加热/on 段按负载类型,
+    off/cool 段一律暂停 (NPU 0W)。"""
+    name = p["name"]
+    kind = meta.get("kind", "npu_max")
+    if name.startswith("off_") or name in ("cool", "pre_cool"):
+        return -1
+    if kind == "paced":
+        return int(meta.get("params", {}).get("sleep_ms", 0))
+    if kind == "cpu_load":
+        return -1  # 非推理负载: NPU 暂停, 入热走前台 pc
+    return 0  # npu_max heat / alternating on_r → 满速
+
+
+def actions_in_window(meta, t0, horizon):
+    """按真实 phases 构造 [t0, t0+horizon] 的已知动作序列 [(挡位, 秒), ...]。
+    窗口起点在 phase 中间时从中间截断; 超出末 phase 的剩余时间按暂停。"""
+    acts = []
+    cursor = t0
+    for p in sorted(meta.get("phases", []), key=lambda x: x["start"]):
+        s, e = max(p["start"], t0), min(p["end"], t0 + horizon)
+        if e <= cursor:
+            continue
+        if s > cursor:
+            acts.append((-1, s - cursor))  # phase 间隙按暂停
+        acts.append((phase_gear(p, meta), e - max(s, cursor)))
+        cursor = e
+        if cursor >= t0 + horizon:
+            break
+    if cursor < t0 + horizon:
+        acts.append((-1, t0 + horizon - cursor))
+    return acts
+
+
 def npu_w_for_kind(meta, gear_w):
     kind = meta.get("kind", "npu_max")
     params = meta.get("params", {})
@@ -196,7 +248,8 @@ def power_elapsed_at(meta, ti):
 
 def eval_model_b(predictor, sch, d, mask, meas_cap, levels, meta, gear_w,
                  pc=1.0, pg=0.5, stride=10):
-    """口径 b 端到端: 仅用 i 时刻状态+动作经 RC 预测未来温度 → 状态机。
+    """口径 b 端到端 (已知动作序列): 仅用 i 时刻状态 + 按 phases 重放的真实
+    未来动作序列 (启停/冷却功率切换) 经 RC 预测温度 → 状态机。
     每 horizon: cap RMSE / 温度 RMSE / 降频事件 P/R/F1 (窗口内匹配);
     峰值残差 e_H = max_[0,H] 实测 quiet - max_[0,H] 预测 quiet (按 horizon
     分别标定, 供 throttle_probability 的 sigma)。raw 残差/事件计数返回供
@@ -205,9 +258,11 @@ def eval_model_b(predictor, sch, d, mask, meas_cap, levels, meta, gear_w,
     quiet = d["quiet"][mask]
     skin = d["skin"][mask]
     cpuss = d["cpuss_max"][mask]
+    # GPU 热点: 新探针采集 gpuss 时用实测; 旧轨迹缺列回退 skin (标注)。
+    has_gpuss = "gpuss" in d and np.all(np.isfinite(d["gpuss"][mask]))
+    gpuss = d["gpuss"][mask] if has_gpuss else skin
     mc = meas_cap
     N = len(t)
-    npu_w = npu_w_for_kind(meta, gear_w)
     if meta.get("kind") == "cpu_load":
         pc = 6.0  # CPU busy-loop 前台等效入热
     theta = sch.theta
@@ -221,13 +276,17 @@ def eval_model_b(predictor, sch, d, mask, meas_cap, levels, meta, gear_w,
               for h in HORIZONS}
     temp_resid = []
     for i in range(0, N - max_h, stride):
-        state = (float(cpuss[i]), float(skin[i]), float(quiet[i]))
-        t2, _ = predictor._t2_path(sch, state, pc, pg, npu_w, theta, max_h, 1.0)
-        # 耦合演化: 无 sensor_dyn 时与旧 sensor_from_t2+状态机逐点等价;
-        # 有动力学时 quiet 修正与预测 cap 定点迭代 (见 perf_headroom)。
-        # 功率/时长门控: 交替短 on 段/低挡下关闭 (未标定条件)。
-        sensor, caps, _ = predictor._sensor_cap_path(
-            t2, mc[i], npu_w=npu_w, power_elapsed_s=power_elapsed_at(meta, t[i]))
+        state = (float(cpuss[i]), float(gpuss[i]), float(quiet[i]))
+        # 已知动作序列重放: 未来功率按真实 phases 切换 (旧版恒定功率假设
+        # 把交替 off/冷却段当满速推理, 系统性高估降频 —— 评审 §3)。
+        acts = actions_in_window(meta, float(t[i]), float(max_h))
+        m = predictor.estimate_sequence(
+            sch, state, pc, pg, theta, acts, horizon=float(max_h), dt=1.0,
+            init_cap=float(mc[i]), gear_w=gear_w, recovery_horizon=0.0,
+            power_elapsed_s=power_elapsed_at(meta, t[i]))
+        caps = np.asarray(m["cap_path"])
+        sensor = np.asarray(m["sensor_path"])
+        t2 = np.asarray(m["t2_path"])
         pred_idx = assign_level(caps, lv)
         for h in HORIZONS:
             errs[h].append((caps[h] - mc[i + h]) ** 2)
@@ -240,11 +299,11 @@ def eval_model_b(predictor, sch, d, mask, meas_cap, levels, meta, gear_w,
             # 端到端事件级: 预测窗口 [i, i+h] 内降档 vs 实测同窗口降档
             pd, _ = detect_events(pred_idx[:h + 1], t[i:i + h + 1])
             md, _ = detect_events(meas_idx[i:i + h + 1], t[i:i + h + 1])
-            m, merrs, _ = match_events(pd, md)
+            m_ev, merrs, _ = match_events(pd, md)
             ev = events[h]
             ev["n_pred"] += len(pd)
             ev["n_meas"] += len(md)
-            ev["n_matched"] += m
+            ev["n_matched"] += m_ev
             ev["errs"].extend(merrs)
         # 兼容旧口径: 60s 端点单点残差 (与峰值残差分开记录, 不混用)
         temp_resid.append(float(t2[max_h]) - float(quiet[i + max_h]))
@@ -270,7 +329,10 @@ def eval_model_b(predictor, sch, d, mask, meas_cap, levels, meta, gear_w,
             "temp_rmse_by_horizon_C": trmse,
             "throttle_event_by_horizon": ev_sum,
             "temp_residual_std_C": round(resid_std, 4) if resid_std is not None else None,
-            "n_eval": len(temp_resid), "npu_w": round(npu_w, 3)}, \
+            "n_eval": len(temp_resid),
+            "protocol": "known_action_sequence",
+            "gpu_hotspot_source": "gpuss" if has_gpuss else "skin_fallback",
+            "fg_power": {"pc": pc, "pg": pg, "source": "fixed_approx"}}, \
         {"peak_resid": peak_resid, "events": events}
 
 

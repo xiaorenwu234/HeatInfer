@@ -6,9 +6,14 @@
 不用全局均值; exit<=entry 不变量; 方向门控防同拍振荡; reset(cap_pct) 在线 re-sync。
 
 第二轮评审 (b963471) bug 复现项: 限频概率用初始档 (§4); init_cap 首点不被
-覆盖 (§10); dt 网格 floor 不外溢 (§10); selected_model=Step 接通 (§10);
+覆盖 (§10); dt 网格含末端点 (§10); selected_model=Step 接通 (§10);
 按 horizon 取峰值残差 sigma (§5); estimate_sequence 叠加与评审 §8 表吻合;
 R(a) 动作后暂停恢复 (§9)。
+
+第三轮评审 (423b1de) bug 复现项 (完整正式参数, 不排除未辨识顶档):
+未知 entry 不锁死状态机 (§4); 未知阈值≠零风险 (§4); estimate 与
+estimate_sequence 恒定单动作逐位一致 (§5); 暂停/交替序列不施加满功率
+dyn (§5); lead 梯度 dt 不变性 (§6.1); 概率时间单调性 (§7)。
 
 用法: python3 test_perf_headroom.py            # 测主仓 heatinfer/perf_headroom.py
       python3 test_perf_headroom.py <dir>      # 测指定目录 (如 HeatInferCore/heatinfer)
@@ -138,10 +143,11 @@ if os.path.exists(DP_PATH) and os.path.exists(GEARS_PATH):
                      horizon=15., init_cap=58.72)
     check("estimate 首点保持 58.72", m["cap_path"][0], 58.72)
 
-    print("== §10 dt 网格 floor 对齐 (horizon=15, dt=2) ==")
+    print("== §10 dt 网格含末端点 (horizon=15, dt=2) ==")
     _, tg = EST._t2_path(SCH, STATE, 2., 1., 5.0, THETA, 15.0, 2.0)
     check("网格末点 <= horizon", float(tg[-1]) <= 15.0, True)
-    check("网格末点 = 14", float(tg[-1]), 14.0)
+    check("网格末点 = 15 (非整除保留真实末端)", float(tg[-1]), 15.0)
+    check("网格不外溢 (16 不在网格)", 16.0 in tg.tolist(), False)
 
     print("== §10 selected_model=Quiet-Step 接通 ==")
     p2 = dict(PARAMS)
@@ -264,6 +270,98 @@ if os.path.exists(DP_PATH) and os.path.exists(GEARS_PATH):
         check("耦合演化首点保持实测档", float(capc[0]), 58.72)
     else:
         print("  [SKIP] params 无 sensor_dyn (未标定)")
+
+    # ---- 第三轮评审复现项: 完整正式参数 (含未辨识 entry/exit 顶档) ----
+    FULL = ph.load_params(os.path.join(RESULTS, "perf_headroom_params.json"))
+    FQUIET = FULL["models"]["quiet"]["levels"]
+    EF = ph.CpuPerformanceCeilingPredictor(FULL)
+
+    print("== §4 完整参数: 未知 entry 不锁死状态机 ==")
+    hf = ph.ThermalHysteresis(FQUIET).reset(sensor_T=30.0)
+    caps_f = [hf.step(x) for x in (37.0, 38.2, 41.5, 46.5, 49.0)]
+    check("38.2°C 越过未知 entry 档到 58.72", caps_f[1], 58.72)
+    check("41.5°C 降到 51.74", caps_f[2], 51.74)
+    check("46.5°C 降到 44.77", caps_f[3], 44.77)
+    check("49°C 保持最深档", caps_f[4], 44.77)
+    check("被越过未知档记入不确定集", 1 in hf.uncertainty(), True)
+    mf = EF.estimate(SCH, (60., 55., 40.8), 2., 1., GW[0], THETA,
+                     horizon=15., init_cap=None)
+    check("无 init_cap 全速 15s 会降档 (旧版锁死 69.77)",
+          mf["min_cap"] < 69.0, True)
+    check("无 init_cap 标记初始不确定", mf["init_uncertain"], True)
+    mf2 = EF.estimate(SCH, (60., 55., 40.8), 2., 1., GW[0], THETA,
+                      horizon=15., init_cap=69.77)
+    check("init_cap=顶档 同样会降档", mf2["min_cap"] < 69.0, True)
+
+    print("== §4 未知阈值≠零风险 ==")
+    top_idx = next(k for k, r in enumerate(EF.levels) if r.get("entry_C") is None)
+    nxt, skipped = EF._next_entry(top_idx)
+    check("顶档之下找到更深已知阈值", nxt is not None, True)
+    check("标记越过未辨识档", skipped, True)
+    mtop = EF.estimate(SCH, (60., 55., 40.8), 2., 1., GW[0], THETA,
+                       horizon=15., init_cap=EF.levels[top_idx]["cap_pct"])
+    check("顶档起步风险非零 (旧版 0%)", mtop["throttle_probability"] > 0.0, True)
+    check("风险不确定标记输出", mtop["throttle_risk_uncertain"], True)
+
+    print("== §5 estimate 与 estimate_sequence 恒定单动作一致 ==")
+    for ms in (0, 10, 40, 80):
+        ma = EF.estimate(SCH, STATE, 2., 1., GW[ms], THETA,
+                         horizon=60., init_cap=58.72)
+        mb = EF.estimate_sequence(SCH, STATE, 2., 1., THETA, [(ms, 60)],
+                                  horizon=60., init_cap=58.72, gear_w=GW)
+        approx(f"{ms}ms 末温一致", mb["t2_path"][-1], ma["t2_path"][-1], tol=1e-6)
+        check(f"{ms}ms min_cap 一致", mb["min_cap"], ma["min_cap"])
+        check(f"{ms}ms TTT 一致", mb["time_to_throttle"], ma["time_to_throttle"])
+        approx(f"{ms}ms 概率一致", mb["throttle_probability"],
+               ma["throttle_probability"], tol=1e-6)
+
+    print("== §5 暂停/交替序列不施加满功率 dyn ==")
+    mp_seq = EF.estimate_sequence(SCH, STATE, 2., 1., THETA, [(-1, 60)],
+                                  horizon=60., init_cap=58.72, gear_w=GW)
+    mp_single = EF.estimate(SCH, STATE, 2., 1., 0.0, THETA,
+                            horizon=60., init_cap=58.72)
+    check("全程暂停序列 = 暂停单动作", mp_seq["min_cap"], mp_single["min_cap"])
+    approx("全程暂停末温一致", mp_seq["t2_path"][-1], mp_single["t2_path"][-1], tol=1e-6)
+    if EF.dyn_gain > 0 and EF.dyn_calibrated_w > 0:
+        # 交替序列窗内含暂停 (w=0) → 最低功率门控关闭 dyn, 传感器路径应与
+        # lead-only 预测器逐位一致 (均值门控会漏放: 30on/30off 均值 0.5
+        # 满功率仍过 0.25 门控, 旧版缺省更是全程满功率 dyn)。
+        EF_leadonly = ph.CpuPerformanceCeilingPredictor(FULL)
+        EF_leadonly.dyn_gain = 0.0
+        acts = [(0, 30), (-1, 30)]
+        m_alt = EF.estimate_sequence(SCH, STATE, 2., 1., THETA, acts,
+                                     horizon=60., init_cap=58.72, gear_w=GW)
+        m_lo = EF_leadonly.estimate_sequence(SCH, STATE, 2., 1., THETA, acts,
+                                             horizon=60., init_cap=58.72, gear_w=GW)
+        check("交替序列 sensor 路径 = lead-only (dyn 未被误施加)",
+              np.allclose(m_alt["sensor_path"], m_lo["sensor_path"]), True)
+        check("窗内最低功率 0 → dyn 关闭", EF._dyn_enabled(npu_w=0.0), False)
+
+    print("== §6.1 lead 梯度 dt 不变性 ==")
+    el2 = ph.CpuPerformanceCeilingPredictor(FULL)
+    el2.dyn_gain = 0.0
+    peaks = {}
+    for dt in (0.5, 1.0, 2.0):
+        mm = el2.estimate(SCH, STATE, 2., 1., GW[10], THETA,
+                          horizon=15., dt=dt, init_cap=58.72)
+        peaks[dt] = max(mm["sensor_path"])
+    approx("peak(dt=0.5)≈peak(dt=1)", peaks[0.5], peaks[1.0], tol=0.02)
+    approx("peak(dt=2)≈peak(dt=1)", peaks[2.0], peaks[1.0], tol=0.02)
+    _, tg2 = el2._t2_path(SCH, STATE, 2., 1., GW[10], THETA, 15.0, 2.0)
+    check("非整除网格含末端 15", float(tg2[-1]), 15.0)
+
+    print("== §7 限频概率时间单调性 ==")
+    em = ph.CpuPerformanceCeilingPredictor(FULL)
+    em.set_peak_residual_std({"5": 0.0558, "15": 0.2368, "30": 0.5377, "60": 1.4849})
+    ps = [em.estimate(SCH, STATE, 2., 1., GW[0], THETA,
+                      horizon=float(hh), init_cap=58.72)["throttle_probability"]
+          for hh in (5, 15, 30, 60)]
+    check("P(τ≤5)≤P(τ≤15)≤P(τ≤30)≤P(τ≤60)",
+          all(ps[i] <= ps[i + 1] + 1e-9 for i in range(3)), True)
+    ps10 = [em.estimate(SCH, STATE, 2., 1., GW[10], THETA,
+                        horizon=float(hh), init_cap=58.72)["throttle_probability"]
+            for hh in (5, 15, 30, 60)]
+    check("10ms 挡同样单调", all(ps10[i] <= ps10[i + 1] + 1e-9 for i in range(3)), True)
 else:
     print("== 跳过 scheduler 相关复现项 (缺 dual_params/gears) ==")
 

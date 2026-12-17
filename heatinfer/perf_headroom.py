@@ -55,6 +55,8 @@ npu_w >= power_gate_frac*calibrated_npu_w 且持续高功率时长
 power_elapsed_s >= min_elapsed_s 时启用 (调用方未提供功率上下文时
 按持续满功率处理, 与 estimate 语义一致); 门控分数以下 (极低挡/pure CPU)
 与交替短 on 段未标定, 施加增益会误抑制升温推迟降档。
+estimate_sequence 的功率上下文由窗内最低功率导出 (不再是缺省满功率):
+恒定单动作与 estimate 逐位一致, 全程暂停/交替序列不施加满功率修正。
 lead 仅满速持续加热扫描 (npu_max) 标定 (低挡/交替混入会拉漂 lead)。
 阈值/包络标定只用满速持续加热轨迹: 厂商降档 entry 受升温速率影响,
 低挡冷启动慢扫参与中位数合并会拉漂 entry 破坏事件匹配。
@@ -157,7 +159,11 @@ class ThermalHysteresis:
 
     未辨识 exit (null): 回退用该档 entry 作对称边界 (无迟滞), 并标记 uncertain;
     禁止用其它档退出温度的全局均值填补 (那会使 exit>entry 导致进入即退出)。
-    不变量 exit<=entry 由构造保证。"""
+    不变量 exit<=entry 由构造保证。
+
+    未辨识 entry (null, 如冷启动偶现的更高 OPP 档): 升温扫描越过该档直达
+    温度可确认的最深已知档 (不得把未知阈值当 +inf 锁死状态机), 被越过档
+    记入不确定集; 降温仍单步逐级恢复。"""
 
     def __init__(self, levels):
         self.levels = sorted(levels, key=lambda r: r["cap_pct"], reverse=True)
@@ -167,6 +173,7 @@ class ThermalHysteresis:
         self._exit = [r.get("exit_C") for r in self.levels]
         self._last_T = None
         self._uncertain = False
+        self._skipped_unknown = set()
 
     def reset(self, sensor_T=None, cap_pct=None):
         """按实测 cap 重新校正状态 (在线 re-sync), 或按初温设定起始档。
@@ -174,6 +181,7 @@ class ThermalHysteresis:
         基准 (首点不转移, 保证实测初档不被模型首拍覆盖)。"""
         self._last_T = None
         self._uncertain = False
+        self._skipped_unknown = set()
         if cap_pct is not None:
             caps = np.array([r["cap_pct"] for r in self.levels])
             self.idx = int(np.argmin(np.abs(caps - cap_pct)))
@@ -206,8 +214,21 @@ class ThermalHysteresis:
         T = float(sensor_T)
         heating = True if self._last_T is None else T >= self._last_T
         if heating:
-            while self.idx + 1 < self.n and T >= self._entry_of(self.idx + 1):
-                self.idx += 1
+            # 升温: 扫描更深已知 entry, 越过未辨识 entry 的中间档 (未知阈值
+            # 不等于不可跨越, 否则顶档 entry=null 会锁死整条降档链),
+            # 直达温度可确认的最深档; 被越过档记入不确定集。
+            target = self.idx
+            for k in range(self.idx + 1, self.n):
+                e = self._entry[k]
+                if e is None:
+                    continue
+                if T >= e:
+                    target = k
+            if target > self.idx:
+                for k in range(self.idx + 1, target):
+                    if self._entry[k] is None:
+                        self._skipped_unknown.add(k)
+                self.idx = target
         else:
             # 降温单步升档, 逐级恢复不跳档。
             if self.idx > 0 and T < self._exit_of(self.idx):
@@ -222,8 +243,10 @@ class ThermalHysteresis:
         return self.idx
 
     def uncertainty(self):
-        """返回未辨识退出阈值的档索引列表 (这些档的升档转移用对称 fallback)。"""
-        return [k for k in range(1, self.n) if self._exit[k] is None]
+        """不确定档索引: 未辨识 exit (升档用对称 fallback) + 升温时被越过的
+        未辨识 entry 档 (实际转移可能早于模型确认的深档)。"""
+        ks = {k for k in range(1, self.n) if self._exit[k] is None}
+        return sorted(ks | self._skipped_unknown)
 
     @property
     def uncertain(self):
@@ -291,12 +314,13 @@ class CpuPerformanceCeilingPredictor:
             return float(self.peak_residual_std[ks])
         return self.residual_std
 
-    def sensor_from_t2(self, t2):
+    def sensor_from_t2(self, t2, dt=1.0):
         t2 = np.asarray(t2, dtype=float)
         s = self.t2_slope * t2 + self.t2_intercept
         if self.model_sensor == "quiet" and self.sensor_lead_s and t2.ndim and len(t2) > 1:
             # 超前校正: quiet 快响应, 用预测 T2 斜率补偿初始斜率失配。
-            s = s + self.sensor_lead_s * np.gradient(s)
+            # 梯度按真实时间单位 (dt 或实际时间网格), 否则改步长即改预测。
+            s = s + self.sensor_lead_s * np.gradient(s, dt)
         return s
 
     def _dyn_enabled(self, npu_w=None, power_elapsed_s=None):
@@ -321,17 +345,19 @@ class CpuPerformanceCeilingPredictor:
         入热下 quiet/T2 斜率比更小即饱和更深, g 随功率正比缩放,
         低挡标定轨迹参与拟合; 缺省 1.0=满功率口径);
         与 lead-only 路径按 w=clip((t-onset)/ramp,0,1) 混合 (短窗保持
-        lead 行为, 避免深档平台平均增益推迟独立轨迹短窗降档时刻)。"""
+        lead 行为, 避免深档平台平均增益推迟独立轨迹短窗降档时刻)。
+        dt 可为标量步长或实际时间网格 (非均匀末端间隔用真实坐标)。"""
         t2 = np.asarray(t2, dtype=float)
         cap_path = np.asarray(cap_path, dtype=float)
-        s_lead = self.sensor_from_t2(t2)
+        s_lead = self.sensor_from_t2(t2, dt)
         g = np.clip(self.dyn_gain * cap_path * float(power_frac), 0.05, 1.5)
         inc = g[1:] * np.diff(t2)
         s_dyn = t2[0] + np.concatenate([[0.0], np.cumsum(inc)])
         if self.sensor_lead_s and len(t2) > 1:
             gate = float(np.clip(cap_path[0] / self.dyn_gate_cap, 0.0, 1.0))
             s_dyn = s_dyn + self.sensor_lead_s * gate * np.gradient(t2, dt)
-        k = np.arange(len(t2), dtype=float) * float(dt)
+        k = np.asarray(dt, dtype=float) if np.ndim(dt) else \
+            np.arange(len(t2), dtype=float) * float(dt)
         w = np.clip((k - self.dyn_onset_s) / max(self.dyn_ramp_s, 1e-6), 0.0, 1.0)
         return s_lead + w * (s_dyn - s_lead)
 
@@ -343,10 +369,11 @@ class CpuPerformanceCeilingPredictor:
         逐轮用上一轮 cap 重算 sensor。初始档用实测 init_cap 锚定 (当前 cap
         决定当前 quiet 斜率, 是物理因果而非预测量; 不锚定会形成降档自强化
         滞后环)。npu_w/power_elapsed_s 缺省按持续满功率处理 (estimate 语义)。
+        dt 可为标量步长或实际时间网格 (非均匀末端用真实坐标算梯度)。
         返回 (sensor_path, cap_path, meta)。"""
         t2 = np.asarray(t2, dtype=float)
         if not self._dyn_enabled(npu_w, power_elapsed_s):
-            sensor = self.sensor_from_t2(t2)
+            sensor = self.sensor_from_t2(t2, dt)
             cap, meta = self._evolve(sensor, init_cap)
             return sensor, cap, meta
         cap = None
@@ -355,7 +382,7 @@ class CpuPerformanceCeilingPredictor:
             pf = float(npu_w) / self.dyn_calibrated_w
         for _ in range(n_iter):
             if cap is None:
-                sensor = self.sensor_from_t2(t2)
+                sensor = self.sensor_from_t2(t2, dt)
             else:
                 if init_cap is not None:
                     cap = np.concatenate([[float(init_cap)], cap[1:]])
@@ -363,9 +390,18 @@ class CpuPerformanceCeilingPredictor:
             cap, meta = self._evolve(sensor, init_cap)
         return sensor, cap, meta
 
+    @staticmethod
+    def _time_grid(horizon, dt):
+        """预测时间网格: 0 起步长 dt, 非整除时保留 horizon 真实末端点
+        (旧 floor 截断会遗漏最后不足一个 dt 的区间)。"""
+        tg = np.arange(0.0, float(horizon) + 1e-9, float(dt))
+        if tg[-1] < float(horizon) - 1e-9:
+            tg = np.append(tg, float(horizon))
+        return tg
+
     def _t2_path(self, scheduler, state, pc, pg, npu_w, theta, horizon, dt):
         """真延长 horizon: 临时设 scheduler.horizon 生成对应长度路径, 再按 dt 重采样。
-        时间网格 floor 对齐: t_grid 不超过 horizon (非整除 dt 不外溢)。"""
+        时间网格含 horizon 末端点 (非整除 dt 不外溢也不遗漏)。"""
         n_sec = int(math.ceil(horizon))
         old = scheduler.horizon
         try:
@@ -373,10 +409,9 @@ class CpuPerformanceCeilingPredictor:
             raw = np.asarray(scheduler.paced_path(state, pc, pg, npu_w, theta), dtype=float)
         finally:
             scheduler.horizon = old
-        # raw 为 1s 步长 (n_sec+1 点); 重采样到 dt 网格 (<=horizon)。
+        # raw 为 1s 步长 (n_sec+1 点); 重采样到 dt 网格 (含末端)。
         t_raw = np.arange(len(raw), dtype=float)
-        n = int(math.floor(horizon / dt)) + 1
-        t_grid = np.arange(n, dtype=float) * dt
+        t_grid = self._time_grid(horizon, dt)
         return np.interp(t_grid, t_raw, raw), t_grid
 
     def _evolve(self, sensor_path, init_cap):
@@ -405,10 +440,16 @@ class CpuPerformanceCeilingPredictor:
                      "uncertain_levels": hyst.uncertainty()}
 
     def _next_entry(self, level_idx):
-        """下一更低档的进入阈值 (sensor 域); 已是最深档则 None。"""
-        if level_idx + 1 < len(self.levels):
-            return self.levels[level_idx + 1].get("entry_C")
-        return None
+        """初始档之下首个已辨识进入阈值 (sensor 域)。紧邻档 entry 未辨识时
+        继续向更深档找 (未知阈值不等于零风险), 返回 (阈值, 是否越过未辨识档);
+        其下无已知档则 (None, False)。"""
+        skipped = False
+        for k in range(level_idx + 1, len(self.levels)):
+            e = self.levels[k].get("entry_C")
+            if e is not None:
+                return e, skipped
+            skipped = True
+        return None, False
 
     def _recovery_after(self, scheduler, state, pc, pg, theta, t2_end, cap_end,
                         target_cap, recovery_horizon, dt):
@@ -422,15 +463,18 @@ class CpuPerformanceCeilingPredictor:
         t2_p, t_grid = self._t2_path(scheduler, state_end, pc, pg, 0.0, theta,
                                      recovery_horizon, dt)
         # 恢复段 npu_w=0: 功率门控自然关闭 dyn (未标定零功率饱和动力学)。
-        _, cap_p, _ = self._sensor_cap_path(t2_p, cap_end, dt, npu_w=0.0)
+        _, cap_p, _ = self._sensor_cap_path(t2_p, cap_end, t_grid, npu_w=0.0)
         rec = np.where(cap_p >= target_cap - 1e-6)[0]
         return float(t_grid[rec[0]]) if len(rec) else None
 
     def _metrics(self, scheduler, state, pc, pg, theta, t2_a, t2_ref, t_grid,
-                 init_cap, horizon, dt, recovery_horizon, npu_w=None):
+                 init_cap, horizon, dt, recovery_horizon, npu_w=None,
+                 power_elapsed_s=None):
         """公共指标计算: 反事实增量/TTT/初始档余量与概率/R(a)。"""
-        sensor_a, cap_a, meta = self._sensor_cap_path(t2_a, init_cap, dt, npu_w=npu_w)
-        sensor_ref, cap_ref, _ = self._sensor_cap_path(t2_ref, init_cap, dt, npu_w=0.0)
+        sensor_a, cap_a, meta = self._sensor_cap_path(t2_a, init_cap, t_grid,
+                                                      npu_w=npu_w,
+                                                      power_elapsed_s=power_elapsed_s)
+        sensor_ref, cap_ref, _ = self._sensor_cap_path(t2_ref, init_cap, t_grid, npu_w=0.0)
         init_uncertain = init_cap is None
         cap0 = cap_a[0]
 
@@ -438,9 +482,9 @@ class CpuPerformanceCeilingPredictor:
         # 反事实增量: 相对暂停参考的正向额外损失占比, 梯形积分 (单位 s)。
         with np.errstate(divide="ignore", invalid="ignore"):
             inc = np.where(cap_ref > 0, np.maximum(cap_ref - cap_a, 0.0) / cap_ref, 0.0)
-        incremental_debt = float(np.trapezoid(inc, dx=dt))
-        integral_loss = float(np.trapezoid(loss_abs, dx=dt))
-        time_below_50 = float(np.trapezoid((cap_a < 50.0).astype(float), dx=dt))
+        incremental_debt = float(np.trapezoid(inc, x=t_grid))
+        integral_loss = float(np.trapezoid(loss_abs, x=t_grid))
+        time_below_50 = float(np.trapezoid((cap_a < 50.0).astype(float), x=t_grid))
 
         # time_to_throttle: 首次 cap 低于当前 cap 的时刻。
         below = np.where(cap_a[1:] < cap0)[0]
@@ -449,15 +493,28 @@ class CpuPerformanceCeilingPredictor:
         # thermal_margin / throttle_probability: 用初始档 (演化前) 的下一档
         # 进入阈值。Bug 修复: 旧版用演化结束档, 导致已降档动作反而用更深档
         # 阈值算出更低风险, 动作间不可比。
-        nxt = self._next_entry(meta["init_level"])
+        nxt, nxt_skipped = self._next_entry(meta["init_level"])
         max_sensor = float(np.max(sensor_a))
         if nxt is not None:
             thermal_margin = float(nxt - max_sensor)
-            std = self._sigma_for(horizon)
-            if std and std > 1e-6:
-                throttle_probability = float(_norm_cdf((max_sensor - nxt) / std))
-            else:
-                throttle_probability = 1.0 if max_sensor >= nxt else 0.0
+            # 时间单调性: "h 内至少降档一次" 的概率必须随 h 不减。各 horizon
+            # 峰值残差 sigma 不同, 单点 CDF 会违反单调性 (短窗小 sigma 反而
+            # 更高); 取 <=h 各标定 horizon 前缀峰值 CDF 的最大值, 构造上保证
+            # F(h) 不减 (首次限频时间分布的离散近似, 评审 §7)。
+            hs = sorted({float(k) for k in self.peak_residual_std}
+                        | {float(horizon)})
+            throttle_probability = 0.0
+            for hh in hs:
+                if hh > float(horizon) + 1e-9:
+                    continue
+                n_h = int(np.searchsorted(t_grid, hh, side="right"))
+                peak_h = float(np.max(sensor_a[:max(n_h, 1)]))
+                std = self._sigma_for(hh)
+                if std and std > 1e-6:
+                    p_h = float(_norm_cdf((peak_h - nxt) / std))
+                else:
+                    p_h = 1.0 if peak_h >= nxt else 0.0
+                throttle_probability = max(throttle_probability, p_h)
         else:
             thermal_margin = None
             throttle_probability = 0.0
@@ -481,6 +538,7 @@ class CpuPerformanceCeilingPredictor:
             "recovery_target_cap": cap0,
             "recovery_horizon_s": float(recovery_horizon),
             "init_uncertain": init_uncertain,
+            "throttle_risk_uncertain": bool(nxt_skipped),
             "uncertain_levels": meta["uncertain_levels"],
             "initial_level": meta["init_level"],
             "final_level": meta["final_level"],
@@ -503,7 +561,7 @@ class CpuPerformanceCeilingPredictor:
 
     def estimate_sequence(self, scheduler, state, pc, pg, theta, actions,
                           horizon=60.0, dt=1.0, init_cap=None, gear_w=None,
-                          recovery_horizon=120.0):
+                          recovery_horizon=120.0, power_elapsed_s=None):
         """动作序列 (执行时序) 预测。actions=[(挡位, 持续秒), ...]。
         gear_w 给定时挡位解释为 sleep_ms (-1=暂停→0W), 否则解释为等效入热 W。
         序列总时长不足 horizon 的剩余时间按暂停处理。
@@ -511,9 +569,10 @@ class CpuPerformanceCeilingPredictor:
         方法: 单热容/双热容模型对 npu_w 均为线性, 用单位阶跃响应叠加精确构造
         分段功率的 T2 路径: T2 = zero + Σ w_k·[u(t-s_k) - u(t-s_k-d_k)]。
         输出与 estimate 同构 (反事实参考=同初态全程暂停); 额外返回
-        power_timeline_W / action_end_s。sensor_dyn 按持续功率假设施加
-        (未提供功率上下文), 交替序列的饱和修正为近似。预计 Token 数与
-        增量能耗需能效扫描模型, 列为后续。"""
+        power_timeline_W / action_end_s。功率上下文取窗内最低功率 (恒定单动作
+        与 estimate 逐位一致; 全程暂停=0; 交替/含暂停序列不满足持续高功率
+        标定条件 → dyn 关闭)。逐时变功率的饱和修正为近似, 列为后续。
+        预计 Token 数与增量能耗需能效扫描模型, 列为后续。"""
         t2_zero, t_grid = self._t2_path(scheduler, state, pc, pg, 0.0, theta, horizon, 1.0)
         t2_unit, _ = self._t2_path(scheduler, state, pc, pg, 1.0, theta, horizon, 1.0)
         basis = t2_unit - t2_zero  # 单位 NPU 阶跃响应 (1s 网格, basis[0]=0)
@@ -529,6 +588,7 @@ class CpuPerformanceCeilingPredictor:
         t2_seq = t2_zero.copy()
         timeline = np.zeros(L)
         s = 0.0
+        w_min = None  # 窗内最低功率: dyn 门控用 (交替/含暂停序列不满足持续高功率)
         for gear, dur in actions:
             w = float(gear_w.get(gear, 0.0) if gear_w is not None else gear)
             if gear_w is not None and gear == -1:
@@ -538,17 +598,25 @@ class CpuPerformanceCeilingPredictor:
             i0, i1 = int(round(s)), min(L, int(round(s + d)))
             if i0 < L:
                 timeline[i0:i1] = w
+            if s < horizon:
+                w_min = w if w_min is None else min(w_min, w)
             s += d
             if s >= horizon:
                 break
         action_end = min(s, horizon)
-        # 重采样到 dt 网格 (与 estimate 一致, floor 对齐)。
-        n = int(math.floor(horizon / dt)) + 1
-        tg = np.arange(n, dtype=float) * dt
+        # 重采样到 dt 网格 (与 estimate 一致, 含末端点)。
+        tg = self._time_grid(horizon, dt)
         t2_a = np.interp(tg, np.arange(L, dtype=float), t2_seq)
         t2_ref = np.interp(tg, np.arange(L, dtype=float), t2_zero)
+        # 功率上下文: 窗内最低功率 → 与 estimate(恒定 npu_w) 同一门控口径
+        # (恒定单动作逐位一致)。用最低而非均值: 交替/含暂停序列不满足
+        # "持续高功率" 标定条件, 均值门控会漏放 (如 30on/30off 均值 0.5 满功率
+        # 仍过 0.25 门控); 修复旧版缺省按满功率处理致暂停/交替序列被误施加
+        # 满功率 dyn。逐时变功率的饱和修正为近似, 列为后续。
+        w_eff = w_min if w_min is not None else 0.0
         m = self._metrics(scheduler, state, pc, pg, theta, t2_a, t2_ref, tg,
-                          init_cap, horizon, dt, recovery_horizon)
+                          init_cap, horizon, dt, recovery_horizon, npu_w=w_eff,
+                          power_elapsed_s=power_elapsed_s)
         m["power_timeline_W"] = timeline.tolist()
         m["action_end_s"] = action_end
         return m

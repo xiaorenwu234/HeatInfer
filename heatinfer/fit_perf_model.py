@@ -40,6 +40,10 @@ def load_sweep(csv_path):
     d = {k: raw[k] for k in raw.dtype.names}
     for s in SENSORS:
         d[s] = d[s] / 1000.0  # 毫摄氏度 → °C
+    # gpuss (GPU 热点, 新探针列): 同样毫摄氏度→°C; 不进 SENSORS 标定列表
+    # (仅作热模型 T1g 初值, 不参与 cap 模型竞争)。旧 CSV 缺列时不创建。
+    if "gpuss" in d:
+        d["gpuss"] = d["gpuss"] / 1000.0
     d["cap_pct"] = d["cpu7_cap"] / d["cpu7_hw"] * 100.0
     # cpu4 归一化: 优先用 cpu4 自身硬件上限; 旧 CSV 缺列时回退 prime 上限并标注。
     if "cpu4_hw" in d:

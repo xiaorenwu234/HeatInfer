@@ -24,13 +24,19 @@ P_C0=$(zone_path cpuss-0)
 P_C1=$(zone_path cpuss-1)
 P_C2=$(zone_path cpuss-2)
 P_C3=$(zone_path cpuss-3)
+# GPU 热点 (gpuss-0..3 取最大, 与 cpuss 同口径): 供热模型 T1g 初值,
+# 替代旧验证中用 skin 冒充 GPU 热点的近似 (评审 §9.1)。
+P_G0=$(zone_path gpuss-0)
+P_G1=$(zone_path gpuss-1)
+P_G2=$(zone_path gpuss-2)
+P_G3=$(zone_path gpuss-3)
 
 CF0=/sys/devices/system/cpu/cpu0/cpufreq
 CF4=/sys/devices/system/cpu/cpu4/cpufreq
 CF5=/sys/devices/system/cpu/cpu5/cpufreq
 CF7=/sys/devices/system/cpu/cpu7/cpufreq
 
-echo "uptime,quiet,skin,cpuss_max,cpu0_cap,cpu4_cap,cpu7_cap,cpu7_cur,cpu7_hw,cpu4_hw,cpu0_hw,cpu5_cap,cpu5_hw" > "$OUT"
+echo "uptime,quiet,skin,cpuss_max,cpu0_cap,cpu4_cap,cpu7_cap,cpu7_cur,cpu7_hw,cpu4_hw,cpu0_hw,cpu5_cap,cpu5_hw,gpuss,cpu_idle,cpu_total" > "$OUT"
 touch "$RUNFLAG"
 echo $$ > /data/local/tmp/heatinfer.perf.pid
 
@@ -53,6 +59,14 @@ while [ -f "$RUNFLAG" ]; do
   HW0=$(cat $CF0/cpuinfo_max_freq 2>/dev/null)
   CAP5=$(cat $CF5/scaling_max_freq 2>/dev/null)
   HW5=$(cat $CF5/cpuinfo_max_freq 2>/dev/null)
-  echo "$UP,$QU,$SK,$CMAX,$CAP0,$CAP4,$CAP7,$CUR7,$HW7,$HW4,$HW0,$CAP5,$HW5" >> "$OUT"
+  G0=$(cat $P_G0 2>/dev/null); G1=$(cat $P_G1 2>/dev/null)
+  G2=$(cat $P_G2 2>/dev/null); G3=$(cat $P_G3 2>/dev/null)
+  GMAX=$(printf '%s\n' "$G0" "$G1" "$G2" "$G3" | sort -n | tail -1)
+  # CPU 总 ticks/空闲 ticks (首行 cpu 聚合行): 供主机侧差分估前台忙率/入热,
+  # 替代固定 pc/pg 近似 (评审 §9.1)。
+  CPUSTAT=$(awk '/^cpu /{idle=$5+$6; total=0; for(i=2;i<=NF;i++) total+=$i; print idle, total; exit}' /proc/stat)
+  CIDLE=$(echo "$CPUSTAT" | cut -d' ' -f1)
+  CTOTAL=$(echo "$CPUSTAT" | cut -d' ' -f2)
+  echo "$UP,$QU,$SK,$CMAX,$CAP0,$CAP4,$CAP7,$CUR7,$HW7,$HW4,$HW0,$CAP5,$HW5,$GMAX,$CIDLE,$CTOTAL" >> "$OUT"
   sleep "$IV"
 done

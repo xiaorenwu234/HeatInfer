@@ -108,19 +108,24 @@ def heat_to_target(start_heat, limits, heat_target, heat_timeout, refresh=None):
 
 
 def cool_to_target(limits, cool_target, cool_timeout, name="cool"):
+    """冷却到目标/超时。超时不抛异常 (返回 phase 带 reached=False 供审计);
+    安全守卫/设备异常抛 RuntimeError —— 调用方不得吞掉继续实验 (评审 §9.2)。"""
     t0 = device.device_uptime()
     print(f"    {name} 开始 T={psc.quiet_temp():.1f}°C", flush=True)
+    reached = False
     while True:
         temps = psc.read_temps()
         psc.safety_guard(temps, limits)
         if temps["quiet"] <= cool_target:
             print(f"    {name} 达标 {temps['quiet']:.1f}°C", flush=True)
+            reached = True
             break
         if device.device_uptime() - t0 >= cool_timeout:
             print(f"    {name} 超时 {temps['quiet']:.1f}°C", flush=True)
             break
         time.sleep(5)
-    return {"name": name, "start": t0, "end": device.device_uptime()}
+    return {"name": name, "start": t0, "end": device.device_uptime(),
+            "reached": reached}
 
 
 def stop_heat_obj(obj):
@@ -147,13 +152,14 @@ def run_trajectory(name, spec, args, limits):
     print(f"\n[traj] === {name} ({kind}) ===", flush=True)
 
     # 独立冷却起跑: 冷却到统一基线, 记录起始温度 (同批次一致性判据)。
+    # 安全守卫/设备异常 (RuntimeError) 不吞掉: 直接上抛由 main 停载并跳过
+    # 本轨迹 —— 传感器缺失/超保护限/通信异常不允许带险继续 (评审 §9.2)。
+    # 普通预冷超时不抛异常, 以 pre_cool.reached=False 记录带温起跑供审计。
     device.keep_awake()
-    try:
-        cool_to_target(limits, args.baseline, args.cool_timeout, name="pre_cool")
-    except RuntimeError as e:
-        print(f"  pre_cool 守卫触发 (带温起跑): {e}", flush=True)
+    pre_cool = cool_to_target(limits, args.baseline, args.cool_timeout, name="pre_cool")
     start_temp = psc.quiet_temp()
-    print(f"  起始温度 {start_temp:.2f}°C (基线目标 {args.baseline}°C)", flush=True)
+    print(f"  起始温度 {start_temp:.2f}°C (基线目标 {args.baseline}°C, "
+          f"达标={pre_cool['reached']})", flush=True)
 
     proc = psc.start_probe(remote_csv, interval=1)
     phases = []
@@ -235,10 +241,14 @@ def run_trajectory(name, spec, args, limits):
         device.read_file(remote_csv, local_csv)
         with open(os.path.join(DATA, f"{tag}_phases.json"), "w") as f:
             json.dump({"tag": tag, "name": name, "kind": kind, "params": params,
-                       "start_temp_C": round(start_temp, 2), "phases": phases}, f, indent=2)
+                       "start_temp_C": round(start_temp, 2),
+                       "baseline_target_C": args.baseline,
+                       "baseline_reached": pre_cool["reached"],
+                       "phases": phases}, f, indent=2)
         print(f"  [traj] {name} DONE → {local_csv}", flush=True)
     return {"name": name, "kind": kind, "params": params, "csv": f"{tag}.csv",
-            "start_temp_C": round(start_temp, 2), "phases": phases}
+            "start_temp_C": round(start_temp, 2),
+            "baseline_reached": pre_cool["reached"], "phases": phases}
 
 
 def main():

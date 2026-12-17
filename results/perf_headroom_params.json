@@ -1552,11 +1552,11 @@
       "Skin-Hysteresis": 0.0
     },
     "mean_cap_rmse_pp": {
-      "Persistence": 2.7374,
-      "Quiet-Step": 0.2022,
-      "Skin-Step": 10.6466,
-      "Quiet-Hysteresis": 0.1134,
-      "Skin-Hysteresis": 2.3938
+      "Persistence": 2.741,
+      "Quiet-Step": 0.2268,
+      "Skin-Step": 10.6236,
+      "Quiet-Hysteresis": 0.1716,
+      "Skin-Hysteresis": 2.3996
     },
     "verdict": {
       "quiet_sufficient": true,
@@ -1567,12 +1567,12 @@
       "persistence_event_f1": 0.0,
       "complexity_justified": true,
       "recommended_sensor": "quiet",
-      "residual_std_C": 0.8961,
+      "residual_std_C": 0.6941,
       "peak_residual_std_C": {
-        "5": 0.0558,
-        "15": 0.2368,
-        "30": 0.5377,
-        "60": 1.4849
+        "5": 0.035,
+        "15": 0.1277,
+        "30": 0.3488,
+        "60": 0.9346
       },
       "note": "事件级 (cap 降档转移) 独立测试轨迹泛化; quiet 不劣于 skin 则接受 quiet 主路径; 口径 a=实测温度映射验证, 口径 b=端到端提前预测 (含每 horizon 事件级指标); 测试轨迹已参与模型选择/残差校准, 论文需另采 held-out 轨迹"
     }
@@ -1609,11 +1609,11 @@
   ],
   "n_heat": 2154,
   "n_cool": 1653,
-  "residual_std_C": 0.8961,
+  "residual_std_C": 0.6941,
   "peak_residual_std_C": {
-    "5": 0.0558,
-    "15": 0.2368,
-    "30": 0.5377,
-    "60": 1.4849
+    "5": 0.035,
+    "15": 0.1277,
+    "30": 0.3488,
+    "60": 0.9346
   }
 }
