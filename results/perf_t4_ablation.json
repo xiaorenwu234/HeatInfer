@@ -1,0 +1,123 @@
+{
+  "trajectory": "perf_traj_T4_v2",
+  "params_snapshot": {
+    "sensor_lead_s": 2.721,
+    "selected_model": "Quiet-Hysteresis"
+  },
+  "fixed_6W_old": {
+    "temp_rmse_by_horizon_C": {
+      "5": 0.0448,
+      "15": 0.1037,
+      "30": 0.3998,
+      "60": 1.2511
+    },
+    "future_h_rmse_pp": {
+      "5": 0.684,
+      "15": 1.185,
+      "30": 3.209,
+      "60": 4.434
+    },
+    "throttle_event_by_horizon": {
+      "5": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_pred": 1,
+        "n_meas": 1,
+        "n_matched": 1,
+        "timing_err_s": 4.0
+      },
+      "15": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75,
+        "n_pred": 5,
+        "n_meas": 3,
+        "n_matched": 3,
+        "timing_err_s": 2.667
+      },
+      "30": {
+        "precision": 0.2174,
+        "recall": 0.8333,
+        "f1": 0.3448,
+        "n_pred": 23,
+        "n_meas": 6,
+        "n_matched": 5,
+        "timing_err_s": 2.6
+      },
+      "60": {
+        "precision": 0.1463,
+        "recall": 0.6,
+        "f1": 0.2353,
+        "n_pred": 41,
+        "n_meas": 10,
+        "n_matched": 6,
+        "timing_err_s": 2.5
+      }
+    },
+    "fg_power": {
+      "pc_base": 1.0,
+      "pc_load": 6.0,
+      "pg": 0.5,
+      "source": "phase_replay+fixed_approx"
+    }
+  },
+  "phase_replay_new": {
+    "temp_rmse_by_horizon_C": {
+      "5": 0.0661,
+      "15": 0.111,
+      "30": 0.2316,
+      "60": 0.6183
+    },
+    "future_h_rmse_pp": {
+      "5": 0.967,
+      "15": 1.368,
+      "30": 2.163,
+      "60": 2.981
+    },
+    "throttle_event_by_horizon": {
+      "5": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_pred": 1,
+        "n_meas": 1,
+        "n_matched": 1,
+        "timing_err_s": 4.0
+      },
+      "15": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571,
+        "n_pred": 4,
+        "n_meas": 3,
+        "n_matched": 3,
+        "timing_err_s": 2.667
+      },
+      "30": {
+        "precision": 0.4545,
+        "recall": 0.8333,
+        "f1": 0.5882,
+        "n_pred": 11,
+        "n_meas": 6,
+        "n_matched": 5,
+        "timing_err_s": 2.6
+      },
+      "60": {
+        "precision": 0.2857,
+        "recall": 0.6,
+        "f1": 0.3871,
+        "n_pred": 21,
+        "n_meas": 10,
+        "n_matched": 6,
+        "timing_err_s": 2.5
+      }
+    },
+    "fg_power": {
+      "pc_base": 1.0,
+      "pc_load": 6.0,
+      "pg": 0.5,
+      "source": "phase_replay+fixed_approx"
+    }
+  }
+}

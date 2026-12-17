@@ -45,7 +45,7 @@ import os
 import numpy as np
 
 import perf_headroom as ph
-from fit_perf_model import load_sweep, assign_level
+from fit_perf_model import load_sweep, assign_level, resample_traj
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTS = os.path.join(ROOT, "results")
@@ -59,25 +59,18 @@ ACTION_LAG_S = 15.0
 
 # ---------------- 数据加载 ----------------
 def load_traj(csv_path, phases_path):
-    """加载轨迹并按设备 uptime 插值到均匀 1s 网格: 探针实际采样间隔
-    非严格 1s, 按行号偏移 i+h 会混入时间错位 (评审 §9.1)。"""
+    """加载轨迹并按设备 uptime 重采样到均匀 1s 网格 (与 fit 共用
+    resample_traj, 评审 P0-3/P1)。字段语义: cap/频率零阶保持 (不产生
+    假档位/不泄漏未来降频); 温度真值离线插值; *_zoh 因果温度供
+    预测初态 (仅历史样本, 不用未来观测)。"""
     with open(phases_path) as f:
         meta = json.load(f)
     phases = meta["phases"]
     d = load_sweep(csv_path)
-    t = d["uptime"]
     start = min(p["start"] for p in phases)
     end = max(p["end"] for p in phases)
-    mask = (t >= start) & (t <= end)
-    t0, t1 = float(t[mask][0]), float(t[mask][-1])
-    grid = np.arange(np.ceil(t0), np.floor(t1) + 1e-9, 1.0)
-    src = t[mask]
-    dr = {"uptime": grid}
-    for k, v in d.items():
-        if k == "uptime" or not np.issubdtype(np.asarray(v).dtype, np.number):
-            continue
-        dr[k] = np.interp(grid, src, np.asarray(v, dtype=float)[mask])
-    return dr, np.ones(len(grid), dtype=bool), meta
+    dr = resample_traj(d, start, end)
+    return dr, np.ones(len(dr["uptime"]), dtype=bool), meta
 
 
 def discover_test_trajs(pattern):
@@ -126,6 +119,28 @@ def event_prf(pred_ev, meas_ev, tol=EVENT_TOL_S):
     return {"precision": round(prec, 4), "recall": round(rec, 4), "f1": round(f1, 4),
             "n_pred": len(pred_ev), "n_meas": len(meas_ev), "n_matched": m,
             "timing_err_s": round(float(np.mean(errs)), 3) if errs else None}
+
+
+def brier_stats(samples):
+    """概率校准诊断 (评审 P0-2): samples=[(p, y), ...], y=窗口内是否实测
+    降档。Brier Score + 10  bin 可靠性曲线 (mean_pred vs obs_freq)。
+    注意: 当前测试轨迹已参与 sigma 标定, 诊断偏乐观; 论文最终校准
+    证据需 held-out 轨迹。"""
+    if not samples:
+        return None
+    p = np.array([s[0] for s in samples])
+    y = np.array([s[1] for s in samples])
+    bins = []
+    edges = np.linspace(0.0, 1.0, 11)
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        sel = (p >= lo) & (p < hi) if hi < 1.0 else (p >= lo) & (p <= hi)
+        if sel.any():
+            bins.append({"bin": [round(float(lo), 1), round(float(hi), 1)],
+                         "n": int(sel.sum()),
+                         "mean_pred": round(float(p[sel].mean()), 4),
+                         "obs_freq": round(float(y[sel].mean()), 4)})
+    return {"brier": round(float(np.mean((p - y) ** 2)), 4), "n": len(samples),
+            "base_rate": round(float(y.mean()), 4), "reliability": bins}
 
 
 # ---------------- cap 模型 (口径 a: 实测温度) ----------------
@@ -220,6 +235,28 @@ def actions_in_window(meta, t0, horizon):
     return acts
 
 
+def fg_timeline_in_window(meta, t0, horizon, base_pc, load_pc):
+    """前台等效入热时变 timeline (1s 网格, 长度 horizon+1, 评审 P1 §6.2):
+    cpu_load 轨迹的 load_pc (busy-loop) 仅在 heat 段生效, cool/off/pre_cool
+    回落到 base_pc (亮屏基线近似, keep_awake 全程存在)。旧版整轨固定
+    6W 把停载冷却段仍当 CPU 满载, 系统性高估 T4 冷却段温度/降频。
+    非 cpu_load 轨迹前台恒定 (返回全 base_pc, 与标量口径等价)。
+    网格语义与 estimate_sequence 动作 timeline 一致: tl[k] = [k,k+1) 功率。"""
+    L = int(round(horizon)) + 1
+    tl = np.full(L, float(base_pc))
+    if meta.get("kind") != "cpu_load" or load_pc is None:
+        return tl
+    for p in meta.get("phases", []):
+        if p["name"] != "heat":
+            continue
+        s = max(p["start"], t0) - t0
+        e = min(p["end"], t0 + horizon) - t0
+        i0, i1 = int(round(max(s, 0.0))), min(L, int(round(e)))
+        if i1 > i0:
+            tl[i0:i1] = float(load_pc)
+    return tl
+
+
 def npu_w_for_kind(meta, gear_w):
     kind = meta.get("kind", "npu_max")
     params = meta.get("params", {})
@@ -258,13 +295,20 @@ def eval_model_b(predictor, sch, d, mask, meas_cap, levels, meta, gear_w,
     quiet = d["quiet"][mask]
     skin = d["skin"][mask]
     cpuss = d["cpuss_max"][mask]
+    # 预测初态用因果 ZOH 温度 (仅历史样本, 不用未来观测, 评审 P0-3);
+    # 未来温度真值 (quiet[i:i+h]) 仍用离线插值。
+    quiet_c = d["quiet_zoh"][mask]
+    skin_c = d["skin_zoh"][mask]
+    cpuss_c = d["cpuss_max_zoh"][mask]
     # GPU 热点: 新探针采集 gpuss 时用实测; 旧轨迹缺列回退 skin (标注)。
     has_gpuss = "gpuss" in d and np.all(np.isfinite(d["gpuss"][mask]))
     gpuss = d["gpuss"][mask] if has_gpuss else skin
+    gpuss_c = d["gpuss_zoh"][mask] if has_gpuss else skin_c
     mc = meas_cap
     N = len(t)
-    if meta.get("kind") == "cpu_load":
-        pc = 6.0  # CPU busy-loop 前台等效入热
+    # cpu_load: busy-loop 入热仅 heat 段 (6W), cool 段回落亮屏基线 pc
+    # (评审 §6.2: 旧版整轨固定 6W 含停载冷却段)。其余轨迹前台恒定。
+    load_pc = 6.0 if meta.get("kind") == "cpu_load" else None
     theta = sch.theta
     lv = [r["cap_pct"] for r in levels]
     meas_idx = assign_level(mc, lv)
@@ -275,29 +319,32 @@ def eval_model_b(predictor, sch, d, mask, meas_cap, levels, meta, gear_w,
     events = {h: {"n_pred": 0, "n_meas": 0, "n_matched": 0, "errs": []}
               for h in HORIZONS}
     temp_resid = []
+    calib = {h: [] for h in HORIZONS}  # (p, y) 概率校准样本 (评审 P0-2)
     for i in range(0, N - max_h, stride):
-        state = (float(cpuss[i]), float(gpuss[i]), float(quiet[i]))
-        # 已知动作序列重放: 未来功率按真实 phases 切换 (旧版恒定功率假设
-        # 把交替 off/冷却段当满速推理, 系统性高估降频 —— 评审 §3)。
-        acts = actions_in_window(meta, float(t[i]), float(max_h))
-        m = predictor.estimate_sequence(
-            sch, state, pc, pg, theta, acts, horizon=float(max_h), dt=1.0,
-            init_cap=float(mc[i]), gear_w=gear_w, recovery_horizon=0.0,
-            power_elapsed_s=power_elapsed_at(meta, t[i]))
-        caps = np.asarray(m["cap_path"])
-        sensor = np.asarray(m["sensor_path"])
-        t2 = np.asarray(m["t2_path"])
-        pred_idx = assign_level(caps, lv)
+        state = (float(cpuss_c[i]), float(gpuss_c[i]), float(quiet_c[i]))
         for h in HORIZONS:
+            # 每 horizon 独立预测 (评审 §二: 旧版先预测 60s 再截取前
+            # 5/15/30s; 因果门控下前缀虽逐位一致, 概率仍须按各自
+            # horizon 的 canonical 前缀计算)。
+            acts = actions_in_window(meta, float(t[i]), float(h))
+            pc_tl = fg_timeline_in_window(meta, float(t[i]), float(h),
+                                          pc, load_pc) if load_pc is not None else None
+            m = predictor.estimate_sequence(
+                sch, state, pc, pg, theta, acts, horizon=float(h), dt=1.0,
+                init_cap=float(mc[i]), gear_w=gear_w, recovery_horizon=0.0,
+                power_elapsed_s=power_elapsed_at(meta, t[i]), pc_timeline=pc_tl)
+            caps = np.asarray(m["cap_path"])
+            sensor = np.asarray(m["sensor_path"])
+            pred_idx = assign_level(caps, lv)
             errs[h].append((caps[h] - mc[i + h]) ** 2)
             # 逐点温度误差 (quiet 域, 预测传感器温度 vs 实测 quiet)
-            temp_sq[h].extend(((sensor[:h + 1] - quiet[i:i + h + 1]) ** 2).tolist())
+            temp_sq[h].extend(((sensor - quiet[i:i + h + 1]) ** 2).tolist())
             # 峰值残差 e_H: 整段至少越线一次的风险用峰值误差标定,
             # 而非单点残差 (评审 §5)。
             peak_resid[h].append(float(np.max(quiet[i:i + h + 1])
-                                       - np.max(sensor[:h + 1])))
+                                       - np.max(sensor)))
             # 端到端事件级: 预测窗口 [i, i+h] 内降档 vs 实测同窗口降档
-            pd, _ = detect_events(pred_idx[:h + 1], t[i:i + h + 1])
+            pd, _ = detect_events(pred_idx, t[i:i + h + 1])
             md, _ = detect_events(meas_idx[i:i + h + 1], t[i:i + h + 1])
             m_ev, merrs, _ = match_events(pd, md)
             ev = events[h]
@@ -305,8 +352,11 @@ def eval_model_b(predictor, sch, d, mask, meas_cap, levels, meta, gear_w,
             ev["n_meas"] += len(md)
             ev["n_matched"] += m_ev
             ev["errs"].extend(merrs)
-        # 兼容旧口径: 60s 端点单点残差 (与峰值残差分开记录, 不混用)
-        temp_resid.append(float(t2[max_h]) - float(quiet[i + max_h]))
+            calib[h].append((float(m["throttle_probability"]),
+                             1.0 if md else 0.0))
+            # 兼容旧口径: 60s 端点单点残差 (与峰值残差分开记录, 不混用)
+            if h == max_h:
+                temp_resid.append(float(m["t2_path"][h]) - float(quiet[i + h]))
     fh = {str(h): (round(float(np.sqrt(np.mean(v))), 3) if v else None)
           for h, v in errs.items()}
     trmse = {str(h): (round(float(np.sqrt(np.mean(v))), 4) if v else None)
@@ -331,9 +381,13 @@ def eval_model_b(predictor, sch, d, mask, meas_cap, levels, meta, gear_w,
             "temp_residual_std_C": round(resid_std, 4) if resid_std is not None else None,
             "n_eval": len(temp_resid),
             "protocol": "known_action_sequence",
+            "prob_calibration": {str(h): brier_stats(calib[h]) for h in HORIZONS},
             "gpu_hotspot_source": "gpuss" if has_gpuss else "skin_fallback",
-            "fg_power": {"pc": pc, "pg": pg, "source": "fixed_approx"}}, \
-        {"peak_resid": peak_resid, "events": events}
+            "fg_power": ({"pc_base": pc, "pc_load": load_pc, "pg": pg,
+                          "source": "phase_replay+fixed_approx"}
+                         if load_pc is not None else
+                         {"pc": pc, "pg": pg, "source": "fixed_approx"})}, \
+        {"peak_resid": peak_resid, "events": events, "calib": calib}
 
 
 def eval_action_ranking(predictor, sch, d, mask, meas_cap, meta, gear_w,
@@ -346,6 +400,9 @@ def eval_action_ranking(predictor, sch, d, mask, meas_cap, meta, gear_w,
     phases = meta.get("phases", [])
     t = d["uptime"][mask]
     quiet, skin, cpuss = d["quiet"][mask], d["skin"][mask], d["cpuss_max"][mask]
+    # 初态用因果 ZOH 温度 (评审 P0-3)。
+    quiet_c, skin_c, cpuss_c = (d["quiet_zoh"][mask], d["skin_zoh"][mask],
+                                d["cpuss_max_zoh"][mask])
     theta = sch.theta
     w_max = gear_w.get(0, 12.58)
     lv = [r["cap_pct"] for r in predictor.levels]
@@ -369,7 +426,7 @@ def eval_action_ranking(predictor, sch, d, mask, meas_cap, meta, gear_w,
         if abs(drop_on - drop_off) < 0.5:
             continue  # 实测回撤无差异, 无排序信息
         i0 = int(np.where(t >= p_on["start"])[0][0])
-        state = (float(cpuss[i0]), float(skin[i0]), float(quiet[i0]))
+        state = (float(cpuss_c[i0]), float(skin_c[i0]), float(quiet_c[i0]))
         horizon = float(p_on["end"] - p_on["start"]) + ACTION_LAG_S
         ranked = predictor.compare_actions(
             sch, state, pc, pg, theta, [("MAX", w_max), ("pause", 0.0)],
@@ -384,6 +441,78 @@ def eval_action_ranking(predictor, sch, d, mask, meas_cap, meta, gear_w,
     return {"action_ranking_accuracy": round(correct / n, 4), "n_pairs": n}
 
 
+def eval_ranking_trials(predictor, sch, rank_trajs, gear_w, pc=1.0, pg=0.5,
+                        match_tol_C=0.15, lag_s=ACTION_LAG_S):
+    """多挡位排序 (评审 §6.3): perf_rank_* 匹配初态+随机化顺序重复试验。
+    配对判据: |Δact 起始 quiet|≤match_tol 且同初始档; 实测严重度=
+    [act_start, act_end+lag] 内相对初始档最大回撤 (含热传播滞后);
+    预测严重度=各 trial 自身初态 estimate 的反事实增量债务 (同
+    compare_actions 排序键: debt, -TTT, -margin)。实测回撤差<0.5pp
+    或预测键全同 → 无排序信息不计。"""
+    lv = [r["cap_pct"] for r in predictor.levels]
+
+    def sev_key(m):
+        ttt, mar = m["time_to_throttle"], m["thermal_margin"]
+        return (m["incremental_debt"],
+                -(ttt if ttt is not None else float("inf")),
+                -(mar if mar is not None else float("inf")))
+
+    trials = []
+    for csv_path, ph_path in rank_trajs:
+        d, mask, meta = load_traj(csv_path, ph_path)
+        act = next((p for p in meta["phases"]
+                    if p["name"].startswith("act_")), None)
+        if act is None:
+            continue
+        t = d["uptime"][mask]
+        mc = d["cap_pct"][mask]
+        mc_lvl = np.array(lv)[assign_level(mc, lv)]
+        iw = np.where((t >= act["start"]) & (t <= act["end"] + lag_s))[0]
+        i0 = int(np.where(t >= act["start"])[0][0])
+        if len(iw) < 2:
+            continue
+        drop = float(mc_lvl[iw[0]] - np.min(mc_lvl[iw]))
+        has_g = "gpuss" in d and np.all(np.isfinite(d["gpuss"][mask]))
+        gp_c = d["gpuss_zoh"][mask] if has_g else d["skin_zoh"][mask]
+        state = (float(d["cpuss_max_zoh"][mask][i0]), float(gp_c[i0]),
+                 float(d["quiet_zoh"][mask][i0]))
+        gear = int(meta["params"]["sleep_ms"])
+        w = 0.0 if gear == -1 else gear_w.get(gear, gear_w.get(0, 12.58))
+        act_s = float(meta["params"].get("act_s", 60))
+        m = predictor.estimate(sch, state, pc, pg, w, sch.theta,
+                               horizon=act_s + lag_s, init_cap=float(mc[i0]))
+        trials.append({"name": meta["name"], "gear": gear,
+                       "t0_C": round(float(d["quiet_zoh"][mask][i0]), 3),
+                       "cap0": float(mc_lvl[i0]), "drop_pp": drop,
+                       "debt_s": round(m["incremental_debt"], 4),
+                       "min_cap": m["min_cap"], "ttt": m["time_to_throttle"],
+                       "_key": sev_key(m)})
+    correct = n = 0
+    pairs = []
+    for a in range(len(trials)):
+        for b in range(a + 1, len(trials)):
+            ta, tb = trials[a], trials[b]
+            if ta["gear"] == tb["gear"]:
+                continue
+            if abs(ta["t0_C"] - tb["t0_C"]) > match_tol_C or ta["cap0"] != tb["cap0"]:
+                continue
+            if abs(ta["drop_pp"] - tb["drop_pp"]) < 0.5 or ta["_key"] == tb["_key"]:
+                continue
+            ok = (ta["_key"] > tb["_key"]) == (ta["drop_pp"] > tb["drop_pp"])
+            correct += int(ok)
+            n += 1
+            pairs.append({"a": ta["name"], "b": tb["name"],
+                          "d_temp_C": round(abs(ta["t0_C"] - tb["t0_C"]), 3),
+                          "pred_correct": bool(ok)})
+    for tr in trials:
+        tr.pop("_key", None)
+    out = {"n_trials": len(trials), "n_pairs": n, "match_tol_C": match_tol_C,
+           "trials": trials, "pairs": pairs}
+    if n:
+        out["action_ranking_accuracy"] = round(correct / n, 4)
+    return out
+
+
 # ---------------- 主流程 ----------------
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
@@ -394,6 +523,10 @@ def main():
     ap.add_argument("--gears", default=os.path.join(RESULTS, "pace_v3_gears_npu_gears.json"))
     ap.add_argument("--redline", type=float, default=45.0)
     ap.add_argument("--no-rc", action="store_true", help="跳过口径 b (RC 完整管线)")
+    ap.add_argument("--rank-glob", default=os.path.join(DATA, "perf_rank_*_phases.json"),
+                    help="多挡位排序试验 (run_perf_ranking.py 产出)")
+    ap.add_argument("--freeze", action="store_true",
+                    help="冻结模型: 不写回 selected_model/残差标定 (held-out 评估)")
     ap.add_argument("--out", default=os.path.join(RESULTS, "perf_model_comparison.json"))
     args = ap.parse_args()
 
@@ -531,10 +664,23 @@ def main():
                 "timing_err_s": round(float(np.mean(errs)), 3) if errs else None}
         summary_b["peak_residual_std_C"] = peak_std_map
         summary_b["throttle_event_by_horizon_micro"] = pooled_events
+        # 概率校准池化诊断 (Brier/可靠性曲线, 评审 P0-2; 测试集已参与
+        # sigma 标定, 偏乐观, 最终证据需 held-out)。
+        summary_b["prob_calibration_pooled"] = {
+            str(h): brier_stats([s for r in raw_b for s in r["calib"][h]])
+            for h in HORIZONS}
     ar_vals = [r["action_ranking"]["action_ranking_accuracy"] for r in per_traj
                if "action_ranking" in r]
     summary_action = ({"action_ranking_accuracy": round(float(np.mean(ar_vals)), 4),
                        "n_trajectories": len(ar_vals)} if ar_vals else {})
+    # 多挡位排序试验 (评审 §6.3: 匹配初态+随机化+重复, 取代单对证据)。
+    summary_rank = None
+    rank_trajs = discover_test_trajs(args.rank_glob)
+    if predictor is not None and rank_trajs:
+        summary_rank = eval_ranking_trials(predictor, sch, rank_trajs, gear_w)
+        print(f"[validate_models] 多挡位排序: {len(rank_trajs)} trials, "
+              f"n_pairs={summary_rank['n_pairs']} "
+              f"acc={summary_rank.get('action_ranking_accuracy')}", flush=True)
 
     # 温度残差 std → 校准 throttle_probability (写回 params 供预测器使用)。
     # 峰值残差按 horizon 分别标定 (e_H), 预测器 _sigma_for 就近取用;
@@ -596,31 +742,39 @@ def main():
     }
     params["selected_model"] = selected_model
     params["selection_evidence"] = evidence
-    try:
-        with open(args.params) as f:
-            pf = json.load(f)
-        pf["selected_model"] = selected_model
-        pf["selection_evidence"] = evidence
-        if resid_std:
-            pf["residual_std_C"] = resid_std
-        if peak_std_map:
-            pf["peak_residual_std_C"] = peak_std_map
-        with open(args.params, "w") as f:
-            json.dump(pf, f, indent=2, ensure_ascii=False)
-        print(f"[validate_models] 写回 selected_model={selected_model} "
-              f"residual_std_C={resid_std}°C peak_residual_std_C={peak_std_map} "
-              f"→ {args.params}", flush=True)
-    except OSError:
-        pass
+    if args.freeze:
+        # held-out 评估: 测试集不参与模型选择/残差标定 (评审 P1),
+        # 不写回 params; 报告仍记录诊断性竞争结果供审计。
+        print("[validate_models] --freeze: 跳过写回 (held-out 评估, 模型/残差保持冻结)",
+              flush=True)
+    else:
+        try:
+            with open(args.params) as f:
+                pf = json.load(f)
+            pf["selected_model"] = selected_model
+            pf["selection_evidence"] = evidence
+            if resid_std:
+                pf["residual_std_C"] = resid_std
+            if peak_std_map:
+                pf["peak_residual_std_C"] = peak_std_map
+            with open(args.params, "w") as f:
+                json.dump(pf, f, indent=2, ensure_ascii=False)
+            print(f"[validate_models] 写回 selected_model={selected_model} "
+                  f"residual_std_C={resid_std}°C peak_residual_std_C={peak_std_map} "
+                  f"→ {args.params}", flush=True)
+        except OSError:
+            pass
 
     report = {"selected_sensor_provisional": sel_sensor,
               "selected_model": selected_model,
+              "frozen_model_eval": bool(args.freeze),
               "n_test_trajectories": len(test_trajs),
               "horizons_s": HORIZONS, "event_tol_s": EVENT_TOL_S,
               "per_trajectory": per_traj,
               "summary_a_measured_temp": summary_a,
               "summary_b_rc_pipeline": summary_b,
               "summary_action_ranking": summary_action,
+              "summary_ranking_multi": summary_rank,
               "verdict": verdict}
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w") as f:

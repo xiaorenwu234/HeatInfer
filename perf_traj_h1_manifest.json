@@ -1,0 +1,173 @@
+{
+  "stamp": "h1",
+  "heat_target_C": 47.0,
+  "cool_target_C": 40.0,
+  "baseline_C": 40.0,
+  "trajectories": [
+    {
+      "name": "T1",
+      "kind": "npu_max",
+      "params": {},
+      "csv": "perf_traj_T1_h1.csv",
+      "start_temp_C": 36.97,
+      "baseline_reached": true,
+      "phases": [
+        {
+          "name": "heat",
+          "start": 353960.18,
+          "end": 354299.45
+        },
+        {
+          "name": "cool",
+          "start": 354299.82,
+          "end": 354863.94,
+          "reached": true
+        }
+      ]
+    },
+    {
+      "name": "T2_10",
+      "kind": "paced",
+      "params": {
+        "sleep_ms": 10
+      },
+      "csv": "perf_traj_T2_10_h1.csv",
+      "start_temp_C": 39.94,
+      "baseline_reached": true,
+      "phases": [
+        {
+          "name": "heat",
+          "start": 354890.46,
+          "end": 355493.96
+        },
+        {
+          "name": "cool",
+          "start": 355495.32,
+          "end": 355954.4,
+          "reached": true
+        }
+      ]
+    },
+    {
+      "name": "T2_40",
+      "kind": "paced",
+      "params": {
+        "sleep_ms": 40
+      },
+      "csv": "perf_traj_T2_40_h1.csv",
+      "start_temp_C": 39.72,
+      "baseline_reached": true,
+      "phases": [
+        {
+          "name": "heat",
+          "start": 355981.77,
+          "end": 356582.23
+        },
+        {
+          "name": "cool",
+          "start": 356583.48,
+          "end": 356660.84,
+          "reached": true
+        }
+      ]
+    },
+    {
+      "name": "T3",
+      "kind": "alternating",
+      "params": {
+        "on_s": 30,
+        "off_s": 30,
+        "rounds": 5
+      },
+      "csv": "perf_traj_T3_h1.csv",
+      "start_temp_C": 39.91,
+      "baseline_reached": true,
+      "phases": [
+        {
+          "name": "on_0",
+          "start": 356683.77,
+          "end": 356717.65
+        },
+        {
+          "name": "off_0",
+          "start": 356717.76,
+          "end": 356753.38
+        },
+        {
+          "name": "on_1",
+          "start": 356753.5,
+          "end": 356787.27
+        },
+        {
+          "name": "off_1",
+          "start": 356787.37,
+          "end": 356818.0
+        },
+        {
+          "name": "on_2",
+          "start": 356818.11,
+          "end": 356852.43
+        },
+        {
+          "name": "off_2",
+          "start": 356852.53,
+          "end": 356882.85
+        },
+        {
+          "name": "on_3",
+          "start": 356882.97,
+          "end": 356917.16
+        },
+        {
+          "name": "off_3",
+          "start": 356917.29,
+          "end": 356952.75
+        },
+        {
+          "name": "on_4",
+          "start": 356952.87,
+          "end": 356986.5
+        },
+        {
+          "name": "off_4",
+          "start": 356986.62,
+          "end": 357017.47
+        },
+        {
+          "name": "cool",
+          "start": 357017.59,
+          "end": 357298.99,
+          "reached": true
+        }
+      ]
+    },
+    {
+      "name": "T4",
+      "kind": "cpu_load",
+      "params": {
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "csv": "perf_traj_T4_h1.csv",
+      "start_temp_C": 39.96,
+      "baseline_reached": true,
+      "phases": [
+        {
+          "name": "heat",
+          "start": 357325.61,
+          "end": 357745.54
+        },
+        {
+          "name": "cool",
+          "start": 357745.66,
+          "end": 358268.59,
+          "reached": true
+        }
+      ]
+    }
+  ]
+}

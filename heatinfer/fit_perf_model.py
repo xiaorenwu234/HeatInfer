@@ -65,6 +65,47 @@ def load_sweep(csv_path):
     return d
 
 
+# 离散档位/频率字段 (零阶保持): cap 是离散 OPP 档, 线性插值会产生
+# 不存在档位且用未来观测泄漏降频时刻 (评审 P0-3)。温度真值用离线
+# 线性插值; 预测初态用因果 ZOH (仅历史样本, *_zoh 变体)。
+def _is_zoh_field(k):
+    return any(tok in k for tok in ("cap", "_hw", "_cur", "_pct"))
+
+
+def resample_traj(d, start=None, end=None):
+    """按设备 uptime 重采样到均匀 1s 网格 (fit/validate 共用时间口径,
+    评审 P0-3/P1): 采样实际间隔非严格 1s, 按行号 i+h 会混入时间错位。
+    字段语义: 离散 cap/频率零阶保持 (最近已观测值, 不产生假档位/
+    不泄漏未来); 连续温度线性插值 (离线真值); 另产 *_zoh 因果温度
+    (仅历史样本) 供预测初态。返回新 dict (uptime=grid)。"""
+    t = np.asarray(d["uptime"], dtype=float)
+    if start is None:
+        start = float(t[0])
+    if end is None:
+        end = float(t[-1])
+    mask = (t >= start) & (t <= end)
+    src = t[mask]
+    if len(src) < 2:
+        return {k: (np.asarray(v)[mask] if k != "uptime" else src)
+                for k, v in d.items()}
+    t0, t1 = float(src[0]), float(src[-1])
+    grid = np.arange(np.ceil(t0), np.floor(t1) + 1e-9, 1.0)
+    zi = np.clip(np.searchsorted(src, grid, side="right") - 1, 0, len(src) - 1)
+    out = {"uptime": grid}
+    for k, v in d.items():
+        if k == "uptime":
+            continue
+        if not np.issubdtype(np.asarray(v).dtype, np.number):
+            out[k] = v  # 非数值元数据 (如 cpu4_norm 标签) 原样保留
+            continue
+        arr = np.asarray(v, dtype=float)[mask]
+        out[k] = arr[zi] if _is_zoh_field(k) else np.interp(grid, src, arr)
+    for s in ("quiet", "skin", "cpuss_max", "gpuss"):
+        if s in d and np.issubdtype(np.asarray(d[s]).dtype, np.number):
+            out[s + "_zoh"] = np.asarray(d[s], dtype=float)[mask][zi]
+    return out
+
+
 def discover_levels(cap_pct, tol=0.5):
     """把 cap_pct 聚类成离散档, 返回降序排列的档中心列表。"""
     vals = np.sort(np.unique(np.round(cap_pct, 1)))[::-1]
@@ -264,7 +305,11 @@ def fit_sensor_lead(ctxs, levels, dp_path, gear_w, horizon=60, k_fit=15):
             continue  # lead 只用满速持续加热扫描 (见 docstring)
         npu_w, pc, _ = traj_ctx(d, hm, cm, meta, gear_w)
         t = d["uptime"]
-        quiet, skin, cpuss = d["quiet"], d["skin"], d["cpuss_max"]
+        quiet = d["quiet"]
+        # 预测初态用因果 ZOH 温度 (仅历史样本, 与 validate 同口径, 评审 P1)。
+        quiet_c = d.get("quiet_zoh", quiet)
+        skin_c = d.get("skin_zoh", d["skin"])
+        cpuss_c = d.get("cpuss_max_zoh", d["cpuss_max"])
         N = len(t)
         for i in range(0, N - horizon, 5):
             # lead 只用满功率窗 (≥0.9×满功率, 旧标定口径): 低挡 T2 斜率小
@@ -273,7 +318,7 @@ def fit_sensor_lead(ctxs, levels, dp_path, gear_w, horizon=60, k_fit=15):
                 continue
             if not dyn_window_ok(meta, t[i], npu_w, gear_w_max):
                 continue
-            state = (float(cpuss[i]), float(skin[i]), float(quiet[i]))
+            state = (float(cpuss_c[i]), float(skin_c[i]), float(quiet_c[i]))
             t2, _ = pred._t2_path(sch, state, pc, 0.5, npu_w,
                                   sch.theta, float(horizon), 1.0)
             sl = np.gradient(t2)
@@ -317,7 +362,11 @@ def fit_sensor_dyn(ctxs, levels, dp_path, gear_w, lead_s,
         npu_w, pc, kind = traj_ctx(d, hm, cm, meta, gear_w)
         pf = npu_w / gear_w_max if gear_w_max > 0 else 1.0
         t = d["uptime"]
-        quiet, skin, cpuss, cap = d["quiet"], d["skin"], d["cpuss_max"], d["cap_pct"]
+        quiet, cap = d["quiet"], d["cap_pct"]
+        # 初态因果 ZOH (与 validate/lead 标定同口径, 评审 P1)。
+        quiet_c = d.get("quiet_zoh", quiet)
+        skin_c = d.get("skin_zoh", d["skin"])
+        cpuss_c = d.get("cpuss_max_zoh", d["cpuss_max"])
         N = len(t)
         on_segs = ([(p["start"], p["end"]) for p in meta.get("phases", [])
                     if p["name"].startswith("on_")] if kind == "alternating" else None)
@@ -328,7 +377,7 @@ def fit_sensor_dyn(ctxs, levels, dp_path, gear_w, lead_s,
                 # 窗口须完整落在单一 on 段内 (跨 off 的窗功率输入不恒定)。
                 if not any(a <= t[i] and t[i + horizon] <= b for a, b in on_segs):
                     continue
-            state = (float(cpuss[i]), float(skin[i]), float(quiet[i]))
+            state = (float(cpuss_c[i]), float(skin_c[i]), float(quiet_c[i]))
             t2, _ = pred._t2_path(sch, state, pc, 0.5, npu_w,
                                   sch.theta, float(horizon), 1.0)
             wins.append((t2, cap[i:i + horizon + 1], quiet[i:i + horizon + 1], pf))
@@ -389,6 +438,11 @@ def main():
             meta = json.load(f)
         phases = meta["phases"]
         d = load_sweep(csv_path)
+        # 统一到均匀 1s 网格 (与 validate load_traj 同口径, 评审 P1 §四):
+        # 采样实际间隔非严格 1s, 重采样后 i+horizon 即真实 h 秒;
+        # cap/频率 ZOH (不产生假档位), 温度离线插值 + *_zoh 因果初态。
+        d = resample_traj(d, min(p["start"] for p in phases),
+                          max(p["end"] for p in phases))
         t = d["uptime"]
         if meta.get("kind") == "alternating":
             # 交替轨迹无 heat/cool 命名: on 段并集作 heat (阈值/映射标定),

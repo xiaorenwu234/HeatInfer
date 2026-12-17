@@ -1,0 +1,96 @@
+{
+ "experiment": "perf_rank_r1",
+ "finding": "同挡位近同板温初态下结果分叉 (热历史不可观测)",
+ "trials": [
+  {
+   "name": "R0_g20",
+   "gear": 20,
+   "settle_s": 50.2,
+   "quiet0": 40.75,
+   "quiet_peak": 40.991,
+   "quiet_rise": 0.241,
+   "cap_min": 58.72,
+   "throttled": false
+  },
+  {
+   "name": "R0_g10",
+   "gear": 10,
+   "settle_s": 49.9,
+   "quiet0": 40.68,
+   "quiet_peak": 41.436,
+   "quiet_rise": 0.756,
+   "cap_min": 51.74,
+   "throttled": true
+  },
+  {
+   "name": "R0_g5",
+   "gear": 5,
+   "settle_s": 35.2,
+   "quiet0": 40.674,
+   "quiet_peak": 41.286,
+   "quiet_rise": 0.612,
+   "cap_min": 51.74,
+   "throttled": true
+  },
+  {
+   "name": "R1_g20",
+   "gear": 20,
+   "settle_s": 40.3,
+   "quiet0": 40.687,
+   "quiet_peak": 40.857,
+   "quiet_rise": 0.17,
+   "cap_min": 58.72,
+   "throttled": false
+  },
+  {
+   "name": "R1_g5",
+   "gear": 5,
+   "settle_s": 35.2,
+   "quiet0": 40.61,
+   "quiet_peak": 40.978,
+   "quiet_rise": 0.368,
+   "cap_min": 58.72,
+   "throttled": false
+  },
+  {
+   "name": "R1_g10",
+   "gear": 10,
+   "settle_s": 35.3,
+   "quiet0": 40.668,
+   "quiet_peak": 40.8,
+   "quiet_rise": 0.132,
+   "cap_min": 58.72,
+   "throttled": false
+  },
+  {
+   "name": "R2_g5",
+   "gear": 5,
+   "settle_s": 27.4,
+   "quiet0": 40.687,
+   "quiet_peak": 40.964,
+   "quiet_rise": 0.277,
+   "cap_min": 58.72,
+   "throttled": false
+  },
+  {
+   "name": "R2_g20",
+   "gear": 20,
+   "settle_s": 32.9,
+   "quiet0": 40.699,
+   "quiet_peak": 40.699,
+   "quiet_rise": 0.0,
+   "cap_min": 58.72,
+   "throttled": false
+  },
+  {
+   "name": "R2_g10",
+   "gear": 10,
+   "settle_s": 34.8,
+   "quiet0": 40.629,
+   "quiet_peak": 40.939,
+   "quiet_rise": 0.31,
+   "cap_min": 58.72,
+   "throttled": false
+  }
+ ]
+}

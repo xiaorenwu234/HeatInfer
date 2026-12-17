@@ -12,8 +12,15 @@ R(a) 动作后暂停恢复 (§9)。
 
 第三轮评审 (423b1de) bug 复现项 (完整正式参数, 不排除未辨识顶档):
 未知 entry 不锁死状态机 (§4); 未知阈值≠零风险 (§4); estimate 与
-estimate_sequence 恒定单动作逐位一致 (§5); 暂停/交替序列不施加满功率
+estimate_sequence 恒定单动作逐位一致 (§5); 暂停序列不施加满功率
 dyn (§5); lead 梯度 dt 不变性 (§6.1); 概率时间单调性 (§7)。
+
+第四轮评审 (b4fe10f) P0 复现项:
+C1 序列因果性: 等价动作序列 (默认补齐暂停 vs 显式暂停) 预测逐位一致;
+   相同动作前缀在分叉前预测一致 (未来暂停不得改变此前时刻, §二);
+C2 概率单调性: 任意 horizon (含非标定 22/23s) 与 dt 下 F(h) 不减 (§三);
+C3 门控逐时间步: 交替序列 on 段按时长门控启用 dyn, 短 on/暂停后
+   重新运行不启用 (取代旧窗级 w_min 全窗 lead-only 断言)。
 
 用法: python3 test_perf_headroom.py            # 测主仓 heatinfer/perf_headroom.py
       python3 test_perf_headroom.py <dir>      # 测指定目录 (如 HeatInferCore/heatinfer)
@@ -44,6 +51,22 @@ PARAMS["models"] = {s: dict(m, levels=_anchor_levels(m["levels"]))
                     for s, m in PARAMS["models"].items()}
 SKIN = PARAMS["models"]["skin"]["levels"]
 QUIET = PARAMS["models"]["quiet"]["levels"]
+# 历史评审复现锚点冻结到评审时阈值快照 (与 _anchor_levels 同纪律):
+# 后续重标定阈值会漂移 (如 skin entry 44.76→44.93), 评审表温度锚点
+# (44.74/44.76/48.47/53.92) 与概率锚点 (64.2%/54.7%/38.8%) 须固定输入
+# 才可复现; 当前参数行为由 C1-C4 与正式参数专项 (EF/FULL) 覆盖。
+REVIEW_SKIN = [
+    {"cap_pct": 63.95, "entry_C": None, "exit_C": None},
+    {"cap_pct": 58.72, "entry_C": 44.76, "exit_C": None},
+    {"cap_pct": 51.74, "entry_C": 48.47, "exit_C": 42.98},
+    {"cap_pct": 44.77, "entry_C": 53.92, "exit_C": 47.77},
+]
+REVIEW_QUIET = [
+    {"cap_pct": 63.95, "entry_C": None, "exit_C": None},
+    {"cap_pct": 58.72, "entry_C": 38.13, "exit_C": None},
+    {"cap_pct": 51.74, "entry_C": 41.10, "exit_C": 41.02},
+    {"cap_pct": 44.77, "entry_C": 46.05, "exit_C": 46.01},
+]
 
 FAILS = []
 
@@ -62,26 +85,26 @@ def approx(name, got, want, tol=1e-6):
         FAILS.append(name)
 
 
-print("== 评审表 (skin 域, 升温) ==")
-h = ph.ThermalHysteresis(SKIN).reset(sensor_T=30.0)
+print("== 评审表 (skin 域, 升温; 冻结评审时阈值) ==")
+h = ph.ThermalHysteresis(REVIEW_SKIN).reset(sensor_T=30.0)
 check("skin 44.74 → 63.95", h.step(44.74), 63.95)
 check("skin 44.76 → 58.72 (进入 L1)", h.step(44.76), 58.72)
 check("skin 45.0 → 58.72 (不立即退出)", h.step(45.0), 58.72)
 check("skin 48.47 → 51.74 (进入 L2)", h.step(48.47), 51.74)
 
 print("== 冷却不跳档 (skin 域, 逐级恢复) ==")
-h = ph.ThermalHysteresis(SKIN).reset(sensor_T=30.0)
+h = ph.ThermalHysteresis(REVIEW_SKIN).reset(sensor_T=30.0)
 h.step(54.0)
 check("skin 54 → 44.77 (最深档)", h.current_cap(), 44.77)
 check("cool 47.7 → 51.74 (单步)", h.step(47.7), 51.74)
 check("cool 42.9 → 58.72 (单步)", h.step(42.9), 58.72)
 check("cool 40.0 → 63.95 (单步)", h.step(40.0), 63.95)
-h2 = ph.ThermalHysteresis(SKIN).reset(sensor_T=30.0)
+h2 = ph.ThermalHysteresis(REVIEW_SKIN).reset(sensor_T=30.0)
 h2.step(54.0)
 check("大温差单拍只升一档 (54→30)", h2.step(30.0), 51.74)
 
 print("== 冷却不跳档 (quiet 域) ==")
-q = ph.ThermalHysteresis(QUIET).reset(sensor_T=30.0)
+q = ph.ThermalHysteresis(REVIEW_QUIET).reset(sensor_T=30.0)
 q.step(47.0)
 check("quiet 47 → 44.77", q.current_cap(), 44.77)
 check("quiet cool 45.9 → 51.74", q.step(45.9), 51.74)
@@ -89,7 +112,7 @@ check("quiet cool 40.9 → 58.72", q.step(40.9), 58.72)
 check("quiet cool 38.0 → 63.95", q.step(38.0), 63.95)
 
 print("== 未辨识 exit / 不变量 / 方向门控 ==")
-h = ph.ThermalHysteresis(SKIN)
+h = ph.ThermalHysteresis(REVIEW_SKIN)
 check("uncertainty 列出 null exit 档", h.uncertainty(), [1])
 for k in range(1, h.n):
     e, x = h._entry[k], h._exit_of(k)
@@ -100,13 +123,13 @@ check("进入 L1 后同拍保持 (无振荡)", h.step(44.76), 58.72)
 check("uncertain 标记 (null exit 已触发)", h.uncertain, True)
 
 print("== reset(cap_pct) 在线 re-sync ==")
-h = ph.ThermalHysteresis(SKIN).reset(cap_pct=51.74)
+h = ph.ThermalHysteresis(REVIEW_SKIN).reset(cap_pct=51.74)
 check("re-sync 到 51.74 档", h.current_cap(), 51.74)
 h.step(43.0)  # reset 后首拍方向未知按升温处理, 先建立方向基准
 check("re-sync 后降温升一档", h.step(42.0), 58.72)
 
 print("== StepCeiling 无迟滞基线 ==")
-s = ph.StepCeiling(SKIN)
+s = ph.StepCeiling(REVIEW_SKIN)
 check("step 44.74 → 63.95", s.cap(44.74), 63.95)
 check("step 44.76 → 58.72", s.cap(44.76), 58.72)
 check("step 48.47 → 51.74", s.cap(48.47), 51.74)
@@ -114,6 +137,23 @@ check("step 53.92 → 44.77", s.cap(53.92), 44.77)
 
 print("== 别名兼容 ==")
 check("PerformanceLossEstimator 别名", ph.PerformanceLossEstimator is ph.CpuPerformanceCeilingPredictor, True)
+
+print("== 第四轮 C3 时间对齐字段语义 (评审 §四 反例) ==")
+# 反例: 9.3s cap58.72 / 10.3s cap51.74, 旧版线性插值 10.0s 得 53.834%
+# (假档位) 且用了 10.3s 未来观测。零阶保持后 10.0s=58.72 (最近已观测),
+# 因果温度 quiet_zoh=41.0 (不用未来), 离线真值 quiet 插值=41.14。
+from fit_perf_model import resample_traj  # noqa: E402
+_ds = {"uptime": np.array([9.3, 10.3]),
+       "cpu7_cap": np.array([58.72, 51.74]),
+       "cpu7_hw": np.array([100.0, 100.0]),
+       "cap_pct": np.array([58.72, 51.74]),
+       "quiet": np.array([41.0, 41.2])}
+_dr = resample_traj(_ds)
+check("C3 网格 10.0s", float(_dr["uptime"][0]), 10.0)
+check("C3 cap 零阶保持=58.72 (非假档 53.834)", float(_dr["cap_pct"][0]), 58.72)
+check("C3 cpu7_cap 零阶保持", float(_dr["cpu7_cap"][0]), 58.72)
+approx("C3 因果温度 quiet_zoh=41.0 (不泄漏未来)", float(_dr["quiet_zoh"][0]), 41.0)
+approx("C3 离线真值 quiet 插值=41.14", float(_dr["quiet"][0]), 41.14, tol=1e-6)
 
 # ---- 第二轮评审 bug 复现项 (需 scheduler + 双热容标定参数) ----
 RESULTS = os.path.join(TARGET, "..", "results")
@@ -159,8 +199,13 @@ if os.path.exists(DP_PATH) and os.path.exists(GEARS_PATH):
     check("step 无迟滞回落 (41.0→58.72)", float(cap[-1]), 58.72)
 
     print("== §4 限频概率用初始档 (评审复现场景) ==")
-    # 固定 sigma=0.8961 (评审复现口径), 不受后续峰值残差标定影响。
-    EST4 = ph.CpuPerformanceCeilingPredictor(PARAMS, residual_std=0.8961)
+    # 固定 sigma=0.8961 + 评审时 quiet 阈值快照 (复现口径), 不受后续
+    # 峰值残差/阈值重标定影响。
+    PARAMS4 = dict(PARAMS)
+    PARAMS4["levels"] = REVIEW_QUIET
+    PARAMS4["models"] = dict(PARAMS["models"])
+    PARAMS4["models"]["quiet"] = dict(PARAMS["models"]["quiet"], levels=REVIEW_QUIET)
+    EST4 = ph.CpuPerformanceCeilingPredictor(PARAMS4, residual_std=0.8961)
     EST4.peak_residual_std = {}
     EST4.sensor_lead_s = 0.0
     EST4.dyn_gain = 0.0
@@ -294,12 +339,22 @@ if os.path.exists(DP_PATH) and os.path.exists(GEARS_PATH):
     check("init_cap=顶档 同样会降档", mf2["min_cap"] < 69.0, True)
 
     print("== §4 未知阈值≠零风险 ==")
-    top_idx = next(k for k, r in enumerate(EF.levels) if r.get("entry_C") is None)
-    nxt, skipped = EF._next_entry(top_idx)
+    # cold1 冷启动标定后顶档 entry 已辨识 (100→98.26→69.77 全已知),
+    # 本语义回归用合成未知档复现: 次高档 entry 置 None (模拟未辨识 OPP),
+    # 验证越过未知档仍找更深已知阈值 + 风险非零 + 不确定标记。
+    lv_unk = [dict(r) for r in FQUIET]
+    lv_unk[1]["entry_C"] = None
+    p_unk = dict(FULL)
+    p_unk["levels"] = lv_unk
+    p_unk["models"] = {s: dict(m, levels=lv_unk) if s == "quiet" else m
+                       for s, m in FULL["models"].items()}
+    EU = ph.CpuPerformanceCeilingPredictor(p_unk)
+    top_idx = 0
+    nxt, skipped = EU._next_entry(top_idx)
     check("顶档之下找到更深已知阈值", nxt is not None, True)
     check("标记越过未辨识档", skipped, True)
-    mtop = EF.estimate(SCH, (60., 55., 40.8), 2., 1., GW[0], THETA,
-                       horizon=15., init_cap=EF.levels[top_idx]["cap_pct"])
+    mtop = EU.estimate(SCH, (60., 55., 40.8), 2., 1., GW[0], THETA,
+                       horizon=15., init_cap=EU.levels[top_idx]["cap_pct"])
     check("顶档起步风险非零 (旧版 0%)", mtop["throttle_probability"] > 0.0, True)
     check("风险不确定标记输出", mtop["throttle_risk_uncertain"], True)
 
@@ -315,7 +370,7 @@ if os.path.exists(DP_PATH) and os.path.exists(GEARS_PATH):
         approx(f"{ms}ms 概率一致", mb["throttle_probability"],
                ma["throttle_probability"], tol=1e-6)
 
-    print("== §5 暂停/交替序列不施加满功率 dyn ==")
+    print("== §5 暂停序列不施加满功率 dyn / 交替逐时间步门控 ==")
     mp_seq = EF.estimate_sequence(SCH, STATE, 2., 1., THETA, [(-1, 60)],
                                   horizon=60., init_cap=58.72, gear_w=GW)
     mp_single = EF.estimate(SCH, STATE, 2., 1., 0.0, THETA,
@@ -323,19 +378,73 @@ if os.path.exists(DP_PATH) and os.path.exists(GEARS_PATH):
     check("全程暂停序列 = 暂停单动作", mp_seq["min_cap"], mp_single["min_cap"])
     approx("全程暂停末温一致", mp_seq["t2_path"][-1], mp_single["t2_path"][-1], tol=1e-6)
     if EF.dyn_gain > 0 and EF.dyn_calibrated_w > 0:
-        # 交替序列窗内含暂停 (w=0) → 最低功率门控关闭 dyn, 传感器路径应与
-        # lead-only 预测器逐位一致 (均值门控会漏放: 30on/30off 均值 0.5
-        # 满功率仍过 0.25 门控, 旧版缺省更是全程满功率 dyn)。
+        # 第四轮评审 C3: 门控逐时间步演化 (取代旧窗级 w_min 语义)。
+        # 长 on 段 (elapsed>=45s) 启用 dyn → 与 lead-only 不同;
+        # 短 on/暂停后重新运行 (tau 清零) 不启用 → 与 lead-only 逐位一致。
         EF_leadonly = ph.CpuPerformanceCeilingPredictor(FULL)
         EF_leadonly.dyn_gain = 0.0
         acts = [(0, 30), (-1, 30)]
         m_alt = EF.estimate_sequence(SCH, STATE, 2., 1., THETA, acts,
-                                     horizon=60., init_cap=58.72, gear_w=GW)
+                                     horizon=60., init_cap=58.72, gear_w=GW,
+                                     power_elapsed_s=90.)
         m_lo = EF_leadonly.estimate_sequence(SCH, STATE, 2., 1., THETA, acts,
-                                             horizon=60., init_cap=58.72, gear_w=GW)
-        check("交替序列 sensor 路径 = lead-only (dyn 未被误施加)",
-              np.allclose(m_alt["sensor_path"], m_lo["sensor_path"]), True)
-        check("窗内最低功率 0 → dyn 关闭", EF._dyn_enabled(npu_w=0.0), False)
+                                             horizon=60., init_cap=58.72, gear_w=GW,
+                                             power_elapsed_s=90.)
+        check("长 on 交替序列 dyn 启用 (sensor 不同于 lead-only)",
+              not np.allclose(m_alt["sensor_path"], m_lo["sensor_path"]), True)
+        m_alt0 = EF.estimate_sequence(SCH, STATE, 2., 1., THETA, acts,
+                                      horizon=60., init_cap=58.72, gear_w=GW,
+                                      power_elapsed_s=0.)
+        m_lo0 = EF_leadonly.estimate_sequence(SCH, STATE, 2., 1., THETA, acts,
+                                              horizon=60., init_cap=58.72, gear_w=GW,
+                                              power_elapsed_s=0.)
+        check("短 on 交替序列 dyn 关闭 (= lead-only)",
+              np.allclose(m_alt0["sensor_path"], m_lo0["sensor_path"]), True)
+        m_re = EF.estimate_sequence(SCH, STATE, 2., 1., THETA,
+                                    [(-1, 20), (0, 40)], horizon=60.,
+                                    init_cap=58.72, gear_w=GW, power_elapsed_s=90.)
+        m_re_lo = EF_leadonly.estimate_sequence(SCH, STATE, 2., 1., THETA,
+                                                [(-1, 20), (0, 40)], horizon=60.,
+                                                init_cap=58.72, gear_w=GW,
+                                                power_elapsed_s=90.)
+        check("暂停后重新运行 tau 清零 (40s<45s 不启用)",
+              np.allclose(m_re["sensor_path"], m_re_lo["sensor_path"]), True)
+        check("零功率门控关闭", EF._dyn_enabled(npu_w=0.0), False)
+
+    print("== 第四轮 C1 序列因果性 (评审 §二 反例) ==")
+    # 反例锚点: state=(60,55,40), cap58.72, pc2/pg1, 10ms, elapsed90, h60。
+    # 旧版显式暂停 1s 把 w_min 拉到 0 → 29s 提前降档 51.74/97.36%;
+    # 逐时间步门控后三者前缀一致, 均不降档。
+    S0 = (60.0, 55.0, 40.0)
+    seq_kw = dict(horizon=60., init_cap=58.72, gear_w=GW, power_elapsed_s=90.)
+    m60 = EF.estimate_sequence(SCH, S0, 2., 1., THETA, [(10, 60)], **seq_kw)
+    m59d = EF.estimate_sequence(SCH, S0, 2., 1., THETA, [(10, 59)], **seq_kw)
+    m59e = EF.estimate_sequence(SCH, S0, 2., 1., THETA, [(10, 59), (-1, 1)], **seq_kw)
+    check("C1 默认补齐暂停 = 显式暂停 (功率轨迹相同)",
+          m59d["power_timeline_W"], m59e["power_timeline_W"])
+    for k in ("cap_path", "sensor_path", "t2_path", "min_cap",
+              "time_to_throttle", "throttle_probability", "incremental_debt"):
+        check(f"C1 等价序列 {k} 逐位一致", m59d[k], m59e[k])
+    check("C1 反例消除: 显式暂停不再 29s 降档", m59e["time_to_throttle"], None)
+    check("C1 反例消除: min_cap 保持 58.72", m59e["min_cap"], 58.72)
+    # 回归 2: 相同动作前缀在分叉之前 (t<branch) 预测一致 (MPC/DP 基础)。
+    # 分叉边界点本身 lead 中心差分会 peek 一步 (与标定口径一致),
+    # 故严格前缀取 t<branch; 边界点 T2 仍一致 (阶跃响应 basis[0]=0)。
+    mA = EF.estimate_sequence(SCH, S0, 2., 1., THETA, [(0, 60)], **seq_kw)
+    mB = EF.estimate_sequence(SCH, S0, 2., 1., THETA, [(0, 30), (-1, 30)], **seq_kw)
+    for k in ("cap_path", "sensor_path", "t2_path"):
+        check(f"C1 前缀一致 {k}[:30] (30s 分叉)", mB[k][:30], mA[k][:30])
+    check("C1 分叉边界 T2 一致", mB["t2_path"][30], mA["t2_path"][30])
+    mC = EF.estimate_sequence(SCH, S0, 2., 1., THETA, [(0, 20), (10, 40)], **seq_kw)
+    for k in ("cap_path", "sensor_path", "t2_path"):
+        check(f"C1 前缀一致(20s 分叉) {k}[:20]", mC[k][:20], mA[k][:20])
+    # 拆分等价: 同一恒定动作拆成多段不改变预测。
+    mS = EF.estimate_sequence(SCH, S0, 2., 1., THETA, [(10, 30), (10, 30)], **seq_kw)
+    mF = EF.estimate_sequence(SCH, S0, 2., 1., THETA, [(10, 60)], **seq_kw)
+    check("C1 拆分等价 min_cap", mS["min_cap"], mF["min_cap"])
+    check("C1 拆分等价 TTT", mS["time_to_throttle"], mF["time_to_throttle"])
+    approx("C1 拆分等价概率", mS["throttle_probability"],
+           mF["throttle_probability"], tol=1e-9)
 
     print("== §6.1 lead 梯度 dt 不变性 ==")
     el2 = ph.CpuPerformanceCeilingPredictor(FULL)
@@ -362,6 +471,83 @@ if os.path.exists(DP_PATH) and os.path.exists(GEARS_PATH):
                         horizon=float(hh), init_cap=58.72)["throttle_probability"]
             for hh in (5, 15, 30, 60)]
     check("10ms 挡同样单调", all(ps10[i] <= ps10[i + 1] + 1e-9 for i in range(3)), True)
+
+    print("== 第四轮 C2 概率单调性: 非标定 horizon + dt (评审 §三 反例) ==")
+    # 反例锚点: 初温 40.1, cap58.72, 满速; 旧版 22s 93.68% → 23s 71.21%
+    # (最近邻 sigma 15→30 跳变且未保留 22s 前缀风险)。
+    S401 = (60.0, 55.0, 40.1)
+    eF = ph.CpuPerformanceCeilingPredictor(FULL)  # 正式 peak_residual_std_C
+    scan = [1, 2, 3, 4, 5, 7, 10, 14, 15, 16, 21, 22, 23, 24, 29, 30, 31,
+            45, 59, 60]
+    pf = [eF.estimate(SCH, S401, 2., 1., GW[0], THETA,
+                      horizon=float(hh), init_cap=58.72)["throttle_probability"]
+          for hh in scan]
+    check("C2 全 horizon 扫描单调 (含 22→23s)",
+          all(pf[i] <= pf[i + 1] + 1e-9 for i in range(len(pf) - 1)), True)
+    check("C2 反例消除: P(23s)>=P(22s)", pf[scan.index(23)] >= pf[scan.index(22)] - 1e-9,
+          True)
+    for dt in (0.5, 2.0, 3.0):
+        pd = [eF.estimate(SCH, S401, 2., 1., GW[0], THETA,
+                          horizon=float(hh), dt=dt,
+                          init_cap=58.72)["throttle_probability"]
+              for hh in (5, 15, 22, 23, 30, 60)]
+        check(f"C2 dt={dt} 单调 (含非整除末端)",
+              all(pd[i] <= pd[i + 1] + 1e-9 for i in range(len(pd) - 1)), True)
+    # 序列接口同口径单调 (estimate_sequence 与 estimate 共用 _metrics)。
+    pseq = [eF.estimate_sequence(SCH, S401, 2., 1., THETA, [(0, hh)],
+                                 horizon=float(hh), init_cap=58.72,
+                                 gear_w=GW)["throttle_probability"]
+            for hh in (5, 15, 22, 23, 30, 60)]
+    check("C2 序列接口单调", all(pseq[i] <= pseq[i + 1] + 1e-9
+                                 for i in range(len(pseq) - 1)), True)
+
+    print("== 第四轮 C4 前台时变功率 (评审 P1 §6.2: T4 cool 停载) ==")
+    # 恒定前台 timeline 与标量口径等价 (叠加线性性自检)。
+    mL = EF.estimate_sequence(SCH, S0, 2., 1., THETA, [(10, 60)], **seq_kw)
+    mT = EF.estimate_sequence(SCH, S0, 2., 1., THETA, [(10, 60)],
+                              pc_timeline=np.full(61, 2.0),
+                              pg_timeline=np.full(61, 1.0), **seq_kw)
+    for k in ("t2_path", "cap_path", "sensor_path"):
+        check(f"C4 恒定前台 timeline = 标量口径 {k}",
+              np.allclose(mT[k], mL[k], atol=1e-9, rtol=0), True)
+    # 前台因果性: 30s 后停载不影响此前预测 (与动作前缀一致同口径)。
+    tlA = np.full(61, 6.0)
+    tlB = np.concatenate([np.full(31, 6.0), np.full(30, 1.0)])
+    mA4 = EF.estimate_sequence(SCH, S0, 1., 0.5, THETA, [(-1, 60)],
+                               horizon=60., init_cap=58.72, gear_w=GW,
+                               pc_timeline=tlA)
+    mB4 = EF.estimate_sequence(SCH, S0, 1., 0.5, THETA, [(-1, 60)],
+                               horizon=60., init_cap=58.72, gear_w=GW,
+                               pc_timeline=tlB)
+    for k in ("t2_path", "cap_path", "sensor_path"):
+        check(f"C4 前台前缀一致 {k}[:30]", mB4[k][:30], mA4[k][:30])
+    check("C4 停载后末温更低", mB4["t2_path"][-1] < mA4["t2_path"][-1], True)
+    # validate 助手语义: cpu_load heat 段=load_pc, cool 段回落基线。
+    from validate_perf_models import fg_timeline_in_window
+    meta4 = {"kind": "cpu_load",
+             "phases": [{"name": "heat", "start": 100.0, "end": 160.0},
+                        {"name": "cool", "start": 160.0, "end": 220.0}]}
+    tlw = fg_timeline_in_window(meta4, 140.0, 60.0, 1.0, 6.0)
+    check("C4 T4 窗口 heat 段 6W", tlw[:20].tolist(), [6.0] * 20)
+    check("C4 T4 窗口 cool 段回落基线 1W", tlw[20:].tolist(), [1.0] * 41)
+    tlw2 = fg_timeline_in_window({"kind": "npu_max", "phases": []},
+                                 0.0, 60.0, 1.0, None)
+    check("C4 非 cpu_load 前台恒定", tlw2.tolist(), [1.0] * 61)
+
+    print("== 第四轮 C5 OOD 初态 (超出已知最高档须标记不确定) ==")
+    # v2 T1 冷启动 33°C 实测 cap=100% 曾超出当时已知最高档 69.77;
+    # cold1 标定后 100% 已入档位集 (不再 OOD)。判据自适应: 超出当前
+    # 已知最高档的初态须显式标记不确定, 不静默 snap。
+    top_cap = EF.levels[0]["cap_pct"]
+    mO = EF.estimate(SCH, (50.2, 40.7, 33.1), 1., 0.5, GW[0], THETA,
+                     horizon=5., init_cap=top_cap + 5.0)
+    check("C5 OOD 超出已知最高档标记不确定", mO["init_uncertain"], True)
+    mK = EF.estimate(SCH, (50.2, 40.7, 33.1), 1., 0.5, GW[0], THETA,
+                     horizon=5., init_cap=top_cap)
+    check("C5 已知最高档不再标记 (cold1 后 100% 已辨识)",
+          mK["init_uncertain"], False)
+    mN = EF.estimate(SCH, S0, 2., 1., GW[0], THETA, horizon=5., init_cap=58.72)
+    check("C5 正常初态不标记", mN["init_uncertain"], False)
 else:
     print("== 跳过 scheduler 相关复现项 (缺 dual_params/gears) ==")
 
