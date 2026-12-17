@@ -1,0 +1,578 @@
+#!/usr/bin/env python3
+"""实验 1.7: 性能上限模型动物园 + 独立轨迹事件级泛化验证。
+
+回应评审: 传感器/模型选择由独立测试轨迹上的预测能力决定, 允许无迟滞模型竞争。
+训练/测试按完整轨迹划分 (标定轨迹 perf_sweep 作训练, perf_traj_* 作独立测试),
+杜绝相邻采样点泄漏。事件级指标以"cap 降档转移"为单位, 而非采样点。
+
+模型动物园:
+  Persistence       cap(t+h)=cap(t)
+  Quiet-Step        无迟滞阶梯 (quiet 阈值)
+  Skin-Step         无迟滞阶梯 (skin 阈值)
+  Quiet-Hysteresis  quiet 进入/退出状态机
+  Skin-Hysteresis   skin 进入/退出状态机
+  HeatInfer-Full    RC 预测 T2 → sensor → 状态机 (完整管线)
+
+两种评测口径 (对应评审 §6 的两类验证任务):
+  (a) 给定实测温度轨迹, 隔离 cap 模型质量 (sensor_T 直接实测) —— 只证明
+      "温度→性能映射" 准确, 不等价于提前预测能力;
+  (b) 端到端: 仅用当前状态+动作经 RC 预测温度 → 状态机, 每 horizon 报告
+      温度 RMSE / cap RMSE / 限频事件 P/R/F1 / 首次限频时刻误差;
+      并按 horizon 标定峰值残差 e_H = max_[0,H] 实测 - max_[0,H] 预测
+      (写回 peak_residual_std_C, 不同 horizon 残差不可混用)。
+
+指标: 未来 5/15/30/60s cap RMSE; 限频事件 Precision/Recall/F1; 限频/恢复时刻误差;
+      动作排序 (反事实增量)。
+验收: 若 Quiet-Step/Quiet-Hysteresis 不劣于 Skin 模型则接受 quiet 主路径;
+      完整模型相对 Persistence/Step 基线在事件预测上有可量化增益才保留迟滞复杂度。
+注意: 当前测试轨迹同时承担模型选择与残差校准, 严格意义上已是验证集;
+      论文最终指标需另采未参与选择的 held-out 轨迹。
+输出: results/perf_model_comparison.json
+"""
+import argparse
+import glob
+import json
+import os
+
+import numpy as np
+
+import perf_headroom as ph
+from fit_perf_model import load_sweep, assign_level
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RESULTS = os.path.join(ROOT, "results")
+DATA = os.path.join(ROOT, "data")
+HORIZONS = [5, 15, 30, 60]
+EVENT_TOL_S = 5.0
+# 热传播滞后容差 (τ_q≈20s): MAX 动作的限频效应可滞后到 off 段初才显现,
+# 动作排序实测窗口须允许滞后归属, 否则把传播滞后误判为排序错误。
+ACTION_LAG_S = 15.0
+
+
+# ---------------- 数据加载 ----------------
+def load_traj(csv_path, phases_path):
+    with open(phases_path) as f:
+        meta = json.load(f)
+    phases = meta["phases"]
+    d = load_sweep(csv_path)
+    t = d["uptime"]
+    start = min(p["start"] for p in phases)
+    end = max(p["end"] for p in phases)
+    mask = (t >= start) & (t <= end)
+    return d, mask, meta
+
+
+def discover_test_trajs(pattern):
+    """按完整轨迹发现独立测试集 (perf_traj_*), 每条 csv+phases 配对。"""
+    out = []
+    for ph_path in sorted(glob.glob(pattern)):
+        csv_path = ph_path.replace("_phases.json", ".csv")
+        if os.path.exists(csv_path):
+            out.append((csv_path, ph_path))
+    return out
+
+
+# ---------------- 事件级指标 ----------------
+def detect_events(idx_path, t):
+    down, up = [], []
+    for i in range(1, len(idx_path)):
+        if idx_path[i] > idx_path[i - 1]:
+            down.append((float(t[i]), int(idx_path[i])))
+        elif idx_path[i] < idx_path[i - 1]:
+            up.append((float(t[i]), int(idx_path[i])))
+    return down, up
+
+
+def match_events(pred_ev, meas_ev, tol=EVENT_TOL_S):
+    """贪心按时间邻近 + 同目标档匹配; 返回 (匹配数, 匹配时刻误差列表, 用掉的 meas 索引)。"""
+    used, errs = set(), []
+    for tp, lp in pred_ev:
+        best, bd = None, tol + 1.0
+        for j, (tm, lm) in enumerate(meas_ev):
+            if j in used or lm != lp:
+                continue
+            dd = abs(tp - tm)
+            if dd <= tol and dd < bd:
+                bd, best = dd, j
+        if best is not None:
+            used.add(best)
+            errs.append(bd)
+    return len(used), errs, used
+
+
+def event_prf(pred_ev, meas_ev, tol=EVENT_TOL_S):
+    m, errs, _ = match_events(pred_ev, meas_ev, tol)
+    prec = m / len(pred_ev) if pred_ev else (1.0 if not meas_ev else 0.0)
+    rec = m / len(meas_ev) if meas_ev else (1.0 if not pred_ev else 0.0)
+    f1 = 2 * prec * rec / (prec + rec) if (prec + rec) > 0 else 0.0
+    return {"precision": round(prec, 4), "recall": round(rec, 4), "f1": round(f1, 4),
+            "n_pred": len(pred_ev), "n_meas": len(meas_ev), "n_matched": m,
+            "timing_err_s": round(float(np.mean(errs)), 3) if errs else None}
+
+
+# ---------------- cap 模型 (口径 a: 实测温度) ----------------
+def step_path(model_levels, sensor_T):
+    return ph.StepCeiling(model_levels).cap(np.asarray(sensor_T))
+
+
+def hyst_path(model_levels, sensor_T, init_cap):
+    h = ph.ThermalHysteresis(model_levels)
+    h.reset(cap_pct=init_cap)
+    return np.array([h.step(x) for x in sensor_T])
+
+
+def future_h_rmse(cap_model, sensor_T, meas_cap, levels, h, stride=5):
+    """cap_model: 'persistence'|'step'|'hyst'。从每个 i 用实测 cap[i] 起步预测 i+h。"""
+    lv = [r["cap_pct"] for r in levels]
+    meas_idx = assign_level(meas_cap, lv)
+    N = len(sensor_T)
+    errs = []
+    step = ph.StepCeiling(levels) if cap_model == "step" else None
+    for i in range(0, N - h, stride):
+        if cap_model == "persistence":
+            pred = meas_cap[i]
+        elif cap_model == "step":
+            pred = float(step.cap(sensor_T[i + h]))
+        else:  # hyst
+            hh = ph.ThermalHysteresis(levels)
+            hh.reset(cap_pct=meas_cap[i])
+            for j in range(i + 1, i + h + 1):
+                hh.step(sensor_T[j])
+            pred = hh.current_cap()
+        errs.append((pred - meas_cap[i + h]) ** 2)
+    return float(np.sqrt(np.mean(errs))) if errs else None
+
+
+def eval_model_a(name, cap_model, model_levels, sensor_T, meas_cap, t, levels):
+    """口径 a: 全轨迹 cap 路径回放 + 事件级指标 + future-h RMSE。"""
+    lv = [r["cap_pct"] for r in levels]
+    meas_idx = assign_level(meas_cap, lv)
+    if cap_model == "persistence":
+        pred_cap = np.full_like(meas_cap, meas_cap[0])
+    elif cap_model == "step":
+        pred_cap = step_path(model_levels, sensor_T)
+    else:
+        pred_cap = hyst_path(model_levels, sensor_T, meas_cap[0])
+    pred_idx = assign_level(pred_cap, lv)
+    rmse = float(np.sqrt(np.mean((pred_cap - meas_cap) ** 2)))
+    acc = float(np.mean(pred_idx == meas_idx))
+    md, mu = detect_events(meas_idx, t)
+    pd, pu = detect_events(pred_idx, t)
+    fh = {str(h): future_h_rmse(cap_model, sensor_T, meas_cap, model_levels, h)
+          for h in HORIZONS}
+    fh = {k: (round(v, 3) if v is not None else None) for k, v in fh.items()}
+    return {"level_accuracy": round(acc, 4), "cap_rmse_pp": round(rmse, 3),
+            "future_h_rmse_pp": fh,
+            "throttle_event": event_prf(pd, md),
+            "recovery_event": event_prf(pu, mu)}
+
+
+# ---------------- 口径 b: RC 预测温度完整管线 ----------------
+def npu_w_for_kind(meta, gear_w):
+    kind = meta.get("kind", "npu_max")
+    params = meta.get("params", {})
+    if kind == "paced":
+        return gear_w.get(params.get("sleep_ms", 0), gear_w.get(0, 12.58))
+    if kind == "cpu_load":
+        return 0.0
+    return gear_w.get(0, 12.58)  # npu_max / alternating on
+
+
+def power_elapsed_at(meta, ti):
+    """ti 时刻前连续高功率时长 (s)。交替轨迹按 on 段链累计 (off 清零);
+    持续负荷轨迹 (npu_max/paced/cpu_load) 按 heat 起点累计。"""
+    phases = meta.get("phases", [])
+    if meta.get("kind") == "alternating":
+        cur = 0.0
+        for p in sorted(phases, key=lambda x: x["start"]):
+            if p["name"].startswith("on_") and p["start"] <= ti:
+                cur += min(p["end"], ti) - p["start"]
+            elif p["name"].startswith("off_") and p["start"] < ti:
+                cur = 0.0
+        return cur
+    heat = next((p for p in phases if p["name"] == "heat"), None)
+    return max(0.0, ti - heat["start"]) if heat else float("inf")
+
+
+def eval_model_b(predictor, sch, d, mask, meas_cap, levels, meta, gear_w,
+                 pc=1.0, pg=0.5, stride=10):
+    """口径 b 端到端: 仅用 i 时刻状态+动作经 RC 预测未来温度 → 状态机。
+    每 horizon: cap RMSE / 温度 RMSE / 降频事件 P/R/F1 (窗口内匹配);
+    峰值残差 e_H = max_[0,H] 实测 quiet - max_[0,H] 预测 quiet (按 horizon
+    分别标定, 供 throttle_probability 的 sigma)。raw 残差/事件计数返回供
+    跨轨迹池化 (不写入报告)。"""
+    t = d["uptime"][mask]
+    quiet = d["quiet"][mask]
+    skin = d["skin"][mask]
+    cpuss = d["cpuss_max"][mask]
+    mc = meas_cap
+    N = len(t)
+    npu_w = npu_w_for_kind(meta, gear_w)
+    if meta.get("kind") == "cpu_load":
+        pc = 6.0  # CPU busy-loop 前台等效入热
+    theta = sch.theta
+    lv = [r["cap_pct"] for r in levels]
+    meas_idx = assign_level(mc, lv)
+    max_h = max(HORIZONS)
+    errs = {h: [] for h in HORIZONS}
+    temp_sq = {h: [] for h in HORIZONS}
+    peak_resid = {h: [] for h in HORIZONS}
+    events = {h: {"n_pred": 0, "n_meas": 0, "n_matched": 0, "errs": []}
+              for h in HORIZONS}
+    temp_resid = []
+    for i in range(0, N - max_h, stride):
+        state = (float(cpuss[i]), float(skin[i]), float(quiet[i]))
+        t2, _ = predictor._t2_path(sch, state, pc, pg, npu_w, theta, max_h, 1.0)
+        # 耦合演化: 无 sensor_dyn 时与旧 sensor_from_t2+状态机逐点等价;
+        # 有动力学时 quiet 修正与预测 cap 定点迭代 (见 perf_headroom)。
+        # 功率/时长门控: 交替短 on 段/低挡下关闭 (未标定条件)。
+        sensor, caps, _ = predictor._sensor_cap_path(
+            t2, mc[i], npu_w=npu_w, power_elapsed_s=power_elapsed_at(meta, t[i]))
+        pred_idx = assign_level(caps, lv)
+        for h in HORIZONS:
+            errs[h].append((caps[h] - mc[i + h]) ** 2)
+            # 逐点温度误差 (quiet 域, 预测传感器温度 vs 实测 quiet)
+            temp_sq[h].extend(((sensor[:h + 1] - quiet[i:i + h + 1]) ** 2).tolist())
+            # 峰值残差 e_H: 整段至少越线一次的风险用峰值误差标定,
+            # 而非单点残差 (评审 §5)。
+            peak_resid[h].append(float(np.max(quiet[i:i + h + 1])
+                                       - np.max(sensor[:h + 1])))
+            # 端到端事件级: 预测窗口 [i, i+h] 内降档 vs 实测同窗口降档
+            pd, _ = detect_events(pred_idx[:h + 1], t[i:i + h + 1])
+            md, _ = detect_events(meas_idx[i:i + h + 1], t[i:i + h + 1])
+            m, merrs, _ = match_events(pd, md)
+            ev = events[h]
+            ev["n_pred"] += len(pd)
+            ev["n_meas"] += len(md)
+            ev["n_matched"] += m
+            ev["errs"].extend(merrs)
+        # 兼容旧口径: 60s 端点单点残差 (与峰值残差分开记录, 不混用)
+        temp_resid.append(float(t2[max_h]) - float(quiet[i + max_h]))
+    fh = {str(h): (round(float(np.sqrt(np.mean(v))), 3) if v else None)
+          for h, v in errs.items()}
+    trmse = {str(h): (round(float(np.sqrt(np.mean(v))), 4) if v else None)
+             for h, v in temp_sq.items()}
+    resid_std = float(np.std(temp_resid)) if temp_resid else None
+    ev_sum = {}
+    for h in HORIZONS:
+        ev = events[h]
+        p = ev["n_matched"] / ev["n_pred"] if ev["n_pred"] else (
+            1.0 if ev["n_meas"] == 0 else 0.0)
+        r = ev["n_matched"] / ev["n_meas"] if ev["n_meas"] else (
+            1.0 if ev["n_pred"] == 0 else 0.0)
+        f1 = 2 * p * r / (p + r) if (p + r) > 0 else 0.0
+        ev_sum[str(h)] = {"precision": round(p, 4), "recall": round(r, 4),
+                          "f1": round(f1, 4), "n_pred": ev["n_pred"],
+                          "n_meas": ev["n_meas"], "n_matched": ev["n_matched"],
+                          "timing_err_s": round(float(np.mean(ev["errs"])), 3)
+                          if ev["errs"] else None}
+    return {"future_h_rmse_pp": fh,
+            "temp_rmse_by_horizon_C": trmse,
+            "throttle_event_by_horizon": ev_sum,
+            "temp_residual_std_C": round(resid_std, 4) if resid_std is not None else None,
+            "n_eval": len(temp_resid), "npu_w": round(npu_w, 3)}, \
+        {"peak_resid": peak_resid, "events": events}
+
+
+def eval_action_ranking(predictor, sch, d, mask, meas_cap, meta, gear_w,
+                        pc=1.0, pg=0.5):
+    """动作排序准确率: 交替启停轨迹 (T3) 每轮 on(MAX)/off(暂停) 构成天然动作对。
+    预测排序 (compare_actions 反事实增量) vs 实测排序; 实测用档位化后相对
+    自身初始档的最大回撤。MAX 效应窗口 = [on_start, off_start+LAG] (含热传播
+    滞后归属), 暂停效应窗口 = [off_start+LAG, off_end+LAG] (排除继承的滞后
+    限频); 回撤无差异的轮次不计入。"""
+    phases = meta.get("phases", [])
+    t = d["uptime"][mask]
+    quiet, skin, cpuss = d["quiet"][mask], d["skin"][mask], d["cpuss_max"][mask]
+    theta = sch.theta
+    w_max = gear_w.get(0, 12.58)
+    lv = [r["cap_pct"] for r in predictor.levels]
+    mc_lvl = np.array(lv)[assign_level(meas_cap, lv)]
+    correct, n = 0, 0
+    for p_on in phases:
+        if not p_on["name"].startswith("on_"):
+            continue
+        r = p_on["name"][3:]
+        p_off = next((p for p in phases if p["name"] == f"off_{r}"), None)
+        if p_off is None:
+            continue
+        ion = np.where((t >= p_on["start"]) & (t <= p_off["start"] + ACTION_LAG_S))[0]
+        ioff = np.where((t >= p_off["start"] + ACTION_LAG_S)
+                        & (t <= p_off["end"] + ACTION_LAG_S))[0]
+        if len(ion) < 2 or len(ioff) < 2:
+            continue
+        # 档位化后相对各窗口自身初始档的最大回撤; 消除初态继承与抖动混杂。
+        drop_on = float(mc_lvl[ion[0]] - np.min(mc_lvl[ion]))
+        drop_off = float(mc_lvl[ioff[0]] - np.min(mc_lvl[ioff]))
+        if abs(drop_on - drop_off) < 0.5:
+            continue  # 实测回撤无差异, 无排序信息
+        i0 = int(np.where(t >= p_on["start"])[0][0])
+        state = (float(cpuss[i0]), float(skin[i0]), float(quiet[i0]))
+        horizon = float(p_on["end"] - p_on["start"]) + ACTION_LAG_S
+        ranked = predictor.compare_actions(
+            sch, state, pc, pg, theta, [("MAX", w_max), ("pause", 0.0)],
+            horizon=horizon, init_cap=float(meas_cap[i0]))
+        pos = {r_["name"]: k for k, r_ in enumerate(ranked)}
+        pred_max_worse = pos["MAX"] > pos["pause"]
+        obs_max_worse = drop_on > drop_off
+        correct += int(pred_max_worse == obs_max_worse)
+        n += 1
+    if not n:
+        return None
+    return {"action_ranking_accuracy": round(correct / n, 4), "n_pairs": n}
+
+
+# ---------------- 主流程 ----------------
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--params", default=os.path.join(RESULTS, "perf_headroom_params.json"))
+    ap.add_argument("--test-glob", default=os.path.join(DATA, "perf_traj_*_phases.json"))
+    ap.add_argument("--dp", default=os.path.join(RESULTS, "dual_params.json"))
+    ap.add_argument("--gears", default=os.path.join(RESULTS, "pace_v3_gears_npu_gears.json"))
+    ap.add_argument("--redline", type=float, default=45.0)
+    ap.add_argument("--no-rc", action="store_true", help="跳过口径 b (RC 完整管线)")
+    ap.add_argument("--out", default=os.path.join(RESULTS, "perf_model_comparison.json"))
+    args = ap.parse_args()
+
+    params = ph.load_params(args.params)
+    levels = params["levels"]
+    models = params.get("models", {})
+    quiet_levels = models.get("quiet", {}).get("levels", levels)
+    skin_levels = models.get("skin", {}).get("levels", levels)
+    sel_sensor = params["sensor"]
+
+    test_trajs = discover_test_trajs(args.test_glob)
+    if not test_trajs:
+        raise SystemExit(f"未找到独立测试轨迹 ({args.test_glob}); 先运行 run_perf_trajectories.py")
+    print(f"[validate_models] 独立测试轨迹 {len(test_trajs)} 条; 标定传感器={sel_sensor}", flush=True)
+
+    # 模型动物园定义 (口径 a)
+    zoo_a = [
+        ("Persistence", "persistence", levels),
+        ("Quiet-Step", "step", quiet_levels),
+        ("Skin-Step", "step", skin_levels),
+        ("Quiet-Hysteresis", "hyst", quiet_levels),
+        ("Skin-Hysteresis", "hyst", skin_levels),
+    ]
+
+    # RC 管线 (口径 b) 可选
+    sch = predictor = gear_w = None
+    if not args.no_rc and os.path.exists(args.dp):
+        from scheduler import Scheduler
+        with open(args.dp) as f:
+            dp = json.load(f)
+        sch = Scheduler(dp, args.redline, horizon=float(max(HORIZONS)))
+        predictor = ph.CpuPerformanceCeilingPredictor(params)
+        gear_w = {0: 12.58, 5: 7.78, 10: 4.82, 20: 3.99, 40: 3.46, 80: 1.83}
+        if os.path.exists(args.gears):
+            with open(args.gears) as f:
+                gear_w = {g["sleep_ms"]: float(g["equivalent_W"])
+                          for g in json.load(f)["gears"]}
+
+    per_traj = []
+    agg_a = {name: [] for name, _, _ in zoo_a}
+    agg_b = []
+    raw_b = []  # 跨轨迹池化: 峰值残差 raw + 事件计数 (不写入报告)
+    for csv_path, ph_path in test_trajs:
+        d, mask, meta = load_traj(csv_path, ph_path)
+        t = d["uptime"][mask]
+        meas_cap = d["cap_pct"][mask]
+        name = meta.get("name", os.path.basename(csv_path))
+        print(f"\n[validate_models] === {name} (n={int(mask.sum())}, kind={meta.get('kind')}) ===",
+              flush=True)
+        rec = {"name": name, "kind": meta.get("kind"), "n": int(mask.sum()),
+               "start_temp_C": meta.get("start_temp_C"), "models_a": {}}
+        for mname, cap_model, mlevels in zoo_a:
+            sensor_T = d["quiet"][mask] if mname.startswith("Quiet") or mname == "Persistence" \
+                else d["skin"][mask]
+            res = eval_model_a(mname, cap_model, mlevels, sensor_T, meas_cap, t, levels)
+            rec["models_a"][mname] = res
+            agg_a[mname].append(res)
+            te = res["throttle_event"]
+            print(f"  {mname:18s} acc={res['level_accuracy']:.3f} rmse={res['cap_rmse_pp']:5.2f}pp "
+                  f"event P/R/F1={te['precision']:.2f}/{te['recall']:.2f}/{te['f1']:.2f} "
+                  f"(n_meas={te['n_meas']})", flush=True)
+        if predictor is not None:
+            rb, raw = eval_model_b(predictor, sch, d, mask, meas_cap, levels, meta, gear_w)
+            rec["model_b"] = rb
+            agg_b.append(rb)
+            raw_b.append(raw)
+            ev15 = rb["throttle_event_by_horizon"].get("15", {})
+            print(f"  {'HeatInfer-Full(b)':18s} future-h RMSE={rb['future_h_rmse_pp']} "
+                  f"tempRMSE={rb['temp_rmse_by_horizon_C']} "
+                  f"event15 P/R/F1={ev15.get('precision')}/{ev15.get('recall')}/{ev15.get('f1')} "
+                  f"resid_std(endpoint60)={rb['temp_residual_std_C']}°C", flush=True)
+            if meta.get("kind") == "alternating":
+                ar = eval_action_ranking(predictor, sch, d, mask, meas_cap, meta, gear_w)
+                if ar:
+                    rec["action_ranking"] = ar
+                    print(f"  {'action-ranking':18s} accuracy={ar['action_ranking_accuracy']:.3f} "
+                          f"(n_pairs={ar['n_pairs']})", flush=True)
+        per_traj.append(rec)
+
+    # 聚合 (按轨迹平均事件级指标)
+    def aggregate(results):
+        if not results:
+            return {}
+        keys = results[0].keys()
+        out = {}
+        for k in keys:
+            vals = [r[k] for r in results if isinstance(r.get(k), (int, float))]
+            if vals:
+                out[k] = round(float(np.mean(vals)), 4)
+            elif isinstance(results[0].get(k), dict):
+                # 嵌套数值字典 (如 future_h_rmse_pp) 逐键平均
+                sub = {}
+                for sk in results[0][k]:
+                    sv = [r[k][sk] for r in results
+                          if isinstance(r.get(k), dict) and isinstance(r[k].get(sk), (int, float))]
+                    if sv:
+                        sub[sk] = round(float(np.mean(sv)), 4)
+                if sub:
+                    out[k] = sub
+        # 事件级 micro 汇总 (合并所有轨迹事件; 仅口径 a 有事件键)
+        for evk in ("throttle_event", "recovery_event"):
+            if evk not in results[0]:
+                continue
+            np_ = sum(r[evk]["n_pred"] for r in results)
+            nm = sum(r[evk]["n_meas"] for r in results)
+            nmt = sum(r[evk]["n_matched"] for r in results)
+            p = nmt / np_ if np_ else (1.0 if nm == 0 else 0.0)
+            rc = nmt / nm if nm else (1.0 if np_ == 0 else 0.0)
+            f1 = 2 * p * rc / (p + rc) if (p + rc) > 0 else 0.0
+            out[evk + "_micro"] = {"precision": round(p, 4), "recall": round(rc, 4),
+                                   "f1": round(f1, 4), "n_pred": np_, "n_meas": nm,
+                                   "n_matched": nmt}
+        return out
+
+    summary_a = {name: aggregate(agg_a[name]) for name, _, _ in zoo_a}
+    summary_b = aggregate(agg_b) if agg_b else {}
+    # 口径 b 跨轨迹池化: 峰值残差 e_H 按 horizon 分别求 std (样本池化而非
+    # 轨迹平均, 避免小样本轨迹权重失真); 事件计数合并求 micro P/R/F1。
+    peak_std_map, pooled_events = {}, {}
+    if raw_b:
+        for h in HORIZONS:
+            pool = [x for r in raw_b for x in r["peak_resid"][h]]
+            if pool:
+                peak_std_map[str(h)] = round(float(np.std(pool)), 4)
+            np_ = sum(r["events"][h]["n_pred"] for r in raw_b)
+            nm = sum(r["events"][h]["n_meas"] for r in raw_b)
+            nmt = sum(r["events"][h]["n_matched"] for r in raw_b)
+            errs = [e for r in raw_b for e in r["events"][h]["errs"]]
+            p = nmt / np_ if np_ else (1.0 if nm == 0 else 0.0)
+            rc = nmt / nm if nm else (1.0 if np_ == 0 else 0.0)
+            f1 = 2 * p * rc / (p + rc) if (p + rc) > 0 else 0.0
+            pooled_events[str(h)] = {
+                "precision": round(p, 4), "recall": round(rc, 4), "f1": round(f1, 4),
+                "n_pred": np_, "n_meas": nm, "n_matched": nmt,
+                "timing_err_s": round(float(np.mean(errs)), 3) if errs else None}
+        summary_b["peak_residual_std_C"] = peak_std_map
+        summary_b["throttle_event_by_horizon_micro"] = pooled_events
+    ar_vals = [r["action_ranking"]["action_ranking_accuracy"] for r in per_traj
+               if "action_ranking" in r]
+    summary_action = ({"action_ranking_accuracy": round(float(np.mean(ar_vals)), 4),
+                       "n_trajectories": len(ar_vals)} if ar_vals else {})
+
+    # 温度残差 std → 校准 throttle_probability (写回 params 供预测器使用)。
+    # 峰值残差按 horizon 分别标定 (e_H), 预测器 _sigma_for 就近取用;
+    # 全局 residual_std_C 仅作无峰值表时的回退 (旧 60s 端点单点口径)。
+    resid_std = summary_b.get("temp_residual_std_C")
+    if resid_std:
+        params["residual_std_C"] = resid_std
+    if peak_std_map:
+        params["peak_residual_std_C"] = peak_std_map
+
+    # 验收判定: quiet 是否足够 + 迟滞是否有可量化增益
+    def f1_of(name):
+        return summary_a[name].get("throttle_event_micro", {}).get("f1", 0.0)
+
+    quiet_best = max(f1_of("Quiet-Step"), f1_of("Quiet-Hysteresis"))
+    skin_best = max(f1_of("Skin-Step"), f1_of("Skin-Hysteresis"))
+    quiet_sufficient = quiet_best >= skin_best - 0.02
+    hyst_gain_quiet = f1_of("Quiet-Hysteresis") - f1_of("Quiet-Step")
+    hyst_gain_skin = f1_of("Skin-Hysteresis") - f1_of("Skin-Step")
+    persistence_f1 = f1_of("Persistence")
+    best_step = max(f1_of("Quiet-Step"), f1_of("Skin-Step"))
+    complexity_justified = max(hyst_gain_quiet, hyst_gain_skin) > 0.02 or \
+        max(quiet_best, skin_best) > persistence_f1 + 0.02
+
+    verdict = {
+        "quiet_sufficient": bool(quiet_sufficient),
+        "quiet_best_event_f1": round(quiet_best, 4),
+        "skin_best_event_f1": round(skin_best, 4),
+        "hysteresis_gain_quiet_f1": round(hyst_gain_quiet, 4),
+        "hysteresis_gain_skin_f1": round(hyst_gain_skin, 4),
+        "persistence_event_f1": round(persistence_f1, 4),
+        "complexity_justified": bool(complexity_justified),
+        "recommended_sensor": "quiet" if quiet_sufficient else "skin",
+        "residual_std_C": resid_std,
+        "peak_residual_std_C": peak_std_map or None,
+        "note": "事件级 (cap 降档转移) 独立测试轨迹泛化; quiet 不劣于 skin 则接受 quiet 主路径; "
+                "口径 a=实测温度映射验证, 口径 b=端到端提前预测 (含每 horizon 事件级指标); "
+                "测试轨迹已参与模型选择/残差校准, 论文需另采 held-out 轨迹",
+    }
+
+    # 最终模型选择 (纯预测竞争): 推荐传感器候选中按事件 micro-F1 降序,
+    # 并列按平均 cap RMSE 升序; 写回 params 的 selected_model/selection_evidence。
+    rec_sensor = verdict["recommended_sensor"]
+    cands = [n for n, _, _ in zoo_a if n.lower().startswith(rec_sensor)]
+
+    def rank_key(n):
+        return (summary_a[n].get("throttle_event_micro", {}).get("f1", 0.0),
+                -summary_a[n].get("cap_rmse_pp", 1e9))
+    selected_model = max(cands, key=rank_key)
+    evidence = {
+        "method": "independent_test_event_level",
+        "test_trajectories": [r["name"] for r in per_traj],
+        "selected_model": selected_model,
+        "recommended_sensor": rec_sensor,
+        "event_micro_f1": {n: summary_a[n].get("throttle_event_micro", {}).get("f1")
+                           for n, _, _ in zoo_a},
+        "mean_cap_rmse_pp": {n: summary_a[n].get("cap_rmse_pp") for n, _, _ in zoo_a},
+        "verdict": verdict,
+    }
+    params["selected_model"] = selected_model
+    params["selection_evidence"] = evidence
+    try:
+        with open(args.params) as f:
+            pf = json.load(f)
+        pf["selected_model"] = selected_model
+        pf["selection_evidence"] = evidence
+        if resid_std:
+            pf["residual_std_C"] = resid_std
+        if peak_std_map:
+            pf["peak_residual_std_C"] = peak_std_map
+        with open(args.params, "w") as f:
+            json.dump(pf, f, indent=2, ensure_ascii=False)
+        print(f"[validate_models] 写回 selected_model={selected_model} "
+              f"residual_std_C={resid_std}°C peak_residual_std_C={peak_std_map} "
+              f"→ {args.params}", flush=True)
+    except OSError:
+        pass
+
+    report = {"selected_sensor_provisional": sel_sensor,
+              "selected_model": selected_model,
+              "n_test_trajectories": len(test_trajs),
+              "horizons_s": HORIZONS, "event_tol_s": EVENT_TOL_S,
+              "per_trajectory": per_traj,
+              "summary_a_measured_temp": summary_a,
+              "summary_b_rc_pipeline": summary_b,
+              "summary_action_ranking": summary_action,
+              "verdict": verdict}
+    os.makedirs(os.path.dirname(args.out), exist_ok=True)
+    with open(args.out, "w") as f:
+        json.dump(report, f, indent=2, ensure_ascii=False)
+
+    print("\n[validate_models] === 汇总 (独立测试轨迹事件级 micro-F1) ===", flush=True)
+    for name, _, _ in zoo_a:
+        mi = summary_a[name].get("throttle_event_micro", {})
+        print(f"  {name:18s} throttle F1={mi.get('f1', 0):.3f} "
+              f"P={mi.get('precision', 0):.3f} R={mi.get('recall', 0):.3f} "
+              f"(n_meas={mi.get('n_meas', 0)})", flush=True)
+    print(f"[validate_models] verdict={verdict}", flush=True)
+    print(f"[validate_models] DONE → {args.out}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

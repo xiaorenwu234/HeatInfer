@@ -1,0 +1,1332 @@
+{
+  "selected_sensor_provisional": "quiet",
+  "selected_model": "Quiet-Hysteresis",
+  "n_test_trajectories": 5,
+  "horizons_s": [
+    5,
+    15,
+    30,
+    60
+  ],
+  "event_tol_s": 5.0,
+  "per_trajectory": [
+    {
+      "name": "T1",
+      "kind": "npu_max",
+      "n": 369,
+      "start_temp_C": 41.86,
+      "models_a": {
+        "Persistence": {
+          "level_accuracy": 0.8076,
+          "cap_rmse_pp": 3.06,
+          "future_h_rmse_pp": {
+            "5": 1.155,
+            "15": 2.028,
+            "30": 2.931,
+            "60": 4.341
+          },
+          "throttle_event": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "n_pred": 0,
+            "n_meas": 1,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "recovery_event": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "n_pred": 0,
+            "n_meas": 1,
+            "n_matched": 0,
+            "timing_err_s": null
+          }
+        },
+        "Quiet-Step": {
+          "level_accuracy": 0.9973,
+          "cap_rmse_pp": 0.363,
+          "future_h_rmse_pp": {
+            "5": 0.004,
+            "15": 0.004,
+            "30": 0.004,
+            "60": 0.004
+          },
+          "throttle_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 1,
+            "n_meas": 1,
+            "n_matched": 1,
+            "timing_err_s": 0.0
+          },
+          "recovery_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 1,
+            "n_meas": 1,
+            "n_matched": 1,
+            "timing_err_s": 1.28
+          }
+        },
+        "Skin-Step": {
+          "level_accuracy": 0.1843,
+          "cap_rmse_pp": 11.288,
+          "future_h_rmse_pp": {
+            "5": 11.162,
+            "15": 11.083,
+            "30": 11.261,
+            "60": 11.794
+          },
+          "throttle_event": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "n_pred": 2,
+            "n_meas": 1,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "recovery_event": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "n_pred": 2,
+            "n_meas": 1,
+            "n_matched": 0,
+            "timing_err_s": null
+          }
+        },
+        "Quiet-Hysteresis": {
+          "level_accuracy": 1.0,
+          "cap_rmse_pp": 0.004,
+          "future_h_rmse_pp": {
+            "5": 0.004,
+            "15": 0.004,
+            "30": 0.004,
+            "60": 0.004
+          },
+          "throttle_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 1,
+            "n_meas": 1,
+            "n_matched": 1,
+            "timing_err_s": 0.0
+          },
+          "recovery_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 1,
+            "n_meas": 1,
+            "n_matched": 1,
+            "timing_err_s": 0.0
+          }
+        },
+        "Skin-Hysteresis": {
+          "level_accuracy": 0.8076,
+          "cap_rmse_pp": 3.058,
+          "future_h_rmse_pp": {
+            "5": 0.816,
+            "15": 1.433,
+            "30": 2.071,
+            "60": 3.068
+          },
+          "throttle_event": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "n_pred": 0,
+            "n_meas": 1,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "recovery_event": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "n_pred": 0,
+            "n_meas": 1,
+            "n_matched": 0,
+            "timing_err_s": null
+          }
+        }
+      },
+      "model_b": {
+        "future_h_rmse_pp": {
+          "5": 0.004,
+          "15": 1.771,
+          "30": 2.505,
+          "60": 5.01
+        },
+        "temp_rmse_by_horizon_C": {
+          "5": 0.1132,
+          "15": 0.3233,
+          "30": 0.6983,
+          "60": 1.5353
+        },
+        "throttle_event_by_horizon": {
+          "5": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "n_pred": 1,
+            "n_meas": 1,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "15": {
+            "precision": 0.3333,
+            "recall": 0.5,
+            "f1": 0.4,
+            "n_pred": 3,
+            "n_meas": 2,
+            "n_matched": 1,
+            "timing_err_s": 1.31
+          },
+          "30": {
+            "precision": 0.4,
+            "recall": 0.6667,
+            "f1": 0.5,
+            "n_pred": 5,
+            "n_meas": 3,
+            "n_matched": 2,
+            "timing_err_s": 0.655
+          },
+          "60": {
+            "precision": 0.1176,
+            "recall": 0.3333,
+            "f1": 0.1739,
+            "n_pred": 17,
+            "n_meas": 6,
+            "n_matched": 2,
+            "timing_err_s": 0.655
+          }
+        },
+        "temp_residual_std_C": 1.5819,
+        "n_eval": 31,
+        "npu_w": 12.578
+      }
+    },
+    {
+      "name": "T2_10",
+      "kind": "paced",
+      "n": 563,
+      "start_temp_C": 41.95,
+      "models_a": {
+        "Persistence": {
+          "level_accuracy": 1.0,
+          "cap_rmse_pp": 0.0,
+          "future_h_rmse_pp": {
+            "5": 0.0,
+            "15": 0.0,
+            "30": 0.0,
+            "60": 0.0
+          },
+          "throttle_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "recovery_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          }
+        },
+        "Quiet-Step": {
+          "level_accuracy": 1.0,
+          "cap_rmse_pp": 0.004,
+          "future_h_rmse_pp": {
+            "5": 0.004,
+            "15": 0.004,
+            "30": 0.004,
+            "60": 0.004
+          },
+          "throttle_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "recovery_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          }
+        },
+        "Skin-Step": {
+          "level_accuracy": 0.0782,
+          "cap_rmse_pp": 10.137,
+          "future_h_rmse_pp": {
+            "5": 10.096,
+            "15": 9.893,
+            "30": 9.962,
+            "60": 10.112
+          },
+          "throttle_event": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "n_pred": 5,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "recovery_event": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "n_pred": 5,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          }
+        },
+        "Quiet-Hysteresis": {
+          "level_accuracy": 1.0,
+          "cap_rmse_pp": 0.004,
+          "future_h_rmse_pp": {
+            "5": 0.004,
+            "15": 0.004,
+            "30": 0.004,
+            "60": 0.004
+          },
+          "throttle_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "recovery_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          }
+        },
+        "Skin-Hysteresis": {
+          "level_accuracy": 1.0,
+          "cap_rmse_pp": 0.004,
+          "future_h_rmse_pp": {
+            "5": 0.004,
+            "15": 0.004,
+            "30": 0.004,
+            "60": 0.004
+          },
+          "throttle_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "recovery_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          }
+        }
+      },
+      "model_b": {
+        "future_h_rmse_pp": {
+          "5": 0.004,
+          "15": 0.004,
+          "30": 0.004,
+          "60": 0.004
+        },
+        "temp_rmse_by_horizon_C": {
+          "5": 0.1313,
+          "15": 0.156,
+          "30": 0.2394,
+          "60": 0.4558
+        },
+        "throttle_event_by_horizon": {
+          "5": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "15": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "30": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "60": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          }
+        },
+        "temp_residual_std_C": 0.6884,
+        "n_eval": 51,
+        "npu_w": 4.822
+      }
+    },
+    {
+      "name": "T2_40",
+      "kind": "paced",
+      "n": 432,
+      "start_temp_C": 41.88,
+      "models_a": {
+        "Persistence": {
+          "level_accuracy": 1.0,
+          "cap_rmse_pp": 0.0,
+          "future_h_rmse_pp": {
+            "5": 0.0,
+            "15": 0.0,
+            "30": 0.0,
+            "60": 0.0
+          },
+          "throttle_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "recovery_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          }
+        },
+        "Quiet-Step": {
+          "level_accuracy": 1.0,
+          "cap_rmse_pp": 0.004,
+          "future_h_rmse_pp": {
+            "5": 0.004,
+            "15": 0.004,
+            "30": 0.004,
+            "60": 0.004
+          },
+          "throttle_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "recovery_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          }
+        },
+        "Skin-Step": {
+          "level_accuracy": 0.0,
+          "cap_rmse_pp": 10.642,
+          "future_h_rmse_pp": {
+            "5": 10.474,
+            "15": 10.226,
+            "30": 9.819,
+            "60": 8.839
+          },
+          "throttle_event": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "n_pred": 2,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "recovery_event": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "n_pred": 2,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          }
+        },
+        "Quiet-Hysteresis": {
+          "level_accuracy": 1.0,
+          "cap_rmse_pp": 0.004,
+          "future_h_rmse_pp": {
+            "5": 0.004,
+            "15": 0.004,
+            "30": 0.004,
+            "60": 0.004
+          },
+          "throttle_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "recovery_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          }
+        },
+        "Skin-Hysteresis": {
+          "level_accuracy": 1.0,
+          "cap_rmse_pp": 0.004,
+          "future_h_rmse_pp": {
+            "5": 0.004,
+            "15": 0.004,
+            "30": 0.004,
+            "60": 0.004
+          },
+          "throttle_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "recovery_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          }
+        }
+      },
+      "model_b": {
+        "future_h_rmse_pp": {
+          "5": 0.004,
+          "15": 0.004,
+          "30": 0.004,
+          "60": 0.004
+        },
+        "temp_rmse_by_horizon_C": {
+          "5": 0.1246,
+          "15": 0.1359,
+          "30": 0.1112,
+          "60": 0.1408
+        },
+        "throttle_event_by_horizon": {
+          "5": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "15": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "30": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "60": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          }
+        },
+        "temp_residual_std_C": 0.1731,
+        "n_eval": 38,
+        "npu_w": 3.455
+      }
+    },
+    {
+      "name": "T3",
+      "kind": "alternating",
+      "n": 325,
+      "start_temp_C": 39.61,
+      "models_a": {
+        "Persistence": {
+          "level_accuracy": 0.08,
+          "cap_rmse_pp": 6.692,
+          "future_h_rmse_pp": {
+            "5": 0.872,
+            "15": 1.535,
+            "30": 2.225,
+            "60": 2.347
+          },
+          "throttle_event": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "n_pred": 0,
+            "n_meas": 1,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "recovery_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          }
+        },
+        "Quiet-Step": {
+          "level_accuracy": 1.0,
+          "cap_rmse_pp": 0.004,
+          "future_h_rmse_pp": {
+            "5": 0.004,
+            "15": 0.004,
+            "30": 0.004,
+            "60": 0.004
+          },
+          "throttle_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 1,
+            "n_meas": 1,
+            "n_matched": 1,
+            "timing_err_s": 0.0
+          },
+          "recovery_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          }
+        },
+        "Skin-Step": {
+          "level_accuracy": 0.1415,
+          "cap_rmse_pp": 11.135,
+          "future_h_rmse_pp": {
+            "5": 11.197,
+            "15": 11.202,
+            "30": 11.483,
+            "60": 10.734
+          },
+          "throttle_event": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "n_pred": 6,
+            "n_meas": 1,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "recovery_event": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "n_pred": 6,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          }
+        },
+        "Quiet-Hysteresis": {
+          "level_accuracy": 1.0,
+          "cap_rmse_pp": 0.004,
+          "future_h_rmse_pp": {
+            "5": 0.004,
+            "15": 0.004,
+            "30": 0.004,
+            "60": 0.004
+          },
+          "throttle_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 1,
+            "n_meas": 1,
+            "n_matched": 1,
+            "timing_err_s": 0.0
+          },
+          "recovery_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          }
+        },
+        "Skin-Hysteresis": {
+          "level_accuracy": 0.7015,
+          "cap_rmse_pp": 4.971,
+          "future_h_rmse_pp": {
+            "5": 0.872,
+            "15": 2.364,
+            "30": 3.667,
+            "60": 2.347
+          },
+          "throttle_event": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "n_pred": 3,
+            "n_meas": 1,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "recovery_event": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "n_pred": 2,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          }
+        }
+      },
+      "model_b": {
+        "future_h_rmse_pp": {
+          "5": 0.004,
+          "15": 0.004,
+          "30": 0.004,
+          "60": 6.711
+        },
+        "temp_rmse_by_horizon_C": {
+          "5": 0.1129,
+          "15": 0.322,
+          "30": 0.8867,
+          "60": 2.487
+        },
+        "throttle_event_by_horizon": {
+          "5": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "15": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "n_pred": 1,
+            "n_meas": 1,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "30": {
+            "precision": 0.3333,
+            "recall": 0.3333,
+            "f1": 0.3333,
+            "n_pred": 3,
+            "n_meas": 3,
+            "n_matched": 1,
+            "timing_err_s": 1.22
+          },
+          "60": {
+            "precision": 0.0357,
+            "recall": 0.3333,
+            "f1": 0.0645,
+            "n_pred": 28,
+            "n_meas": 3,
+            "n_matched": 1,
+            "timing_err_s": 1.22
+          }
+        },
+        "temp_residual_std_C": 0.8674,
+        "n_eval": 27,
+        "npu_w": 12.578
+      },
+      "action_ranking": {
+        "action_ranking_accuracy": 1.0,
+        "n_pairs": 1
+      }
+    },
+    {
+      "name": "T4",
+      "kind": "cpu_load",
+      "n": 481,
+      "start_temp_C": 41.73,
+      "models_a": {
+        "Persistence": {
+          "level_accuracy": 0.6819,
+          "cap_rmse_pp": 3.935,
+          "future_h_rmse_pp": {
+            "5": 1.007,
+            "15": 1.763,
+            "30": 2.534,
+            "60": 3.707
+          },
+          "throttle_event": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "n_pred": 0,
+            "n_meas": 1,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "recovery_event": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "n_pred": 0,
+            "n_meas": 1,
+            "n_matched": 0,
+            "timing_err_s": null
+          }
+        },
+        "Quiet-Step": {
+          "level_accuracy": 0.9917,
+          "cap_rmse_pp": 0.636,
+          "future_h_rmse_pp": {
+            "5": 1.006,
+            "15": 1.017,
+            "30": 1.034,
+            "60": 1.07
+          },
+          "throttle_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 1,
+            "n_meas": 1,
+            "n_matched": 1,
+            "timing_err_s": 2.73
+          },
+          "recovery_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 1,
+            "n_meas": 1,
+            "n_matched": 1,
+            "timing_err_s": 2.6
+          }
+        },
+        "Skin-Step": {
+          "level_accuracy": 0.2162,
+          "cap_rmse_pp": 10.031,
+          "future_h_rmse_pp": {
+            "5": 10.074,
+            "15": 9.983,
+            "30": 10.094,
+            "60": 10.444
+          },
+          "throttle_event": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "n_pred": 2,
+            "n_meas": 1,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "recovery_event": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "n_pred": 2,
+            "n_meas": 1,
+            "n_matched": 0,
+            "timing_err_s": null
+          }
+        },
+        "Quiet-Hysteresis": {
+          "level_accuracy": 0.9938,
+          "cap_rmse_pp": 0.551,
+          "future_h_rmse_pp": {
+            "5": 0.712,
+            "15": 0.719,
+            "30": 0.731,
+            "60": 0.756
+          },
+          "throttle_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 1,
+            "n_meas": 1,
+            "n_matched": 1,
+            "timing_err_s": 2.73
+          },
+          "recovery_event": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 1,
+            "n_meas": 1,
+            "n_matched": 1,
+            "timing_err_s": 1.31
+          }
+        },
+        "Skin-Hysteresis": {
+          "level_accuracy": 0.6819,
+          "cap_rmse_pp": 3.932,
+          "future_h_rmse_pp": {
+            "5": 0.712,
+            "15": 1.246,
+            "30": 1.79,
+            "60": 2.62
+          },
+          "throttle_event": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "n_pred": 0,
+            "n_meas": 1,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "recovery_event": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "n_pred": 0,
+            "n_meas": 1,
+            "n_matched": 0,
+            "timing_err_s": null
+          }
+        }
+      },
+      "model_b": {
+        "future_h_rmse_pp": {
+          "5": 1.063,
+          "15": 1.064,
+          "30": 2.378,
+          "60": 4.512
+        },
+        "temp_rmse_by_horizon_C": {
+          "5": 0.1114,
+          "15": 0.1768,
+          "30": 0.4568,
+          "60": 1.3208
+        },
+        "throttle_event_by_horizon": {
+          "5": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "15": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "n_pred": 2,
+            "n_meas": 1,
+            "n_matched": 0,
+            "timing_err_s": null
+          },
+          "30": {
+            "precision": 0.1429,
+            "recall": 0.3333,
+            "f1": 0.2,
+            "n_pred": 7,
+            "n_meas": 3,
+            "n_matched": 1,
+            "timing_err_s": 1.36
+          },
+          "60": {
+            "precision": 0.05,
+            "recall": 0.1667,
+            "f1": 0.0769,
+            "n_pred": 20,
+            "n_meas": 6,
+            "n_matched": 1,
+            "timing_err_s": 1.36
+          }
+        },
+        "temp_residual_std_C": 1.1699,
+        "n_eval": 43,
+        "npu_w": 0.0
+      }
+    }
+  ],
+  "summary_a_measured_temp": {
+    "Persistence": {
+      "level_accuracy": 0.7139,
+      "cap_rmse_pp": 2.7374,
+      "future_h_rmse_pp": {
+        "5": 0.6068,
+        "15": 1.0652,
+        "30": 1.538,
+        "60": 2.079
+      },
+      "throttle_event": {
+        "precision": 0.4,
+        "recall": 0.4,
+        "f1": 0.4,
+        "n_pred": 0.0,
+        "n_meas": 0.6,
+        "n_matched": 0.0
+      },
+      "recovery_event": {
+        "precision": 0.6,
+        "recall": 0.6,
+        "f1": 0.6,
+        "n_pred": 0.0,
+        "n_meas": 0.4,
+        "n_matched": 0.0
+      },
+      "throttle_event_micro": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "n_pred": 0,
+        "n_meas": 3,
+        "n_matched": 0
+      },
+      "recovery_event_micro": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "n_pred": 0,
+        "n_meas": 2,
+        "n_matched": 0
+      }
+    },
+    "Quiet-Step": {
+      "level_accuracy": 0.9978,
+      "cap_rmse_pp": 0.2022,
+      "future_h_rmse_pp": {
+        "5": 0.2044,
+        "15": 0.2066,
+        "30": 0.21,
+        "60": 0.2172
+      },
+      "throttle_event": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_pred": 0.6,
+        "n_meas": 0.6,
+        "n_matched": 0.6,
+        "timing_err_s": 0.91
+      },
+      "recovery_event": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_pred": 0.4,
+        "n_meas": 0.4,
+        "n_matched": 0.4,
+        "timing_err_s": 1.94
+      },
+      "throttle_event_micro": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_pred": 3,
+        "n_meas": 3,
+        "n_matched": 3
+      },
+      "recovery_event_micro": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_pred": 2,
+        "n_meas": 2,
+        "n_matched": 2
+      }
+    },
+    "Skin-Step": {
+      "level_accuracy": 0.124,
+      "cap_rmse_pp": 10.6466,
+      "future_h_rmse_pp": {
+        "5": 10.6006,
+        "15": 10.4774,
+        "30": 10.5238,
+        "60": 10.3846
+      },
+      "throttle_event": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "n_pred": 3.4,
+        "n_meas": 0.6,
+        "n_matched": 0.0
+      },
+      "recovery_event": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "n_pred": 3.4,
+        "n_meas": 0.4,
+        "n_matched": 0.0
+      },
+      "throttle_event_micro": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "n_pred": 17,
+        "n_meas": 3,
+        "n_matched": 0
+      },
+      "recovery_event_micro": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "n_pred": 17,
+        "n_meas": 2,
+        "n_matched": 0
+      }
+    },
+    "Quiet-Hysteresis": {
+      "level_accuracy": 0.9988,
+      "cap_rmse_pp": 0.1134,
+      "future_h_rmse_pp": {
+        "5": 0.1456,
+        "15": 0.147,
+        "30": 0.1494,
+        "60": 0.1544
+      },
+      "throttle_event": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_pred": 0.6,
+        "n_meas": 0.6,
+        "n_matched": 0.6,
+        "timing_err_s": 0.91
+      },
+      "recovery_event": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_pred": 0.4,
+        "n_meas": 0.4,
+        "n_matched": 0.4,
+        "timing_err_s": 0.655
+      },
+      "throttle_event_micro": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_pred": 3,
+        "n_meas": 3,
+        "n_matched": 3
+      },
+      "recovery_event_micro": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_pred": 2,
+        "n_meas": 2,
+        "n_matched": 2
+      }
+    },
+    "Skin-Hysteresis": {
+      "level_accuracy": 0.8382,
+      "cap_rmse_pp": 2.3938,
+      "future_h_rmse_pp": {
+        "5": 0.4816,
+        "15": 1.0102,
+        "30": 1.5072,
+        "60": 1.6086
+      },
+      "throttle_event": {
+        "precision": 0.4,
+        "recall": 0.4,
+        "f1": 0.4,
+        "n_pred": 0.6,
+        "n_meas": 0.6,
+        "n_matched": 0.0
+      },
+      "recovery_event": {
+        "precision": 0.4,
+        "recall": 0.4,
+        "f1": 0.4,
+        "n_pred": 0.4,
+        "n_meas": 0.4,
+        "n_matched": 0.0
+      },
+      "throttle_event_micro": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "n_pred": 3,
+        "n_meas": 3,
+        "n_matched": 0
+      },
+      "recovery_event_micro": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "n_pred": 2,
+        "n_meas": 2,
+        "n_matched": 0
+      }
+    }
+  },
+  "summary_b_rc_pipeline": {
+    "future_h_rmse_pp": {
+      "5": 0.2158,
+      "15": 0.5694,
+      "30": 0.979,
+      "60": 3.2482
+    },
+    "temp_rmse_by_horizon_C": {
+      "5": 0.1187,
+      "15": 0.2228,
+      "30": 0.4785,
+      "60": 1.1879
+    },
+    "temp_residual_std_C": 0.8961,
+    "n_eval": 38.0,
+    "npu_w": 6.6866,
+    "peak_residual_std_C": {
+      "5": 0.0558,
+      "15": 0.2368,
+      "30": 0.5377,
+      "60": 1.4849
+    },
+    "throttle_event_by_horizon_micro": {
+      "5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "n_pred": 1,
+        "n_meas": 1,
+        "n_matched": 0,
+        "timing_err_s": null
+      },
+      "15": {
+        "precision": 0.1667,
+        "recall": 0.25,
+        "f1": 0.2,
+        "n_pred": 6,
+        "n_meas": 4,
+        "n_matched": 1,
+        "timing_err_s": 1.31
+      },
+      "30": {
+        "precision": 0.2667,
+        "recall": 0.4444,
+        "f1": 0.3333,
+        "n_pred": 15,
+        "n_meas": 9,
+        "n_matched": 4,
+        "timing_err_s": 0.973
+      },
+      "60": {
+        "precision": 0.0615,
+        "recall": 0.2667,
+        "f1": 0.1,
+        "n_pred": 65,
+        "n_meas": 15,
+        "n_matched": 4,
+        "timing_err_s": 0.973
+      }
+    }
+  },
+  "summary_action_ranking": {
+    "action_ranking_accuracy": 1.0,
+    "n_trajectories": 1
+  },
+  "verdict": {
+    "quiet_sufficient": true,
+    "quiet_best_event_f1": 1.0,
+    "skin_best_event_f1": 0.0,
+    "hysteresis_gain_quiet_f1": 0.0,
+    "hysteresis_gain_skin_f1": 0.0,
+    "persistence_event_f1": 0.0,
+    "complexity_justified": true,
+    "recommended_sensor": "quiet",
+    "residual_std_C": 0.8961,
+    "peak_residual_std_C": {
+      "5": 0.0558,
+      "15": 0.2368,
+      "30": 0.5377,
+      "60": 1.4849
+    },
+    "note": "事件级 (cap 降档转移) 独立测试轨迹泛化; quiet 不劣于 skin 则接受 quiet 主路径; 口径 a=实测温度映射验证, 口径 b=端到端提前预测 (含每 horizon 事件级指标); 测试轨迹已参与模型选择/残差校准, 论文需另采 held-out 轨迹"
+  }
+}

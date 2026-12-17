@@ -20,6 +20,16 @@ RUNFLAG = f"{REMOTE}/heatinfer.perf.run"
 # 电池安全边界远高于此, 危险阈 >60°C), 避免正常加热被误停。
 DEFAULT_LIMITS = {"quiet": 45.0, "skin": 57.0, "cpuss_max": 92.0, "batt": 45.0}
 
+# quiet 独立设备保护边界 (°C): 与实验目标 heat_target 解耦。调用方传入的
+# quiet 上限 (如 heat_target+3) 会被钳制到不超过此值, 避免高 heat_target
+# 实验把设备保护边界一并抬高。quiet 为虚拟节流传感器, 55°C 远高于标定
+# 最深档进入阈值 (46°C), 仅作 runaway 背停。
+QUIET_DEVICE_MAX_C = 55.0
+
+# 必要安全传感器: 缺失 (None) 时终止扫描而非跳过 (盲跑失去保护);
+# batt 非必需 (部分轨迹电池节点不可读, 缺失跳过)。
+REQUIRED_SENSORS = ("quiet", "skin", "cpuss_max")
+
 _ZONE_CACHE = {}
 
 
@@ -70,10 +80,15 @@ def quiet_temp():
 
 def safety_guard(temps, limits=None):
     """多传感器守卫: 任一可用传感器达到上限即抛 RuntimeError (触限停推理)。
-    缺失 (None) 的传感器跳过, 不阻断 (与采样缺失兜底一致)。"""
+    必要传感器 (REQUIRED_SENSORS) 缺失时同样抛错终止扫描; 非必需传感器
+    (batt) 缺失跳过。quiet 上限钳制到独立设备边界 QUIET_DEVICE_MAX_C。"""
     lim = dict(DEFAULT_LIMITS)
     if limits:
         lim.update(limits)
+    lim["quiet"] = min(lim["quiet"], QUIET_DEVICE_MAX_C)
+    missing = [k for k in REQUIRED_SENSORS if temps.get(k) is None]
+    if missing:
+        raise RuntimeError("必要安全传感器缺失, 终止扫描: " + ", ".join(missing))
     bad = []
     for k, limit in lim.items():
         v = temps.get(k)

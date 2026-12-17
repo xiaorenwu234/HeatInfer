@@ -76,9 +76,16 @@ while :; do
     now_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
 
     # 读慢环热挡位 + 租约校验
-    thermal_ms=$(awk '{print $1}' "$THERMAL" 2>/dev/null || echo "$MAX_MS")
-    thermal_ms=${thermal_ms:-$MAX_MS}
-    thermal_deadline=$(awk '{print $2}' "$THERMAL" 2>/dev/null || echo 0)
+    # 文件缺失/不可读/空 → 安全暂停 -1 (与租约过期一致);
+    # 不回退 MAX_MS (那会在慢环死亡/文件丢失时反而全速加热)。
+    if [ -f "$THERMAL" ]; then
+        thermal_ms=$(awk '{print $1}' "$THERMAL" 2>/dev/null)
+        thermal_deadline=$(awk '{print $2}' "$THERMAL" 2>/dev/null)
+    else
+        thermal_ms=""
+        thermal_deadline=""
+    fi
+    thermal_ms=${thermal_ms:--1}
     thermal_deadline=${thermal_deadline:-0}
     # 慢环租约过期 (12s) → 视为失效, 安全失效进入暂停 -1 (停止推理),
     # 不回退 MAX_MS (那会在慢环死亡时反而全速加热)。

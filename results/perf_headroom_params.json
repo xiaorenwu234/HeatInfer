@@ -3,6 +3,12 @@
   "selected_model": "Quiet-Hysteresis",
   "levels": [
     {
+      "cap_pct": 69.77,
+      "freq_khz": 2304084,
+      "entry_C": null,
+      "exit_C": null
+    },
+    {
       "cap_pct": 63.95,
       "freq_khz": 2111885,
       "entry_C": null,
@@ -363,6 +369,12 @@
     "quiet": {
       "levels": [
         {
+          "cap_pct": 69.77,
+          "freq_khz": 2304084,
+          "entry_C": null,
+          "exit_C": null
+        },
+        {
           "cap_pct": 63.95,
           "freq_khz": 2111885,
           "entry_C": null,
@@ -720,14 +732,33 @@
         ]
       ],
       "scores": {
-        "heat_acc": 1.0,
-        "heat_rmse_pp": 0.0,
+        "heat_acc": 0.9484,
+        "heat_rmse_pp": 1.322,
         "mean_hysteresis_C": 0.061,
         "corr": -0.9441
+      },
+      "t2_to_sensor": {
+        "slope": 1.0,
+        "intercept": 0.0
+      },
+      "sensor_dyn": {
+        "slope_gain_per_pp": 0.008,
+        "lead_gate_cap": 63.95,
+        "onset_s": 15.0,
+        "ramp_s": 10.0,
+        "calibrated_npu_w": 12.578,
+        "power_gate_frac": 0.25,
+        "min_elapsed_s": 45.0
       }
     },
     "skin": {
       "levels": [
+        {
+          "cap_pct": 69.77,
+          "freq_khz": 2304084,
+          "entry_C": null,
+          "exit_C": null
+        },
         {
           "cap_pct": 63.95,
           "freq_khz": 2111885,
@@ -1086,14 +1117,26 @@
         ]
       ],
       "scores": {
-        "heat_acc": 0.9951,
-        "heat_rmse_pp": 0.489,
+        "heat_acc": 0.9435,
+        "heat_rmse_pp": 1.41,
         "mean_hysteresis_C": 5.823,
         "corr": -0.9434
+      },
+      "t2_to_sensor": {
+        "slope": 1.2949,
+        "intercept": -9.4144,
+        "heat_rmse_C": 1.919,
+        "cool_rmse_C": 1.63
       }
     },
     "cpuss_max": {
       "levels": [
+        {
+          "cap_pct": 69.77,
+          "freq_khz": 2304084,
+          "entry_C": null,
+          "exit_C": null
+        },
         {
           "cap_pct": 63.95,
           "freq_khz": 2111885,
@@ -1452,10 +1495,16 @@
         ]
       ],
       "scores": {
-        "heat_acc": 0.4349,
-        "heat_rmse_pp": 5.15,
+        "heat_acc": 0.3907,
+        "heat_rmse_pp": 5.613,
         "mean_hysteresis_C": 22.25,
         "corr": -0.7929
+      },
+      "t2_to_sensor": {
+        "slope": 1.9957,
+        "intercept": -28.824,
+        "heat_rmse_C": 9.115,
+        "cool_rmse_C": 6.593
       }
     }
   },
@@ -1463,22 +1512,23 @@
     "slope": 1.0,
     "intercept": 0.0
   },
+  "sensor_lead_s": 4.347,
   "sensor_scores": {
     "quiet": {
-      "heat_acc": 1.0,
-      "heat_rmse_pp": 0.0,
+      "heat_acc": 0.9484,
+      "heat_rmse_pp": 1.322,
       "mean_hysteresis_C": 0.061,
       "corr": -0.9441
     },
     "skin": {
-      "heat_acc": 0.9951,
-      "heat_rmse_pp": 0.489,
+      "heat_acc": 0.9435,
+      "heat_rmse_pp": 1.41,
       "mean_hysteresis_C": 5.823,
       "corr": -0.9434
     },
     "cpuss_max": {
-      "heat_acc": 0.4349,
-      "heat_rmse_pp": 5.15,
+      "heat_acc": 0.3907,
+      "heat_rmse_pp": 5.613,
       "mean_hysteresis_C": 22.25,
       "corr": -0.7929
     }
@@ -1504,7 +1554,7 @@
     "mean_cap_rmse_pp": {
       "Persistence": 2.7374,
       "Quiet-Step": 0.2022,
-      "Skin-Step": 8.286,
+      "Skin-Step": 10.6466,
       "Quiet-Hysteresis": 0.1134,
       "Skin-Hysteresis": 2.3938
     },
@@ -1518,12 +1568,22 @@
       "complexity_justified": true,
       "recommended_sensor": "quiet",
       "residual_std_C": 0.8961,
-      "note": "事件级 (cap 降档转移) 独立测试轨迹泛化; quiet 不劣于 skin 则接受 quiet 主路径"
+      "peak_residual_std_C": {
+        "5": 0.0558,
+        "15": 0.2368,
+        "30": 0.5377,
+        "60": 1.4849
+      },
+      "note": "事件级 (cap 降档转移) 独立测试轨迹泛化; quiet 不劣于 skin 则接受 quiet 主路径; 口径 a=实测温度映射验证, 口径 b=端到端提前预测 (含每 horizon 事件级指标); 测试轨迹已参与模型选择/残差校准, 论文需另采 held-out 轨迹"
     }
   },
   "split": {
     "train": [
-      "perf_sweep_084819.csv"
+      "perf_sweep_084819.csv",
+      "perf_sweep_cal_C2_10_cal1.csv",
+      "perf_sweep_cal_C2_40_cal1.csv",
+      "perf_sweep_cal_C3_cal1.csv",
+      "perf_sweep_cal_C4_cal1.csv"
     ],
     "test": [
       "perf_traj_T1_traj1.csv",
@@ -1541,9 +1601,19 @@
   "cpu7_hw_khz": 3302400,
   "cpu4_norm": "cpu7_hw_fallback",
   "source_csv": [
-    "perf_sweep_084819.csv"
+    "perf_sweep_084819.csv",
+    "perf_sweep_cal_C2_10_cal1.csv",
+    "perf_sweep_cal_C2_40_cal1.csv",
+    "perf_sweep_cal_C3_cal1.csv",
+    "perf_sweep_cal_C4_cal1.csv"
   ],
-  "n_heat": 407,
-  "n_cool": 688,
-  "residual_std_C": 0.8961
+  "n_heat": 2154,
+  "n_cool": 1653,
+  "residual_std_C": 0.8961,
+  "peak_residual_std_C": {
+    "5": 0.0558,
+    "15": 0.2368,
+    "30": 0.5377,
+    "60": 1.4849
+  }
 }

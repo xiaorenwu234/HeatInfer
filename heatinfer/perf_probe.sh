@@ -27,9 +27,10 @@ P_C3=$(zone_path cpuss-3)
 
 CF0=/sys/devices/system/cpu/cpu0/cpufreq
 CF4=/sys/devices/system/cpu/cpu4/cpufreq
+CF5=/sys/devices/system/cpu/cpu5/cpufreq
 CF7=/sys/devices/system/cpu/cpu7/cpufreq
 
-echo "uptime,quiet,skin,cpuss_max,cpu0_cap,cpu4_cap,cpu7_cap,cpu7_cur,cpu7_hw,cpu4_hw" > "$OUT"
+echo "uptime,quiet,skin,cpuss_max,cpu0_cap,cpu4_cap,cpu7_cap,cpu7_cur,cpu7_hw,cpu4_hw,cpu0_hw,cpu5_cap,cpu5_hw" > "$OUT"
 touch "$RUNFLAG"
 echo $$ > /data/local/tmp/heatinfer.perf.pid
 
@@ -47,6 +48,11 @@ while [ -f "$RUNFLAG" ]; do
   CUR7=$(cat $CF7/scaling_cur_freq 2>/dev/null)
   HW7=$(cat $CF7/cpuinfo_max_freq 2>/dev/null)
   HW4=$(cat $CF4/cpuinfo_max_freq 2>/dev/null)
-  echo "$UP,$QU,$SK,$CMAX,$CAP0,$CAP4,$CAP7,$CUR7,$HW7,$HW4" >> "$OUT"
+  # 四频率域 (policy0/2/5/7) 独立硬件上限 + CPU5 簇上限: 供非对称热干扰
+  # 标定; cpu0_hw/cpu5_hw 缺失时列空 (旧解析按列名读取, 不受影响)。
+  HW0=$(cat $CF0/cpuinfo_max_freq 2>/dev/null)
+  CAP5=$(cat $CF5/scaling_max_freq 2>/dev/null)
+  HW5=$(cat $CF5/cpuinfo_max_freq 2>/dev/null)
+  echo "$UP,$QU,$SK,$CMAX,$CAP0,$CAP4,$CAP7,$CUR7,$HW7,$HW4,$HW0,$CAP5,$HW5" >> "$OUT"
   sleep "$IV"
 done

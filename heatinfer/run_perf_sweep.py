@@ -84,7 +84,8 @@ def main():
     proc = start_probe(remote_csv)
     phases = []
     # 标定扫描刻意加热 quiet 到 HEAT_TARGET, 故 quiet 守卫上限=目标+3°C;
-    # skin/cpuss/batt 用硬件硬上限 (DEFAULT_LIMITS) 防 runaway。
+    # safety_guard 内部会钳制到独立设备边界 QUIET_DEVICE_MAX_C (与实验目标
+    # 解耦); skin/cpuss/batt 用硬件硬上限 (DEFAULT_LIMITS) 防 runaway。
     limits = {"quiet": args.heat_target + 3.0}
     npu = None
     try:
