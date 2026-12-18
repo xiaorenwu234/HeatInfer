@@ -1,0 +1,338 @@
+{
+  "experiment": "r6 event prediction classification",
+  "horizons_s": [
+    5,
+    15,
+    30,
+    60
+  ],
+  "by_batch": {
+    "h1": {
+      "full_speed_inference": {
+        "trajectories": [
+          "T1"
+        ],
+        "by_horizon": {
+          "5": {
+            "n_pred": 0,
+            "n_meas": 1,
+            "n_matched": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "15": {
+            "n_pred": 6,
+            "n_meas": 4,
+            "n_matched": 4,
+            "precision": 0.6667,
+            "recall": 1.0,
+            "f1": 0.8
+          },
+          "30": {
+            "n_pred": 8,
+            "n_meas": 9,
+            "n_matched": 7,
+            "precision": 0.875,
+            "recall": 0.7778,
+            "f1": 0.8235
+          },
+          "60": {
+            "n_pred": 20,
+            "n_meas": 15,
+            "n_matched": 9,
+            "precision": 0.45,
+            "recall": 0.6,
+            "f1": 0.5143
+          }
+        },
+        "low_gear_zero_match_alert": false
+      },
+      "low_power_sustained": {
+        "trajectories": [
+          "T2_10",
+          "T2_40"
+        ],
+        "by_horizon": {
+          "5": {
+            "n_pred": 0,
+            "n_meas": 1,
+            "n_matched": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "15": {
+            "n_pred": 0,
+            "n_meas": 3,
+            "n_matched": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "30": {
+            "n_pred": 1,
+            "n_meas": 6,
+            "n_matched": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "60": {
+            "n_pred": 8,
+            "n_meas": 12,
+            "n_matched": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "low_gear_zero_match_alert": true
+      },
+      "action_switching": {
+        "trajectories": [
+          "T3"
+        ],
+        "by_horizon": {
+          "5": {
+            "n_pred": 0,
+            "n_meas": 1,
+            "n_matched": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "15": {
+            "n_pred": 2,
+            "n_meas": 2,
+            "n_matched": 1,
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5
+          },
+          "30": {
+            "n_pred": 4,
+            "n_meas": 3,
+            "n_matched": 2,
+            "precision": 0.5,
+            "recall": 0.6667,
+            "f1": 0.5714
+          },
+          "60": {
+            "n_pred": 4,
+            "n_meas": 4,
+            "n_matched": 2,
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5
+          }
+        },
+        "low_gear_zero_match_alert": false
+      },
+      "foreground_cpu_load": {
+        "trajectories": [
+          "T4"
+        ],
+        "by_horizon": {
+          "5": {
+            "n_pred": 1,
+            "n_meas": 1,
+            "n_matched": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "15": {
+            "n_pred": 2,
+            "n_meas": 3,
+            "n_matched": 2,
+            "precision": 1.0,
+            "recall": 0.6667,
+            "f1": 0.8
+          },
+          "30": {
+            "n_pred": 9,
+            "n_meas": 6,
+            "n_matched": 5,
+            "precision": 0.5556,
+            "recall": 0.8333,
+            "f1": 0.6667
+          },
+          "60": {
+            "n_pred": 21,
+            "n_meas": 10,
+            "n_matched": 6,
+            "precision": 0.2857,
+            "recall": 0.6,
+            "f1": 0.3871
+          }
+        },
+        "low_gear_zero_match_alert": false
+      }
+    },
+    "v2": {
+      "full_speed_inference": {
+        "trajectories": [
+          "T1"
+        ],
+        "by_horizon": {
+          "5": {
+            "n_pred": 1,
+            "n_meas": 1,
+            "n_matched": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "15": {
+            "n_pred": 11,
+            "n_meas": 7,
+            "n_matched": 7,
+            "precision": 0.6364,
+            "recall": 1.0,
+            "f1": 0.7778
+          },
+          "30": {
+            "n_pred": 17,
+            "n_meas": 16,
+            "n_matched": 12,
+            "precision": 0.7059,
+            "recall": 0.75,
+            "f1": 0.7273
+          },
+          "60": {
+            "n_pred": 32,
+            "n_meas": 26,
+            "n_matched": 14,
+            "precision": 0.4375,
+            "recall": 0.5385,
+            "f1": 0.4828
+          }
+        },
+        "low_gear_zero_match_alert": false
+      },
+      "low_power_sustained": {
+        "trajectories": [
+          "T2_10",
+          "T2_40"
+        ],
+        "by_horizon": {
+          "5": {
+            "n_pred": 0,
+            "n_meas": 1,
+            "n_matched": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "15": {
+            "n_pred": 1,
+            "n_meas": 3,
+            "n_matched": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "30": {
+            "n_pred": 1,
+            "n_meas": 6,
+            "n_matched": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "60": {
+            "n_pred": 5,
+            "n_meas": 12,
+            "n_matched": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "low_gear_zero_match_alert": true
+      },
+      "action_switching": {
+        "trajectories": [
+          "T3"
+        ],
+        "by_horizon": {
+          "5": {
+            "n_pred": 0,
+            "n_meas": 0,
+            "n_matched": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "15": {
+            "n_pred": 0,
+            "n_meas": 1,
+            "n_matched": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "30": {
+            "n_pred": 3,
+            "n_meas": 3,
+            "n_matched": 1,
+            "precision": 0.3333,
+            "recall": 0.3333,
+            "f1": 0.3333
+          },
+          "60": {
+            "n_pred": 4,
+            "n_meas": 4,
+            "n_matched": 1,
+            "precision": 0.25,
+            "recall": 0.25,
+            "f1": 0.25
+          }
+        },
+        "low_gear_zero_match_alert": false
+      },
+      "foreground_cpu_load": {
+        "trajectories": [
+          "T4"
+        ],
+        "by_horizon": {
+          "5": {
+            "n_pred": 1,
+            "n_meas": 1,
+            "n_matched": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "15": {
+            "n_pred": 4,
+            "n_meas": 3,
+            "n_matched": 3,
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571
+          },
+          "30": {
+            "n_pred": 11,
+            "n_meas": 6,
+            "n_matched": 5,
+            "precision": 0.4545,
+            "recall": 0.8333,
+            "f1": 0.5882
+          },
+          "60": {
+            "n_pred": 22,
+            "n_meas": 10,
+            "n_matched": 6,
+            "precision": 0.2727,
+            "recall": 0.6,
+            "f1": 0.375
+          }
+        },
+        "low_gear_zero_match_alert": false
+      }
+    }
+  },
+  "note": "整体平均 F1 掩盖低挡位失效; C3 能效调度主要在低挡位附近, 低功率持续推理事件预测须单独列为 C2 核心验收; h1 已多轮查看 (开发), v2 held-out; 最终论文需全新 h2 批次。"
+}

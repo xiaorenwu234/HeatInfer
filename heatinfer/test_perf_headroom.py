@@ -33,6 +33,7 @@ R2 动作切换概率 dt 不变 + 单调 (原始 1s canonical 路径, 不再从 
 退出码 0 = 全部通过。
 """
 import json
+import math
 import os
 import sys
 
@@ -236,8 +237,12 @@ if os.path.exists(DP_PATH) and os.path.exists(GEARS_PATH):
     e3 = ph.CpuPerformanceCeilingPredictor(PARAMS)
     e3.set_peak_residual_std({"4": 0.3, "15": 0.5, "60": 0.9})
     check("sigma(15)=0.5", e3._sigma_for(15), 0.5)
-    check("sigma(20) 就近=0.5", e3._sigma_for(20), 0.5)
+    # 第六轮: 最近邻改线性插值 (消除 45->46s 可行边界突变)。
+    approx("sigma(20) 插值=0.5+0.4*5/45", e3._sigma_for(20),
+           0.5 + 0.4 * 5.0 / 45.0, tol=1e-12)
     check("sigma(60)=0.9", e3._sigma_for(60), 0.9)
+    check("sigma(2) 端点夹持=0.3", e3._sigma_for(2), 0.3)
+    check("sigma(100) 端点夹持=0.9", e3._sigma_for(100), 0.9)
     e4 = ph.CpuPerformanceCeilingPredictor(PARAMS)
     e4.peak_residual_std = {}
     check("无峰值表回退全局 residual_std", e4._sigma_for(15), PARAMS["residual_std_C"])
@@ -618,6 +623,114 @@ if os.path.exists(DP_PATH) and os.path.exists(GEARS_PATH):
     e60 = EF.estimate(SCH, S0, 2., 1., GW[0], THETA, horizon=60., init_cap=58.72)
     for k in ("sensor_path", "cap_path", "t2_path"):
         check(f"R3 estimate horizon 嵌套 {k}[:31]", e60[k][:31], e30[k][:31])
+
+    print("== 第六轮 R4 概率动作无关下界消除 (评审 P0) ==")
+    # 反例锚点: T0=40.7 (entry 41.11 下方 0.41), 旧版前缀峰值含 T0
+    # → 全程暂停 P60 >= Phi((40.7-41.11)/0.7002) = 27.9% > eps=10%,
+    # 可行边界 entry-1.2816*sigma60 = 40.213°C, 9/9 排序初态全不可行。
+    # 修复: 瞬时温度 (k>=1) + 观测初值零残差 → 冷却分支风险正确衰减。
+    S407 = (47.0, 42.2, 40.7)
+    kw4 = dict(horizon=60., init_cap=58.72, gear_w=GW, power_elapsed_s=0.0)
+    mPause = EF.estimate_sequence(SCH, S407, 1., 0.5, THETA, [(-1, 60)], **kw4)
+    check("R4 冷却分支暂停 P60 < eps=0.10 (旧版>=27.9%)",
+          mPause["throttle_probability"] < 0.10, True)
+    mMax = EF.estimate_sequence(SCH, S407, 1., 0.5, THETA, [(0, 60)], **kw4)
+    check("R4 风险动作依赖: P(MAX) > P(暂停)",
+          mMax["throttle_probability"] > mPause["throttle_probability"] + 0.1,
+          True)
+    check("R4 同初态 MAX 不可行而暂停可行 (决策区分度)",
+          mMax["throttle_probability"] > 0.10
+          and mPause["throttle_probability"] <= 0.10, True)
+    # 升温分支行为不变: sensor 单调时瞬时=前缀峰值, 新旧公式逐位一致。
+    mH = EF.estimate(SCH, S0, 2., 1., GW[0], THETA, horizon=60., dt=1.0,
+                     init_cap=58.72)
+    spH = np.asarray(mH["sensor_path"])
+    nxtH, _ = EF._next_entry(mH["initial_level"])
+    old_peaks = np.maximum.accumulate(spH)
+    p_old = max(float(ph._norm_cdf((old_peaks[k] - nxtH) / eF._sigma_for(k)))
+                for k in range(len(spH)))
+    p_new_sem = max(float(ph._norm_cdf((spH[k] - nxtH) / eF._sigma_for(k)))
+                    for k in range(1, len(spH)))
+    approx("R4 升温分支新口径 = 瞬时温度公式", mH["throttle_probability"],
+           p_new_sem, tol=1e-9)
+    approx("R4 升温分支新口径 = 旧前缀峰值 (行为不变)",
+           mH["throttle_probability"], p_old, tol=1e-9)
+    # sigma 插值连续: 正式参数 45->46s 跳变 < 0.05°C (旧版 0.4355)。
+    check("R4 sigma(45->46) 连续 (旧最近邻跳变 0.4355)",
+          abs(eF._sigma_for(46) - eF._sigma_for(45)) < 0.05, True)
+    sig_scan = [eF._sigma_for(h) for h in (1, 5, 15, 22, 30, 45, 46, 60, 90)]
+    check("R4 sigma 随 h 不减", all(sig_scan[i] <= sig_scan[i + 1] + 1e-12
+                                   for i in range(len(sig_scan) - 1)), True)
+    # 下界消除后概率仍单调 (前缀 max) 且 dt 不变 (canonical 1s)。
+    p4h = [EF.estimate_sequence(SCH, S407, 1., 0.5, THETA, [(10, 60)],
+                                horizon=float(hh), init_cap=58.72, gear_w=GW,
+                                power_elapsed_s=0.0)["throttle_probability"]
+           for hh in (15, 30, 45, 46, 60)]
+    check("R4 修复后 F(h) 仍单调 (含 45->46)",
+          all(p4h[i] <= p4h[i + 1] + 1e-9 for i in range(len(p4h) - 1)), True)
+    p4d = [EF.estimate_sequence(SCH, S407, 1., 0.5, THETA, [(10, 60)],
+                                horizon=60., dt=dt, init_cap=58.72, gear_w=GW,
+                                power_elapsed_s=0.0)["throttle_probability"]
+           for dt in (1.0, 2.0, 3.0)]
+    check("R4 修复后概率 dt 不变", all(abs(p - p4d[0]) <= 1e-9 for p in p4d),
+          True)
+
+    print("== 第六轮 R5 连续热状态 (M1.2/M1.4, 缺省 off 不变) ==")
+    # 连续模式: z_k=α z_(k-1)+(1-α)·clip(P_(k-1)/P_cal,0,1), α=exp(-Δt/τ);
+    # 低功率自然衰减不清零, 再启动继承剩余状态 (替代 45s 硬时长清零)。
+    import copy
+    FULLc = copy.deepcopy(FULL)
+    FULLc["models"]["quiet"]["sensor_dyn"]["state_tau_s"] = 60.0
+    EFc = ph.CpuPerformanceCeilingPredictor(FULLc)
+    check("R5 缺省 state_tau_s=0 (硬门控旧行为)", EF.dyn_state_tau_s, 0.0)
+    check("R5 连续模式 tau 接通", EFc.dyn_state_tau_s, 60.0)
+    # z 演化: 满功率保持 → z≈1; 全暂停 → z 单调衰减趋 0。
+    pg_full = np.full(61, 12.578)
+    z_full, _ = EFc._step_power_state(pg_full, 1.0, z0=1.0)
+    approx("R5 满功率 z 保持 1", float(z_full[-1]), 1.0, tol=1e-9)
+    pg_zero = np.zeros(61)
+    z_dec, _ = EFc._step_power_state(pg_zero, 1.0, z0=1.0)
+    check("R5 暂停 z 单调衰减", all(z_dec[i] >= z_dec[i + 1] - 1e-12
+                                   for i in range(len(z_dec) - 1)), True)
+    approx("R5 暂停 60s z=exp(-60/60)", float(z_dec[-1]),
+           math.exp(-1.0), tol=1e-9)
+    check("R5 暂停 z 不清零 (硬门控会清零)", float(z_dec[-1]) > 0.1, True)
+    # 再启动继承: 满功率 30s → 暂停 15s → 满功率; 暂停段 z 衰减但 >0,
+    # 重启首步 z 继承剩余 (不归零)。
+    pg_re = np.concatenate([np.full(31, 12.578), np.zeros(15),
+                            np.full(15, 12.578)])
+    z_re, _ = EFc._step_power_state(pg_re, 1.0, z0=1.0)
+    check("R5 暂停段末 z>0 (继承剩余)", float(z_re[45]) > 0.5, True)
+    check("R5 重启后 z 回升", float(z_re[-1]) > float(z_re[45]), True)
+    # 因果前缀一致: z[:k] 仅依赖 power_grid[:k] (左端点功率)。
+    z_a, _ = EFc._step_power_state(pg_re, 1.0, z0=1.0)
+    z_b, _ = EFc._step_power_state(pg_re[:40], 1.0, z0=1.0)
+    check("R5 z 前缀一致 (因果左端点)", z_b.tolist(), z_a[:40].tolist())
+    # z0=1 (预热设备) vs z0=0 (冷机): 满功率 dyn 从 t=0 生效,
+    # z0=1 预测温升更低 (饱和增益抑制 quiet 斜率)。
+    kw5 = dict(horizon=60., init_cap=58.72, gear_w=GW, power_elapsed_s=0.0)
+    m_c1 = EFc.estimate_sequence(SCH, S0, 2., 1., THETA, [(0, 60)],
+                                 dyn_state_init=1.0, **kw5)
+    m_c0 = EFc.estimate_sequence(SCH, S0, 2., 1., THETA, [(0, 60)],
+                                 dyn_state_init=0.0, **kw5)
+    check("R5 z0=1 预测峰值 < z0=0 (预热 dyn 即时生效)",
+          max(m_c1["sensor_path"]) < max(m_c0["sensor_path"]), True)
+    # 连续模式概率 dt 不变 (canonical 1s + 连续 z 演化)。
+    p5d = [EFc.estimate_sequence(SCH, S407, 1., 0.5, THETA, [(10, 60)],
+                                 horizon=60., dt=dt, init_cap=58.72, gear_w=GW,
+                                 power_elapsed_s=0.0,
+                                 dyn_state_init=1.0)["throttle_probability"]
+           for dt in (1.0, 2.0, 3.0)]
+    check("R5 连续模式概率 dt 不变", all(abs(p - p5d[0]) <= 1e-9 for p in p5d),
+          True)
+    # 连续模式 F(h) 单调 (前缀 max)。
+    p5h = [EFc.estimate_sequence(SCH, S407, 1., 0.5, THETA, [(10, 60)],
+                                 horizon=float(hh), init_cap=58.72, gear_w=GW,
+                                 power_elapsed_s=0.0,
+                                 dyn_state_init=1.0)["throttle_probability"]
+           for hh in (15, 30, 45, 46, 60)]
+    check("R5 连续模式 F(h) 单调", all(p5h[i] <= p5h[i + 1] + 1e-9
+                                       for i in range(len(p5h) - 1)), True)
 else:
     print("== 跳过 scheduler 相关复现项 (缺 dual_params/gears) ==")
 

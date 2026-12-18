@@ -129,17 +129,31 @@ def cool_to_target(limits, cool_target, cool_timeout, name="cool"):
 
 
 def stop_heat_obj(obj):
+    """停载并返回执行摘要 (第六轮评审 §9.1): PacedQnn.stop() 的
+    tokens/租约事件/提前退出/RPC 错误不再丢弃 — 锁定热历史为主因前
+    须排除实际计算量差异/启动延迟/租约失效/提前退出。非 PacedQnn
+    (npu_max subprocess) 返回 None; 合作停载超时返回 stop_error。"""
     if isinstance(obj, PacedQnn):
         try:
-            obj.stop()
-        except RuntimeError:
+            r = obj.stop()
+        except RuntimeError as e:
             psc.stop_inference()
-    else:
-        psc.stop_inference()
-        try:
-            obj.wait(timeout=10)
-        except subprocess.TimeoutExpired:
-            obj.terminate()
+            return {"stop_error": str(e)}
+        if r is None:
+            return None
+        return {"completed_decode_tokens": r["completed_decode_tokens"],
+                "returncode": r["returncode"],
+                "exited_early": r["exited_early"],
+                "n_pace_events": len(r["events"]),
+                "rpc_errors": len(r["rpc_errors"]),
+                "signed_htp_runs": r["signed_htp_runs"],
+                "prefill_s": r["prefill_s"]}
+    psc.stop_inference()
+    try:
+        obj.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        obj.terminate()
+    return None
 
 
 def run_trajectory(name, spec, args, limits):
@@ -183,7 +197,9 @@ def run_trajectory(name, spec, args, limits):
             ph, heat_obj = heat_to_target(start_paced, limits, args.heat_target, args.heat_timeout,
                                           refresh=lambda: pq.publish(sleep_ms))
             phases.append(ph)
-            stop_heat_obj(heat_obj); heat_obj = None
+            ex = stop_heat_obj(heat_obj); heat_obj = None
+            if ex is not None:
+                ph["execution"] = ex  # 实际 tokens/租约/退出审计 (评审 §9.1)
             phases.append(cool_to_target(limits, args.cool_target, args.cool_timeout))
 
         elif kind == "alternating":

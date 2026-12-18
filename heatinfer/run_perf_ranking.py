@@ -123,7 +123,9 @@ def run_trial(round_i, gear, args, limits, stamp):
         ph, act_obj = run_action(gear, args.act_s, limits, f"rank_{name}_{stamp}")
         phases.append(ph)
         if act_obj is not None:
-            stop_heat_obj(act_obj); act_obj = None
+            ex = stop_heat_obj(act_obj); act_obj = None
+            if ex is not None:
+                ph["execution"] = ex  # 实际 tokens/租约/退出审计 (评审 §9.1)
         phases.append(cool_to_target(limits, args.baseline, args.cool_timeout))
     except RuntimeError as e:
         print(f"  [rank] {name} 安全停载: {e}", flush=True)

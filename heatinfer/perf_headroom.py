@@ -68,8 +68,12 @@ lead 仅满速持续加热扫描 (npu_max) 标定 (低挡/交替混入会拉漂 
 
 throttle_probability 的 sigma 优先取按预测范围标定的峰值残差 std
 (peak_residual_std_C, e_H = max 实测 - max 预测, 见 validate_perf_models.py),
-按 horizon 就近匹配; 缺省回退 residual_std_C。高斯 CDF 为一阶近似,
-经验分位数校准列为后续。
+按 horizon 线性插值 (端点夹持); 缺省回退 residual_std_C。风险用瞬时
+预测温度 (k>=1) 而非前缀峰值: 当前温度已被观测 (残差为零), 不确定性
+只作用于未来增量 — 前缀峰值含 T0 会在冷却分支产生与动作无关的下界
+Phi((T0-entry)/sigma_h), 使临界初态下任何动作 (含暂停) 都不可行
+(第六轮评审 P0)。升温分支 sensor 单调, 瞬时=峰值, 行为不变。
+高斯 CDF 为一阶近似, 条件残差/首次越界采样校准列为后续。
 
 不引入双热容/电池分支; T2 由调用方传入的 scheduler 预测。
 """
@@ -295,6 +299,10 @@ class CpuPerformanceCeilingPredictor:
         self.dyn_calibrated_w = float(sd.get("calibrated_npu_w") or 0.0)
         self.dyn_power_frac = float(sd.get("power_gate_frac", 0.9))
         self.dyn_min_elapsed_s = float(sd.get("min_elapsed_s", 45.0))
+        # 连续热状态 (第六轮 M1.2/M1.4 消融, 缺省 0=硬门控旧行为):
+        # z_{k}=α z_{k-1}+(1-α)·clip(P/P_cal,0,1), α=exp(-Δt/τ), 停止推理
+        # 自然衰减, 再次启动继承剩余状态 — 替代 45s 硬时长清零。
+        self.dyn_state_tau_s = float(sd.get("state_tau_s") or 0.0)
         # 温度预测残差 std (°C): 全局回退值 + 按 horizon 标定的峰值残差。
         self.residual_std = residual_std if residual_std is not None \
             else params.get("residual_std_C")
@@ -308,13 +316,26 @@ class CpuPerformanceCeilingPredictor:
         self.peak_residual_std = {str(k): float(v) for k, v in mapping.items()}
 
     def _sigma_for(self, horizon):
-        """throttle_probability 的 sigma: 按 horizon 就近匹配峰值残差标定,
-        缺省回退全局 residual_std。不同 horizon 的残差不可混用。"""
+        """throttle_probability 的 sigma: 按 horizon 在标定点间线性插值
+        (端点夹持), 缺省回退全局 residual_std。不同 horizon 的残差不可
+        混用。第六轮评审: 最近邻匹配在 45->46s 产生 sigma 跳变
+        (0.2647->0.7002), 风险可行边界随之突变 (40.771->40.213°C);
+        插值消除非物理不连续。sigma 随 h 不减, 前缀 max 保证 F(h) 单调。"""
         if self.peak_residual_std:
             keys = sorted(float(k) for k in self.peak_residual_std)
-            k = min(keys, key=lambda x: abs(x - float(horizon)))
-            ks = str(int(k)) if str(int(k)) in self.peak_residual_std else str(k)
-            return float(self.peak_residual_std[ks])
+            vals = []
+            for k in keys:
+                ks = str(int(k)) if str(int(k)) in self.peak_residual_std else str(k)
+                vals.append(float(self.peak_residual_std[ks]))
+            h = float(horizon)
+            if h <= keys[0]:
+                return vals[0]
+            if h >= keys[-1]:
+                return vals[-1]
+            for i in range(len(keys) - 1):
+                if keys[i] <= h <= keys[i + 1]:
+                    w = (h - keys[i]) / (keys[i + 1] - keys[i])
+                    return vals[i] + w * (vals[i + 1] - vals[i])
         return self.residual_std
 
     @staticmethod
@@ -382,6 +403,27 @@ class CpuPerformanceCeilingPredictor:
             tau = tau + step if p >= hi else 0.0
         return gate, pf
 
+    def _step_power_state(self, power_grid, t_grid, z0=1.0):
+        """连续热状态演化 (第六轮 M1.2/M1.4): 返回 (z, power_frac)。
+        z∈[0,1] 为饱和状态 EMA: z_k=α z_(k-1)+(1-α)·clip(P_(k-1)/P_cal,0,1),
+        α=exp(-Δt/τ)。用区间左端点功率 (因果, 与 _step_power_gate 同口径);
+        低功率步 z 自然衰减不清零, 再次高功率继承剩余状态。
+        z0 由调用方传入 (跨动作保留, M1.3); 缺省 1=持续高功率语义。"""
+        n = len(power_grid)
+        tk = np.asarray(t_grid, dtype=float) if np.ndim(t_grid) else \
+            np.arange(n, dtype=float) * float(t_grid)
+        z = np.zeros(n, dtype=float)
+        pf = np.ones(n, dtype=float)
+        z[0] = float(np.clip(z0, 0.0, 1.0))
+        pf[0] = float(power_grid[0]) / self.dyn_calibrated_w
+        tau = max(self.dyn_state_tau_s, 1e-6)
+        for k in range(1, n):
+            p = float(power_grid[k - 1])
+            pf[k] = p / self.dyn_calibrated_w
+            alpha = math.exp(-(tk[k] - tk[k - 1]) / tau)
+            z[k] = alpha * z[k - 1] + (1.0 - alpha) * min(max(pf[k], 0.0), 1.0)
+        return z, pf
+
     def _sensor_with_dyn(self, t2, cap_path, dt=1.0, power_frac=1.0, gate=None):
         """档位依赖斜率增益 + 门控 lead, 短窗 ramp 渐入 (cap 路径给定,
         供标定/迭代复用)。动力学路径 quiet[k] = quiet[0] + Σ g[j]*ΔT2[j]
@@ -399,22 +441,37 @@ class CpuPerformanceCeilingPredictor:
         s_lead = self.sensor_from_t2(t2, dt)
         g = np.clip(self.dyn_gain * cap_path * np.asarray(power_frac, dtype=float),
                     0.05, 1.5)
+        continuous = False
         if gate is not None:
-            gate = np.asarray(gate, dtype=bool)
-            g = np.where(gate, g, 1.0)
+            gate = np.asarray(gate)
+            if gate.dtype.kind == "f":
+                # 连续模式 (第六轮): gate=z∈[0,1], 增益在 1 (lead-only)
+                # 与 g (完全饱和) 间线性混合; z 自身连续渐入, 不再用
+                # onset/ramp 硬混合。
+                continuous = True
+                g = 1.0 + gate * (g - 1.0)
+            else:
+                g = np.where(gate, g, 1.0)
         inc = g[1:] * np.diff(t2)
         s_dyn = t2[0] + np.concatenate([[0.0], np.cumsum(inc)])
         if self.sensor_lead_s and len(t2) > 1:
             gate0 = float(np.clip(cap_path[0] / self.dyn_gate_cap, 0.0, 1.0))
-            lg = np.where(gate, gate0, 1.0) if gate is not None else gate0
+            if gate is None:
+                lg = gate0
+            elif continuous:
+                lg = 1.0 + gate * (gate0 - 1.0)
+            else:
+                lg = np.where(gate, gate0, 1.0)
             s_dyn = s_dyn + self.sensor_lead_s * lg * self._causal_gradient(t2, dt)
         k = np.asarray(dt, dtype=float) if np.ndim(dt) else \
             np.arange(len(t2), dtype=float) * float(dt)
-        w = np.clip((k - self.dyn_onset_s) / max(self.dyn_ramp_s, 1e-6), 0.0, 1.0)
+        w = np.ones_like(k) if continuous else \
+            np.clip((k - self.dyn_onset_s) / max(self.dyn_ramp_s, 1e-6), 0.0, 1.0)
         return s_lead + w * (s_dyn - s_lead)
 
     def _sensor_cap_path(self, t2, init_cap, dt=1.0, n_iter=3,
-                         npu_w=None, power_elapsed_s=None, power_timeline=None):
+                         npu_w=None, power_elapsed_s=None, power_timeline=None,
+                         dyn_state_init=None):
         """传感器/限频状态机耦合演化。无 sensor_dyn (或门控关闭) 时与
         _evolve(sensor_from_t2) 一致; 有动力学时 quiet 修正依赖预测 cap,
         cap 又依赖 quiet, 定点迭代: 首轮用 lead-only sensor 演化 cap, 随后
@@ -427,8 +484,21 @@ class CpuPerformanceCeilingPredictor:
         返回 (sensor_path, cap_path, meta)。"""
         t2 = np.asarray(t2, dtype=float)
         if power_timeline is not None:
-            gate, pf = self._step_power_gate(power_timeline, dt, power_elapsed_s)
-            if not gate[1:].any():
+            if self.dyn_state_tau_s > 0.0 and self.dyn_calibrated_w > 0.0:
+                # 连续热状态模式 (第六轮 M1.2/M1.4): z0 由调用方传入
+                # (跨动作保留 M1.3); 缺省按 power_elapsed_s 折算饱和度
+                # (None=持续高功率 z0=1, 与 estimate 语义一致)。
+                if dyn_state_init is not None:
+                    z0 = float(dyn_state_init)
+                elif power_elapsed_s is None:
+                    z0 = 1.0
+                else:
+                    z0 = 1.0 - math.exp(-float(power_elapsed_s)
+                                        / self.dyn_state_tau_s)
+                gate, pf = self._step_power_state(power_timeline, dt, z0)
+            else:
+                gate, pf = self._step_power_gate(power_timeline, dt, power_elapsed_s)
+            if not np.asarray(gate)[1:].any():
                 sensor = self.sensor_from_t2(t2, dt)
                 cap, meta = self._evolve(sensor, init_cap)
                 return sensor, cap, meta
@@ -541,12 +611,14 @@ class CpuPerformanceCeilingPredictor:
     def _metrics(self, scheduler, state, pc, pg, theta, t2_a, t2_ref, t_grid,
                  init_cap, horizon, dt, recovery_horizon, npu_w=None,
                  power_elapsed_s=None, power_timeline=None,
-                 canonical_t2=None, canonical_timeline=None):
+                 canonical_t2=None, canonical_timeline=None,
+                 dyn_state_init=None):
         """公共指标计算: 反事实增量/TTT/初始档余量与概率/R(a)。"""
         sensor_a, cap_a, meta = self._sensor_cap_path(t2_a, init_cap, t_grid,
                                                       npu_w=npu_w,
                                                       power_elapsed_s=power_elapsed_s,
-                                                      power_timeline=power_timeline)
+                                                      power_timeline=power_timeline,
+                                                      dyn_state_init=dyn_state_init)
         sensor_ref, cap_ref, _ = self._sensor_cap_path(t2_ref, init_cap, t_grid, npu_w=0.0)
         init_uncertain = init_cap is None
         # OOD 初态: 实测 cap 超出已知最高档 (如冷机硬件满频 100%,
@@ -594,15 +666,24 @@ class CpuPerformanceCeilingPredictor:
                     if power_timeline is not None else None
             sensor_p, _, _ = self._sensor_cap_path(
                 t2_a1, init_cap, tg1, npu_w=npu_w,
-                power_elapsed_s=power_elapsed_s, power_timeline=tl1)
-            peaks = np.maximum.accumulate(sensor_p)
+                power_elapsed_s=power_elapsed_s, power_timeline=tl1,
+                dyn_state_init=dyn_state_init)
+            # 第六轮评审 P0: 风险用瞬时预测温度 sensor_p[k] (k>=1),
+            # 不用前缀峰值 — 当前温度已被观测 (残差为零), 不确定性只
+            # 作用于未来增量。旧版 peaks=max.accumulate 含 T0, 冷却分支
+            # 产生与动作无关的下界 Phi((T0-entry)/sigma_h): T0=40.7/
+            # entry=41.11/sigma60=0.70 时全程暂停 P60>=27.9%, 临界初态
+            # 下任何动作都不可行 (可行边界 entry-1.2816*sigma_h=40.213°C,
+            # 9/9 排序初态与 21/25 hist 初态全部越过)。升温分支 sensor
+            # 单调, 瞬时=峰值, 行为不变; 冷却分支温度随时间下降, 风险
+            # 正确衰减。前缀 max 仍保证 F(h) 不减。
             throttle_probability = 0.0
-            for j in range(len(ks)):
+            for j in range(1, len(ks)):
                 std = self._sigma_for(float(ks[j]))
                 if std and std > 1e-6:
-                    p_k = float(_norm_cdf((peaks[j] - nxt) / std))
+                    p_k = float(_norm_cdf((sensor_p[j] - nxt) / std))
                 else:
-                    p_k = 1.0 if peaks[j] >= nxt else 0.0
+                    p_k = 1.0 if sensor_p[j] >= nxt else 0.0
                 if p_k > throttle_probability:
                     throttle_probability = p_k
         else:
@@ -672,7 +753,8 @@ class CpuPerformanceCeilingPredictor:
     def estimate_sequence(self, scheduler, state, pc, pg, theta, actions,
                           horizon=60.0, dt=1.0, init_cap=None, gear_w=None,
                           recovery_horizon=120.0, power_elapsed_s=None,
-                          pc_timeline=None, pg_timeline=None):
+                          pc_timeline=None, pg_timeline=None,
+                          dyn_state_init=None):
         """动作序列 (执行时序) 预测。actions=[(挡位, 持续秒), ...]。
         gear_w 给定时挡位解释为 sleep_ms (-1=暂停→0W), 否则解释为等效入热 W。
         序列总时长不足 horizon 的剩余时间按暂停处理。
@@ -757,7 +839,8 @@ class CpuPerformanceCeilingPredictor:
         m = self._metrics(scheduler, state, pc, pg, theta, t2_a, t2_ref, tg,
                           init_cap, horizon, dt, recovery_horizon,
                           power_elapsed_s=power_elapsed_s, power_timeline=tl_dt,
-                          canonical_t2=t2_seq, canonical_timeline=timeline)
+                          canonical_t2=t2_seq, canonical_timeline=timeline,
+                          dyn_state_init=dyn_state_init)
         m["power_timeline_W"] = timeline.tolist()
         m["action_end_s"] = action_end
         return m

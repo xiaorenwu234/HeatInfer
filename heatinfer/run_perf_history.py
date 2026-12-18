@@ -151,12 +151,14 @@ def stabilize_at_start(args, limits, phases):
     自然冷却回落。补热上限 20s/次 防越过 51.74 entry 41.11。"""
     t0 = device.device_uptime()
     deadline = time.time() + 300
+    stable = False
     while time.time() < deadline:
         temps = psc.read_temps()
         psc.safety_guard(temps, limits)
         q = temps["quiet"]
         if q >= args.t_start - 0.1:
             if q <= args.t_start + 0.15:
+                stable = True
                 break
             time.sleep(3)  # 高于目标: 等冷却回落
             continue
@@ -188,6 +190,8 @@ def stabilize_at_start(args, limits, phases):
                 break
     phases.append({"name": "stabilize", "start": t0,
                    "end": device.device_uptime()})
+    # 补稳结果审计 (评审 §9.3): 超时未入窗不等于失败, 但须显式记录。
+    return {"stabilize_ok": stable, "stabilize_end_C": round(psc.quiet_temp(), 3)}
 
 
 def wait_cap_recovery(limits, target_cap=58.72, timeout_s=180):
@@ -218,6 +222,10 @@ def run_trial(cond, rep, args, limits, stamp):
     act_obj = None
     act_start_temps = None
     cap0 = None
+    cap_rec = None  # 提前初始化: prepare_history 异常时 finally 不致 UnboundLocal
+    stab = {}
+    trial_status = "ok"
+    err_msg = None
     try:
         prepare_history(cond, args, limits, phases)
         # 冷却分支 (B/D) 可能已经降档: 先等恢复到探针初始档,
@@ -226,7 +234,7 @@ def run_trial(cond, rep, args, limits, stamp):
         cap_rec = wait_cap_recovery(limits)
         phases.append({"name": "cap_wait", "start": t0,
                        "end": device.device_uptime()})
-        stabilize_at_start(args, limits, phases)
+        stab = stabilize_at_start(args, limits, phases)
         act_start_temps = psc.read_temps()
         cap0 = current_cap()
         mismatch = (abs(act_start_temps["quiet"] - args.t_start) > 0.25)
@@ -237,20 +245,31 @@ def run_trial(cond, rep, args, limits, stamp):
                                  f"hist_{name}_{stamp}")
         phases.append(ph)
         if act_obj is not None:
-            stop_heat_obj(act_obj); act_obj = None
+            ex = stop_heat_obj(act_obj); act_obj = None
+            if ex is not None:
+                ph["execution"] = ex  # 实际 tokens/租约/退出审计 (评审 §9.1)
         t0 = device.device_uptime()
         guarded_wait(15, limits)  # 停载观察段 (热传播滞后)
         phases.append({"name": "obs", "start": t0, "end": device.device_uptime()})
         phases.append(cool_to_target(limits, args.baseline, args.cool_timeout))
     except RuntimeError as e:
         print(f"  [hist] {name} 安全停载: {e}", flush=True)
+        trial_status, err_msg = "incomplete", f"safety_stop: {e}"
         psc.stop_inference()
         if phases:
             phases[-1]["end"] = device.device_uptime()
         raise
+    except Exception as e:
+        trial_status, err_msg = "incomplete", f"{type(e).__name__}: {e}"
+        raise
     finally:
         if act_obj is not None:
-            stop_heat_obj(act_obj)
+            ex = stop_heat_obj(act_obj)
+            if ex is not None:
+                for ph in reversed(phases):
+                    if ph["name"].startswith("act_"):
+                        ph["execution"] = ex
+                        break
         psc.cleanup(proc)
         os.makedirs(DATA, exist_ok=True)
         local_csv = os.path.join(DATA, f"{tag}.csv")
@@ -266,6 +285,12 @@ def run_trial(cond, rep, args, limits, stamp):
                                     if act_start_temps else None),
                 "act_start_cap": cap0,
                 "cap_recovery": (round(cap_rec, 2) if cap_rec else None),
+                "cap_recovery_ok": (cap_rec is not None
+                                    and abs(cap_rec - 58.72) < 0.5),
+                "stabilize_ok": stab.get("stabilize_ok"),
+                "stabilize_end_C": stab.get("stabilize_end_C"),
+                "trial_status": trial_status,
+                "error": err_msg,
                 "start_mismatch": bool(act_start_temps and
                                        abs(act_start_temps["quiet"]
                                            - args.t_start) > 0.25),
