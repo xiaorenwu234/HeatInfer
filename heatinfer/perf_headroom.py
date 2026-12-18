@@ -317,13 +317,28 @@ class CpuPerformanceCeilingPredictor:
             return float(self.peak_residual_std[ks])
         return self.residual_std
 
+    @staticmethod
+    def _causal_gradient(y, dt):
+        """因果后向差分 (第五轮评审 P1): grad[k]=(y[k]-y[k-1])/(t_k-t_(k-1)),
+        grad[0]=0 (无历史)。前缀一致: k 处值仅依赖 [0,k], 不随窗口延伸
+        改变 (np.gradient 末端单侧差分随 horizon 变, 中心差分 peek k+1,
+        均破坏概率前缀嵌套与严格因果); 标定 (fit_sensor_lead) 同口径。"""
+        y = np.asarray(y, dtype=float)
+        g = np.zeros_like(y)
+        if len(y) > 1:
+            tk = np.asarray(dt, dtype=float) if np.ndim(dt) else \
+                np.arange(len(y), dtype=float) * float(dt)
+            g[1:] = np.diff(y) / np.diff(tk)
+        return g
+
     def sensor_from_t2(self, t2, dt=1.0):
         t2 = np.asarray(t2, dtype=float)
         s = self.t2_slope * t2 + self.t2_intercept
         if self.model_sensor == "quiet" and self.sensor_lead_s and t2.ndim and len(t2) > 1:
             # 超前校正: quiet 快响应, 用预测 T2 斜率补偿初始斜率失配。
-            # 梯度按真实时间单位 (dt 或实际时间网格), 否则改步长即改预测。
-            s = s + self.sensor_lead_s * np.gradient(s, dt)
+            # 梯度按真实时间单位 (dt 或实际时间网格), 否则改步长即改预测;
+            # 因果后向差分保证前缀一致 (首点不 peek 未来, 评审 P0-3/P1)。
+            s = s + self.sensor_lead_s * self._causal_gradient(s, dt)
         return s
 
     def _dyn_enabled(self, npu_w=None, power_elapsed_s=None):
@@ -392,7 +407,7 @@ class CpuPerformanceCeilingPredictor:
         if self.sensor_lead_s and len(t2) > 1:
             gate0 = float(np.clip(cap_path[0] / self.dyn_gate_cap, 0.0, 1.0))
             lg = np.where(gate, gate0, 1.0) if gate is not None else gate0
-            s_dyn = s_dyn + self.sensor_lead_s * lg * np.gradient(t2, dt)
+            s_dyn = s_dyn + self.sensor_lead_s * lg * self._causal_gradient(t2, dt)
         k = np.asarray(dt, dtype=float) if np.ndim(dt) else \
             np.arange(len(t2), dtype=float) * float(dt)
         w = np.clip((k - self.dyn_onset_s) / max(self.dyn_ramp_s, 1e-6), 0.0, 1.0)
@@ -525,7 +540,8 @@ class CpuPerformanceCeilingPredictor:
 
     def _metrics(self, scheduler, state, pc, pg, theta, t2_a, t2_ref, t_grid,
                  init_cap, horizon, dt, recovery_horizon, npu_w=None,
-                 power_elapsed_s=None, power_timeline=None):
+                 power_elapsed_s=None, power_timeline=None,
+                 canonical_t2=None, canonical_timeline=None):
         """公共指标计算: 反事实增量/TTT/初始档余量与概率/R(a)。"""
         sensor_a, cap_a, meta = self._sensor_cap_path(t2_a, init_cap, t_grid,
                                                       npu_w=npu_w,
@@ -559,18 +575,23 @@ class CpuPerformanceCeilingPredictor:
         max_sensor = float(np.max(sensor_a))
         if nxt is not None:
             thermal_margin = float(nxt - max_sensor)
-            # 时间单调性 (评审 P0-2): 概率从统一 1s canonical 网格重算
-            # sensor (与输出 dt 解耦: sensor 梯度/动力学依赖网格间距,
-            # 不同 dt/horizon 的输出路径不可嵌套), 再取所有整数秒前缀
-            # 峰值风险累计 max。canonical 前缀随 horizon 嵌套 (scheduler
-            # 1s 路径前缀确定), 构造上保证任意 horizon/dt 下 F(h) 不减;
-            # sigma 按整数秒就近匹配标定窗口, 非标定查询点 (如 22s) 的
-            # 前缀风险在更长查询中被保留, 修复最近邻 sigma 跳变致回落。
+            # 时间单调性 (评审 P0-2 / 第五轮 P1): 概率用原始 1s canonical
+            # 路径计算 (canonical_t2/canonical_timeline 由调用方传入),
+            # 不再从 dt 网格插值重建 — 降采样会抹平动作切换时刻, 且
+            # 差分随窗口变致 dt 不一致; 原始路径 + 因果后向差分保证
+            # 前缀一致, 任意 horizon/dt 下 F(h) 不减。sigma 按整数秒就近
+            # 匹配标定窗口, 非标定查询点 (如 22s) 的前缀风险在更长查询
+            # 中被保留, 修复最近邻 sigma 跳变致回落。
             ks = np.arange(0, int(math.floor(float(horizon) + 1e-9)) + 1)
             tg1 = ks.astype(float)
-            t2_a1 = np.interp(tg1, t_grid, t2_a)
-            tl1 = np.interp(tg1, t_grid, power_timeline) \
-                if power_timeline is not None else None
+            if canonical_t2 is not None:
+                t2_a1 = np.asarray(canonical_t2, dtype=float)[:len(ks)]
+                tl1 = np.asarray(canonical_timeline, dtype=float)[:len(ks)] \
+                    if canonical_timeline is not None else None
+            else:
+                t2_a1 = np.interp(tg1, t_grid, t2_a)
+                tl1 = np.interp(tg1, t_grid, power_timeline) \
+                    if power_timeline is not None else None
             sensor_p, _, _ = self._sensor_cap_path(
                 t2_a1, init_cap, tg1, npu_w=npu_w,
                 power_elapsed_s=power_elapsed_s, power_timeline=tl1)
@@ -625,8 +646,14 @@ class CpuPerformanceCeilingPredictor:
         (自停止时刻起); None = recovery_horizon 内不可恢复。"""
         t2_a, t_grid = self._t2_path(scheduler, state, pc, pg, npu_w, theta, horizon, dt)
         t2_ref, _ = self._t2_path(scheduler, state, pc, pg, 0.0, theta, horizon, dt)
+        # 概率 canonical: 原始 1s 路径 (第五轮 P1), 恒定功率 timeline。
+        n1 = int(math.floor(float(horizon) + 1e-9)) + 1
+        t2_c = t2_a if dt == 1.0 and len(t_grid) == n1 else \
+            self._t2_path(scheduler, state, pc, pg, npu_w, theta, horizon, 1.0)[0]
+        tl_c = np.full(len(t2_c), float(npu_w))
         return self._metrics(scheduler, state, pc, pg, theta, t2_a, t2_ref, t_grid,
-                             init_cap, horizon, dt, recovery_horizon, npu_w=npu_w)
+                             init_cap, horizon, dt, recovery_horizon, npu_w=npu_w,
+                             canonical_t2=t2_c, canonical_timeline=tl_c)
 
     @staticmethod
     def _step_response(timeline, basis, L):
@@ -663,14 +690,21 @@ class CpuPerformanceCeilingPredictor:
         逐步关闭修正。预计 Token 数与增量能耗需能效扫描模型, 列为后续。"""
         fg_given = pc_timeline is not None or pg_timeline is not None
         if fg_given:
-            t2_base, t_grid = self._t2_path(scheduler, state, 0.0, 0.0, 0.0,
+            # 单侧 timeline 不遗漏另一侧基础功率 (第五轮评审 P0):
+            # 只传 pc_timeline 时 GPU 仍恒为 pg (旧版双侧归零丢 0.5W,
+            # 偏差达迟滞宽度量级); 未给 timeline 的一侧保持标量。
+            base_pc = 0.0 if pc_timeline is not None else pc
+            base_pg = 0.0 if pg_timeline is not None else pg
+            t2_base, t_grid = self._t2_path(scheduler, state, base_pc, base_pg, 0.0,
                                             theta, horizon, 1.0)
-            basis = self._t2_path(scheduler, state, 0.0, 0.0, 1.0,
+            basis = self._t2_path(scheduler, state, base_pc, base_pg, 1.0,
                                   theta, horizon, 1.0)[0] - t2_base
-            basis_pc = self._t2_path(scheduler, state, 1.0, 0.0, 0.0,
+            # 单位响应须与 base 同另一侧功率 (仿射叠加: 差分时消去
+            # base 分量), 否则单侧 timeline 会把另一侧基础功率重复扣除。
+            basis_pc = self._t2_path(scheduler, state, 1.0, base_pg, 0.0,
                                      theta, horizon, 1.0)[0] - t2_base \
                 if pc_timeline is not None else None
-            basis_pg = self._t2_path(scheduler, state, 0.0, 1.0, 0.0,
+            basis_pg = self._t2_path(scheduler, state, base_pc, 1.0, 0.0,
                                      theta, horizon, 1.0)[0] - t2_base \
                 if pg_timeline is not None else None
         else:
@@ -722,7 +756,8 @@ class CpuPerformanceCeilingPredictor:
         tl_dt = np.interp(tg, np.arange(L, dtype=float), timeline)
         m = self._metrics(scheduler, state, pc, pg, theta, t2_a, t2_ref, tg,
                           init_cap, horizon, dt, recovery_horizon,
-                          power_elapsed_s=power_elapsed_s, power_timeline=tl_dt)
+                          power_elapsed_s=power_elapsed_s, power_timeline=tl_dt,
+                          canonical_t2=t2_seq, canonical_timeline=timeline)
         m["power_timeline_W"] = timeline.tolist()
         m["action_end_s"] = action_end
         return m

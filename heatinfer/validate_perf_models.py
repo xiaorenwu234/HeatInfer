@@ -442,13 +442,20 @@ def eval_action_ranking(predictor, sch, d, mask, meas_cap, meta, gear_w,
 
 
 def eval_ranking_trials(predictor, sch, rank_trajs, gear_w, pc=1.0, pg=0.5,
-                        match_tol_C=0.15, lag_s=ACTION_LAG_S):
+                        match_tol_C=0.15, lag_s=ACTION_LAG_S,
+                        tps_map=None, risk_eps=0.10):
     """多挡位排序 (评审 §6.3): perf_rank_* 匹配初态+随机化顺序重复试验。
     配对判据: |Δact 起始 quiet|≤match_tol 且同初始档; 实测严重度=
     [act_start, act_end+lag] 内相对初始档最大回撤 (含热传播滞后);
     预测严重度=各 trial 自身初态 estimate 的反事实增量债务 (同
     compare_actions 排序键: debt, -TTT, -margin)。实测回撤差<0.5pp
-    或预测键全同 → 无排序信息不计。"""
+    或预测键全同 → 无排序信息不计。
+    第五轮评审新增: ①简单挡位功率排序 baseline (同 pairs 对照,
+    证明排序任务本身区分度有限); ②风险约束最优安全动作选择
+    (a*=argmax TPS s.t. P(降档)≤ε, 模型价值在于定安全边界而非排序):
+    Unsafe Action Rate / Missed Opportunity / Oracle Throughput Regret,
+    oracle=实测安全集中最快挡, 另对照 always-fastest  naive 策略。
+    tps_map={sleep_ms: 实测 tok/s} 给定时才计算安全动作指标。"""
     lv = [r["cap_pct"] for r in predictor.levels]
 
     def sev_key(m):
@@ -477,15 +484,19 @@ def eval_ranking_trials(predictor, sch, rank_trajs, gear_w, pc=1.0, pg=0.5,
         state = (float(d["cpuss_max_zoh"][mask][i0]), float(gp_c[i0]),
                  float(d["quiet_zoh"][mask][i0]))
         gear = int(meta["params"]["sleep_ms"])
-        w = 0.0 if gear == -1 else gear_w.get(gear, gear_w.get(0, 12.58))
-        act_s = float(meta["params"].get("act_s", 60))
-        m = predictor.estimate(sch, state, pc, pg, w, sch.theta,
-                               horizon=act_s + lag_s, init_cap=float(mc[i0]))
+        # 真实试验语义 (第五轮 P0): act 段持续动作 + 停载观察 lag 段,
+        # 非全程持续 75s; act 时长用采集记录的真实相位时长。
+        act_s = float(act["end"] - act["start"])
+        m = predictor.estimate_sequence(
+            sch, state, pc, pg, sch.theta, [(gear, act_s), (-1, lag_s)],
+            horizon=act_s + lag_s, init_cap=float(mc[i0]), gear_w=gear_w,
+            power_elapsed_s=0.0)
         trials.append({"name": meta["name"], "gear": gear,
                        "t0_C": round(float(d["quiet_zoh"][mask][i0]), 3),
                        "cap0": float(mc_lvl[i0]), "drop_pp": drop,
                        "debt_s": round(m["incremental_debt"], 4),
                        "min_cap": m["min_cap"], "ttt": m["time_to_throttle"],
+                       "p_throttle": round(m["throttle_probability"], 4),
                        "_key": sev_key(m)})
     correct = n = 0
     pairs = []
@@ -510,6 +521,67 @@ def eval_ranking_trials(predictor, sch, rank_trajs, gear_w, pc=1.0, pg=0.5,
            "trials": trials, "pairs": pairs}
     if n:
         out["action_ranking_accuracy"] = round(correct / n, 4)
+        # 简单挡位功率排序 baseline (第五轮评审): 恒定功率+同初态+
+        # 单调热模型下 sleep 越大功率越低越安全, 与 C2 排序同对错;
+        # 若 acc 相同则排序任务本身无区分度, 模型价值须看安全边界。
+        bc = 0
+        for a in range(len(trials)):
+            for b in range(a + 1, len(trials)):
+                ta, tb = trials[a], trials[b]
+                if ta["gear"] == tb["gear"]:
+                    continue
+                if abs(ta["t0_C"] - tb["t0_C"]) > match_tol_C or ta["cap0"] != tb["cap0"]:
+                    continue
+                if abs(ta["drop_pp"] - tb["drop_pp"]) < 0.5:
+                    continue
+                pred_worse = ta["gear"] < tb["gear"]  # sleep 小=功率高=更严重
+                bc += int(pred_worse == (ta["drop_pp"] > tb["drop_pp"]))
+        out["power_sort_baseline"] = {
+            "action_ranking_accuracy": round(bc / n, 4), "n_pairs": n,
+            "note": "按 sleep_ms 排序 (低功率=更安全), 无热模型"}
+    # 风险约束最优安全动作选择 (按批次分组: 同批次各挡 trial 初态匹配,
+    # 实测 drop 提供 oracle 安全标签; 候选集=批内实测挡位+暂停)。
+    if tps_map and trials:
+        batches = {}
+        for tr in trials:
+            batches.setdefault(tr["name"].split("_g")[0], []).append(tr)
+        eps = float(risk_eps)
+        det, unsafe_n, missed_n, regret_sum, naive_unsafe_n, nb = [], 0, 0, 0.0, 0, 0
+        for bname, btrials in sorted(batches.items()):
+            cand = {tr["gear"]: tr for tr in btrials}
+            tps = {g: float(tps_map.get(g, 0.0)) for g in cand}
+            tps[-1] = 0.0  # 暂停
+            pred_safe = [g for g, tr in cand.items() if tr["p_throttle"] <= eps]
+            meas_safe = [g for g, tr in cand.items() if tr["drop_pp"] < 0.5]
+            model_pick = max(pred_safe, key=lambda g: tps[g]) if pred_safe else -1
+            oracle_pick = max(meas_safe, key=lambda g: tps[g]) if meas_safe else -1
+            naive_pick = max(cand, key=lambda g: tps[g])  # always-fastest
+            unsafe = model_pick != -1 and model_pick not in meas_safe
+            missed = tps[oracle_pick] > tps[model_pick]
+            regret = ((tps[oracle_pick] - tps[model_pick]) / tps[oracle_pick]
+                      if tps[oracle_pick] > 0 else 0.0)
+            unsafe_n += int(unsafe)
+            missed_n += int(missed)
+            regret_sum += regret
+            naive_unsafe_n += int(naive_pick not in meas_safe)
+            nb += 1
+            det.append({"batch": bname, "risk_eps": eps,
+                        "p_throttle": {str(g): tr["p_throttle"] for g, tr in cand.items()},
+                        "meas_safe_gears": sorted(meas_safe),
+                        "model_pick": model_pick, "oracle_pick": oracle_pick,
+                        "naive_pick": naive_pick,
+                        "unsafe": bool(unsafe), "missed_opportunity": bool(missed),
+                        "throughput_regret": round(regret, 4)})
+        out["safe_action_selection"] = {
+            "risk_eps": eps, "n_batches": nb,
+            "unsafe_action_rate": round(unsafe_n / nb, 4),
+            "missed_opportunity_rate": round(missed_n / nb, 4),
+            "oracle_throughput_regret": round(regret_sum / nb, 4),
+            "naive_always_fastest_unsafe_rate": round(naive_unsafe_n / nb, 4),
+            "tps_map": {str(g): t for g, t in tps_map.items()},
+            "batches": det,
+            "note": "a*=argmax TPS s.t. P(降档)≤ε; oracle=实测安全集中最快挡; "
+                    "功率排序无法定安全边界, 此指标区分模型与简单 baseline"}
     return out
 
 
@@ -525,6 +597,10 @@ def main():
     ap.add_argument("--no-rc", action="store_true", help="跳过口径 b (RC 完整管线)")
     ap.add_argument("--rank-glob", default=os.path.join(DATA, "perf_rank_*_phases.json"),
                     help="多挡位排序试验 (run_perf_ranking.py 产出)")
+    ap.add_argument("--tps-json", default=os.path.join(RESULTS, "efficiency_sweep_214243.json"),
+                    help="实测挡位 TPS 表 (安全动作选择评价用; 缺失则跳过)")
+    ap.add_argument("--risk-eps", type=float, default=0.10,
+                    help="安全动作选择风险容忍度 P(降档)≤ε")
     ap.add_argument("--freeze", action="store_true",
                     help="冻结模型: 不写回 selected_model/残差标定 (held-out 评估)")
     ap.add_argument("--out", default=os.path.join(RESULTS, "perf_model_comparison.json"))
@@ -677,10 +753,27 @@ def main():
     summary_rank = None
     rank_trajs = discover_test_trajs(args.rank_glob)
     if predictor is not None and rank_trajs:
-        summary_rank = eval_ranking_trials(predictor, sch, rank_trajs, gear_w)
+        tps_map = None
+        if os.path.exists(args.tps_json):
+            with open(args.tps_json) as f:
+                tps_map = {int(g["sleep_ms"]): float(g["tps"])
+                           for g in json.load(f)["gears"] if "tps" in g}
+        summary_rank = eval_ranking_trials(predictor, sch, rank_trajs, gear_w,
+                                           tps_map=tps_map, risk_eps=args.risk_eps)
         print(f"[validate_models] 多挡位排序: {len(rank_trajs)} trials, "
               f"n_pairs={summary_rank['n_pairs']} "
               f"acc={summary_rank.get('action_ranking_accuracy')}", flush=True)
+        if "power_sort_baseline" in summary_rank:
+            print(f"[validate_models] 功率排序 baseline acc="
+                  f"{summary_rank['power_sort_baseline']['action_ranking_accuracy']}",
+                  flush=True)
+        if "safe_action_selection" in summary_rank:
+            sa = summary_rank["safe_action_selection"]
+            print(f"[validate_models] 安全动作选择 (ε={sa['risk_eps']}): "
+                  f"unsafe={sa['unsafe_action_rate']} "
+                  f"missed={sa['missed_opportunity_rate']} "
+                  f"regret={sa['oracle_throughput_regret']} "
+                  f"naive_unsafe={sa['naive_always_fastest_unsafe_rate']}", flush=True)
 
     # 温度残差 std → 校准 throttle_probability (写回 params 供预测器使用)。
     # 峰值残差按 horizon 分别标定 (e_H), 预测器 _sigma_for 就近取用;

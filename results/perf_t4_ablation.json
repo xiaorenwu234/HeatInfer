@@ -1,21 +1,21 @@
 {
   "trajectory": "perf_traj_T4_v2",
   "params_snapshot": {
-    "sensor_lead_s": 2.721,
+    "sensor_lead_s": 2.19,
     "selected_model": "Quiet-Hysteresis"
   },
   "fixed_6W_old": {
     "temp_rmse_by_horizon_C": {
-      "5": 0.0448,
-      "15": 0.1037,
-      "30": 0.3998,
-      "60": 1.2511
+      "5": 0.0406,
+      "15": 0.1034,
+      "30": 0.406,
+      "60": 1.2871
     },
     "future_h_rmse_pp": {
       "5": 0.684,
-      "15": 1.185,
+      "15": 1.368,
       "30": 3.209,
-      "60": 4.434
+      "60": 4.486
     },
     "throttle_event_by_horizon": {
       "5": {
@@ -28,10 +28,10 @@
         "timing_err_s": 4.0
       },
       "15": {
-        "precision": 0.6,
+        "precision": 0.5,
         "recall": 1.0,
-        "f1": 0.75,
-        "n_pred": 5,
+        "f1": 0.6667,
+        "n_pred": 6,
         "n_meas": 3,
         "n_matched": 3,
         "timing_err_s": 2.667
@@ -46,13 +46,13 @@
         "timing_err_s": 2.6
       },
       "60": {
-        "precision": 0.1463,
+        "precision": 0.1429,
         "recall": 0.6,
-        "f1": 0.2353,
-        "n_pred": 41,
+        "f1": 0.2308,
+        "n_pred": 42,
         "n_meas": 10,
         "n_matched": 6,
-        "timing_err_s": 2.5
+        "timing_err_s": 2.667
       }
     },
     "fg_power": {
@@ -64,16 +64,16 @@
   },
   "phase_replay_new": {
     "temp_rmse_by_horizon_C": {
-      "5": 0.0661,
-      "15": 0.111,
-      "30": 0.2316,
-      "60": 0.6183
+      "5": 0.0574,
+      "15": 0.1011,
+      "30": 0.2245,
+      "60": 0.6329
     },
     "future_h_rmse_pp": {
-      "5": 0.967,
+      "5": 0.684,
       "15": 1.368,
-      "30": 2.163,
-      "60": 2.981
+      "30": 2.052,
+      "60": 2.82
     },
     "throttle_event_by_horizon": {
       "5": {
@@ -104,13 +104,13 @@
         "timing_err_s": 2.6
       },
       "60": {
-        "precision": 0.2857,
+        "precision": 0.2727,
         "recall": 0.6,
-        "f1": 0.3871,
-        "n_pred": 21,
+        "f1": 0.375,
+        "n_pred": 22,
         "n_meas": 10,
         "n_matched": 6,
-        "timing_err_s": 2.5
+        "timing_err_s": 2.667
       }
     },
     "fg_power": {

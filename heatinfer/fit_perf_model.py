@@ -321,7 +321,9 @@ def fit_sensor_lead(ctxs, levels, dp_path, gear_w, horizon=60, k_fit=15):
             state = (float(cpuss_c[i]), float(skin_c[i]), float(quiet_c[i]))
             t2, _ = pred._t2_path(sch, state, pc, 0.5, npu_w,
                                   sch.theta, float(horizon), 1.0)
-            sl = np.gradient(t2)
+            # 与预测器同口径的因果后向差分 (第五轮 P1): 中心差分会
+            # peek 未来且末端单侧差分随窗口变, lead 标定失配。
+            sl = pred._causal_gradient(t2, 1.0)
             r = quiet[i + 1:i + k_fit + 1] - t2[1:k_fit + 1]
             num += float(sl[1:k_fit + 1] @ r)
             den += float(sl[1:k_fit + 1] @ sl[1:k_fit + 1])

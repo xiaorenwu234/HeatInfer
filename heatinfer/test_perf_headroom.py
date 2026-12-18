@@ -22,6 +22,12 @@ C2 概率单调性: 任意 horizon (含非标定 22/23s) 与 dt 下 F(h) 不减 
 C3 门控逐时间步: 交替序列 on 段按时长门控启用 dyn, 短 on/暂停后
    重新运行不启用 (取代旧窗级 w_min 全窗 lead-only 断言)。
 
+第五轮评审 (db8fedf) P0/P1 复现项:
+R1 单侧 timeline 不遗漏另一侧基础功率 (只传 pc_timeline 时 GPU 恒 pg);
+R2 动作切换概率 dt 不变 + 单调 (原始 1s canonical 路径, 不再从 dt
+   网格插值重建); R3 因果后向差分前缀一致 (grad[0]=0, 分叉边界点
+   含入严格前缀, estimate 路径随 horizon 嵌套)。
+
 用法: python3 test_perf_headroom.py            # 测主仓 heatinfer/perf_headroom.py
       python3 test_perf_headroom.py <dir>      # 测指定目录 (如 HeatInferCore/heatinfer)
 退出码 0 = 全部通过。
@@ -427,14 +433,13 @@ if os.path.exists(DP_PATH) and os.path.exists(GEARS_PATH):
         check(f"C1 等价序列 {k} 逐位一致", m59d[k], m59e[k])
     check("C1 反例消除: 显式暂停不再 29s 降档", m59e["time_to_throttle"], None)
     check("C1 反例消除: min_cap 保持 58.72", m59e["min_cap"], 58.72)
-    # 回归 2: 相同动作前缀在分叉之前 (t<branch) 预测一致 (MPC/DP 基础)。
-    # 分叉边界点本身 lead 中心差分会 peek 一步 (与标定口径一致),
-    # 故严格前缀取 t<branch; 边界点 T2 仍一致 (阶跃响应 basis[0]=0)。
+    # 回归 2: 相同动作前缀在分叉之前预测一致 (MPC/DP 基础)。
+    # 第五轮后因果后向差分: 分叉边界点本身也仅依赖 [0,branch],
+    # 严格前缀含边界点 [:31] 逐位一致 (旧中心差分 peek 一步已废)。
     mA = EF.estimate_sequence(SCH, S0, 2., 1., THETA, [(0, 60)], **seq_kw)
     mB = EF.estimate_sequence(SCH, S0, 2., 1., THETA, [(0, 30), (-1, 30)], **seq_kw)
     for k in ("cap_path", "sensor_path", "t2_path"):
-        check(f"C1 前缀一致 {k}[:30] (30s 分叉)", mB[k][:30], mA[k][:30])
-    check("C1 分叉边界 T2 一致", mB["t2_path"][30], mA["t2_path"][30])
+        check(f"C1 前缀一致 {k}[:31] (30s 分叉含边界)", mB[k][:31], mA[k][:31])
     mC = EF.estimate_sequence(SCH, S0, 2., 1., THETA, [(0, 20), (10, 40)], **seq_kw)
     for k in ("cap_path", "sensor_path", "t2_path"):
         check(f"C1 前缀一致(20s 分叉) {k}[:20]", mC[k][:20], mA[k][:20])
@@ -548,6 +553,71 @@ if os.path.exists(DP_PATH) and os.path.exists(GEARS_PATH):
           mK["init_uncertain"], False)
     mN = EF.estimate(SCH, S0, 2., 1., GW[0], THETA, horizon=5., init_cap=58.72)
     check("C5 正常初态不标记", mN["init_uncertain"], False)
+
+    print("== 第五轮 R1 单侧 timeline 不遗漏另一侧基础功率 (评审 P0) ==")
+    # 反例锚点: 60s 暂停, pc6/pg0.5; 旧版只传 pc_timeline 丢 GPU 0.5W,
+    # T2(60) 42.932→42.825, TTT 29→30 (偏差达迟滞宽度量级)。
+    S6 = (60.0, 55.0, 40.0)
+    kw6 = dict(horizon=60., init_cap=58.72, gear_w=GW)
+    mSc = EF.estimate_sequence(SCH, S6, 6.0, 0.5, THETA, [(-1, 60)], **kw6)
+    mPc = EF.estimate_sequence(SCH, S6, 6.0, 0.5, THETA, [(-1, 60)],
+                               pc_timeline=np.full(61, 6.0), **kw6)
+    mPg = EF.estimate_sequence(SCH, S6, 6.0, 0.5, THETA, [(-1, 60)],
+                             pg_timeline=np.full(61, 0.5), **kw6)
+    mBo = EF.estimate_sequence(SCH, S6, 6.0, 0.5, THETA, [(-1, 60)],
+                             pc_timeline=np.full(61, 6.0),
+                             pg_timeline=np.full(61, 0.5), **kw6)
+    for tag, mm in (("只传 pc_timeline", mPc), ("只传 pg_timeline", mPg),
+                    ("双侧 timeline", mBo)):
+        for k in ("t2_path", "cap_path", "sensor_path"):
+            check(f"R1 {tag} = 标量口径 {k}",
+                  np.allclose(mm[k], mSc[k], atol=1e-9, rtol=0), True)
+        check(f"R1 {tag} TTT 一致", mm["time_to_throttle"],
+              mSc["time_to_throttle"])
+
+    print("== 第五轮 R2 动作切换概率 dt 不变 + 单调 (评审 P1 反例) ==")
+    # 反例锚点: MAX 21s 后暂停, 旧版 dt=2 时 P(24s)=47.31% > P(25s)=46.40%,
+    # 且固定 h24 随 dt 变 (57.15/47.31/53.42%); 根因: dt 降采样抹平
+    # 动作切换 + 末端差分随窗口变。修复后原始 1s canonical + 后向差分。
+    S2 = (60.0, 55.0, 40.119)
+    acts2 = [(0, 21), (-1, 40)]
+    p24 = EF.estimate_sequence(SCH, S2, 2., 1., THETA, acts2, horizon=24.,
+                               dt=2.0, init_cap=58.72, gear_w=GW)["throttle_probability"]
+    p25 = EF.estimate_sequence(SCH, S2, 2., 1., THETA, acts2, horizon=25.,
+                               dt=2.0, init_cap=58.72, gear_w=GW)["throttle_probability"]
+    check("R2 反例消除: P(25s)>=P(24s) (dt=2 动作切换)", p25 >= p24 - 1e-9, True)
+    pdt = [EF.estimate_sequence(SCH, S2, 2., 1., THETA, acts2, horizon=24.,
+                                dt=dt, init_cap=58.72,
+                                gear_w=GW)["throttle_probability"]
+           for dt in (1.0, 2.0, 3.0)]
+    check("R2 概率 dt 不变 (h24, dt=1/2/3)",
+          all(abs(p - pdt[0]) <= 1e-9 for p in pdt), True)
+    # 概率用原始 1s 路径: 与同条件 dt=1 输出逐位一致 (含非整除 h)。
+    for hh in (21.5, 24.0, 30.0):
+        pa = EF.estimate_sequence(SCH, S2, 2., 1., THETA, acts2, horizon=hh,
+                                  dt=1.0, init_cap=58.72,
+                                  gear_w=GW)["throttle_probability"]
+        pb = EF.estimate_sequence(SCH, S2, 2., 1., THETA, acts2, horizon=hh,
+                                  dt=2.5, init_cap=58.72,
+                                  gear_w=GW)["throttle_probability"]
+        approx(f"R2 h={hh} dt=2.5 概率 = dt=1", pb, pa, tol=1e-9)
+
+    print("== 第五轮 R3 因果后向差分前缀一致 (评审 P1) ==")
+    y = np.array([40.0, 40.1, 40.3, 40.6, 41.0, 41.5])
+    g_full = EF._causal_gradient(y, 1.0)
+    check("R3 grad[0]=0 (首点不 peek 未来)", float(g_full[0]), 0.0)
+    for k in range(2, len(y) + 1):
+        check(f"R3 前缀一致 grad[:{k}]",
+              EF._causal_gradient(y[:k], 1.0).tolist(), g_full[:k].tolist())
+    # 非均匀时间网格: 后向差分用真实间隔。
+    tk = np.array([0.0, 1.0, 3.0])
+    gn = EF._causal_gradient(np.array([40.0, 40.2, 40.8]), tk)
+    approx("R3 非均匀网格 grad[2]=(0.6/2)", float(gn[2]), 0.3, tol=1e-12)
+    # estimate 路径前缀随 horizon 嵌套 (后向差分 + 逐点演化)。
+    e30 = EF.estimate(SCH, S0, 2., 1., GW[0], THETA, horizon=30., init_cap=58.72)
+    e60 = EF.estimate(SCH, S0, 2., 1., GW[0], THETA, horizon=60., init_cap=58.72)
+    for k in ("sensor_path", "cap_path", "t2_path"):
+        check(f"R3 estimate horizon 嵌套 {k}[:31]", e60[k][:31], e30[k][:31])
 else:
     print("== 跳过 scheduler 相关复现项 (缺 dual_params/gears) ==")
 
