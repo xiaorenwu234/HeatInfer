@@ -45,6 +45,7 @@ CODE_FILES = [
     "fit_perf_model.py", "fit_c2_residual.py", "fit_c2_risk.py",
     "c2_event_diagnosis.py", "c2_decision_eval.py",
     "validate_perf_models.py", "eval_c2.py", "freeze_c2.py",
+    "eval_h2_pipeline.py",
     "run_perf_trajectories.py", "run_perf_ranking.py", "run_perf_h2.py",
     "test_perf_headroom.py", "test_perf_risk.py",
     "test_c2_invariants.py", "test_c2_risk.py",
@@ -225,7 +226,6 @@ def training_data_manifest(predictor):
         "hist23": os.path.join(DATA, "perf_hist_*_hist23_phases.json"),
         "rank_r1": os.path.join(DATA, "perf_rank_*_phases.json"),
     }
-    out = {}
     for gname, pat in groups.items():
         files = []
         for p in sorted(glob.glob(pat)):
@@ -303,8 +303,10 @@ def build_manifest(env, refs, parity, latency, tests):
         "development_acceptance": dev_rep.get("phase1_4_summary"),
         "freeze_verification": {"pipeline_parity": parity,
                                 "latency": latency, "tests": tests},
-        "pending": "h2 独立真机确认 (run_perf_h2.py, Phase 5); "
-                   "决策层 P2 若 h2 否定则回退重评停止级别",
+        "pending": "h2 独立真机确认已完成 (58/58 试验, B 级收尾); "
+                   "完整管线补评见 c2_h2_pipeline_report.json, "
+                   "B 段敏感性见 c2_h2_b_sensitivity_summary.json; "
+                   "P2 跨窗口单调违反=0/60s 覆盖校准良好, 冻结参数不变",
     }
     return manifest
 

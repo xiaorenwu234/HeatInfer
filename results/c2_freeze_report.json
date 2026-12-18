@@ -41,13 +41,42 @@
   ],
   "horizon_s": 60,
   "risk_model": "P2",
-  "mean_ms": 16.72,
-  "p50_ms": 16.82,
-  "p95_ms": 19.41,
-  "max_ms": 20.58,
+  "mean_ms": 19.39,
+  "p50_ms": 19.11,
+  "p95_ms": 22.15,
+  "max_ms": 26.64,
   "target_p95_ms": 100.0
  },
- "tests": {},
+ "tests": {
+  "test_perf_headroom.py": {
+   "exit": 0,
+   "pass": true,
+   "tail": [
+    "回归表全部 PASS"
+   ]
+  },
+  "test_perf_risk.py": {
+   "exit": 0,
+   "pass": true,
+   "tail": [
+    "perf_risk 回归全部 PASS"
+   ]
+  },
+  "test_c2_invariants.py": {
+   "exit": 0,
+   "pass": true,
+   "tail": [
+    "C2 Phase 0 不变量全部 PASS"
+   ]
+  },
+  "test_c2_risk.py": {
+   "exit": 0,
+   "pass": true,
+   "tail": [
+    "C2 风险模型验收全部 PASS"
+   ]
+  }
+ },
  "quality_excluded_rank": [],
  "all_pass": true
 }

@@ -1,0 +1,84 @@
+{
+  "experiment": "C2 h2-B decision sensitivity to trial soft-flags (post-hoc)",
+  "constraint": "查看 h2 后的敏感性分析, 不替换冻结主结果 (unsafe 1/9 FAIL 仍为官方判定); 仅供 C3 采集口径/风险预算参考",
+  "frozen_main": {
+    "n_trials": 45,
+    "n_batches": 9,
+    "n_zero_oracle": 0,
+    "decision_candidates": [
+      -1,
+      5,
+      10,
+      20,
+      40,
+      -1
+    ],
+    "unsafe_rate": 0.1111,
+    "mean_eff_tps": 27.443,
+    "regret": 0.2129,
+    "pause_rate": 0.0,
+    "acceptance_all_pass": false
+  },
+  "exclude_init_temp_mismatch": {
+    "n_trials": 35,
+    "n_batches": 9,
+    "n_zero_oracle": 0,
+    "decision_candidates": [
+      -1,
+      5,
+      10,
+      20,
+      40,
+      -1
+    ],
+    "unsafe_rate": 0.0,
+    "mean_eff_tps": 29.877,
+    "regret": 0.0868,
+    "pause_rate": 0.0,
+    "acceptance_all_pass": true
+  },
+  "exclude_duration_mismatch": {
+    "n_trials": 10,
+    "n_batches": 7,
+    "n_zero_oracle": 4,
+    "decision_candidates": [
+      -1,
+      5,
+      40,
+      -1
+    ],
+    "unsafe_rate": 0.0,
+    "mean_eff_tps": 15.93,
+    "regret": 0.0,
+    "pause_rate": 0.0,
+    "acceptance_all_pass": false
+  },
+  "exclude_both": {
+    "n_trials": 7,
+    "n_batches": 6,
+    "n_zero_oracle": 5,
+    "decision_candidates": [
+      -1,
+      5,
+      40,
+      -1
+    ],
+    "unsafe_rate": 0.0,
+    "mean_eff_tps": 15.93,
+    "regret": 0.0,
+    "pause_rate": 0.0,
+    "acceptance_all_pass": false
+  },
+  "findings": [
+    "初温偏差剔除 (10/45 trial, 9 批保留): M3+P2 unsafe 1/9→0/9, effTPS 27.443→29.877, regret 0.2129→0.0868, 全验收 PASS。",
+    "归因: 唯一 unsafe 批 R0_h2b409 的参考初态被初温偏差 trial (R0_g5/R0_g40, 实测初温低于目标 0.28°C) 拉偏; 剔除后批内 match_err 0.038°C, P2 由 10ms 改选 20ms→安全。支持\"决策须用测量初态而非目标温度标签\"。",
+    "时长偏差系统性覆盖 g10/g20 (35/45): 单独剔除→候选集坍缩为 {-1,5,40}, 7 批 4 零oracle; 双剔除→剩 7 trial 6 批 5 零oracle。时长偏差不宜作剔除依据, 属采集口径现象 (settle→act 自然冷却/节拍), 非模型缺陷。",
+    "结论: 安全性违约与初态控制偏差强相关, 而非风险模型系统性失准; C3 在线状态更新 (用实测初态) 可消除此类违约。冻结主结果保持 B 级 (unsafe 1/9) 不变。"
+  ],
+  "reports": [
+    "c2_decision_h2_report.json",
+    "c2_decision_h2_sens_init_report.json",
+    "c2_decision_h2_sens_duration_report.json",
+    "c2_decision_h2_sensitivity_report.json"
+  ]
+}

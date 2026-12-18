@@ -1,7 +1,7 @@
 {
  "artifact": "C2 frozen model bundle (最终攻关计划 Phase 6)",
- "frozen_at": "2026-12-18 19:08:56",
- "core_commit": "50e707f5b9515230c717ad32943dadf7ef94dba4",
+ "frozen_at": "2026-12-18 19:40:01",
+ "core_commit": "2a81358c131ae64b45087a2011cbd9a10f1b1ca2",
  "core_note": "HeatInferCore 独立仓库 HEAD; 主仓工作区非 git, 代码指纹以下方 sha256 为准",
  "versions": {
   "python": "3.14.10",
@@ -150,23 +150,24 @@
   }
  },
  "code_sha256": {
-  "perf_headroom.py": "15ee0f9ad34af171cbf88f5066c9690088a994397d9356d1cbc63bbf14d53022",
+  "perf_headroom.py": "849c88143c4abd30809d4650bbeaa433a31e1bde5445a93172f2be3d119a77fd",
   "perf_residual.py": "2df3276045cef750f19b4f667ea524ee65deea62ab2aecb0fc151c5324bb1421",
   "perf_risk.py": "87d1e6801bac476232a5d38d507971dae3fd83c9b7b1a4ad36bc46921a5979a5",
   "fit_perf_model.py": "f764795c30d83de5fc5f8f1bdc5ce652c71056fea1a4fe533b6a76540e8b731a",
   "fit_c2_residual.py": "649949b71724a80c9f7b3c1160372d935d701a976a7edf337e86922afa036d23",
   "fit_c2_risk.py": "c8694b0338a4e25ed530b494579d94ef1abe5d1048874b372702cb27374a5b62",
   "c2_event_diagnosis.py": "c6b37a0f98a9d8b7f4befed6f7290607266139c3b395d0b3b7fd71de3dc708e7",
-  "c2_decision_eval.py": "1412ea9f01f094161de24cadb8752f888cedfcd50474a0d1fede8083bf58084c",
-  "validate_perf_models.py": "e5fab5e9e7a12c624bfe789a3c4aa8630c567e8e0ce735468d01a7ef720e6dea",
-  "eval_c2.py": "0051aa3a4b89b331653ed56b1fe638369ac062347a5a2e892303655cf1dcd620",
-  "freeze_c2.py": "3b84d56cd000c8bdcb0f4caf7de7455038714ece3c1dcf502033449cdf945845",
+  "c2_decision_eval.py": "0fe6c800a2b6bd1e11eadf220397235bb8d7fb3e247d3792711a402202e25fe9",
+  "validate_perf_models.py": "85f5be011f44db1c75858527b7ad446897f2edf19bcd3b2d21460ef46b7abeb3",
+  "eval_c2.py": "92eec347d93654ebf35179be71d7b30c084923427d21e5adcc87db0f10a88ecd",
+  "freeze_c2.py": "bd3b3bfbba4578db610e759cdc8c75743d9a122685859bd74f8b87d8011ffb13",
+  "eval_h2_pipeline.py": "4a0335235b85fbcac63bc64dd1fdadbee9901c5a9840ae90ee72261d2b1c432e",
   "run_perf_trajectories.py": "8d8ed4aa450ea789a0346aeb23f82f30b367c4d148ad917731a3d75aacd3e613",
   "run_perf_ranking.py": "419ac6c94be0957b5bdda90046757ac21decab5a4ee34edefe110d52d40b964f",
   "run_perf_h2.py": "be2ff59b52bbb7d71c733e37887824ae95a267dcc530fbc4b996dd3c94b10a1d",
   "test_perf_headroom.py": "e4310f5c1bfc16796fceb441b363a894ede307e814ea3415493e84424e9c3d4f",
   "test_perf_risk.py": "5ec2c3ec702f159eb41fb0c5e78056e836d0c8e675381d93e9e376d97d157ca8",
-  "test_c2_invariants.py": "441d0222b4b7c8150bb314c3ba438a5ff6d75fa9fb32550b3b11b41d9ffe9100",
+  "test_c2_invariants.py": "64b73a5fc2b029b41e603a1023a106481e6631a4263644c1213a2b3869e506f4",
   "test_c2_risk.py": "ffff140be8349c06cb16b7a13c278ebbcb10e2052a004777d4c4c685573d969d"
  },
  "params_sha256": {
@@ -178,6 +179,58 @@
   "efficiency_sweep_214243.json": "8a64cf4d641002f6b282ca1f9848e2cbe1b8f796d78e516356a053d11711d150"
  },
  "training_data": {
+  "traj_h1_v2": [
+   {
+    "phases": "perf_traj_T1_h1_phases.json",
+    "csv": "perf_traj_T1_h1.csv",
+    "csv_sha256": "bdb464aa27f73aaf555d0f2433178f1ccc3d7b769b93156ec79d99c4743c4d65"
+   },
+   {
+    "phases": "perf_traj_T1_v2_phases.json",
+    "csv": "perf_traj_T1_v2.csv",
+    "csv_sha256": "17da4ce4284766d20284838b4b0e0a141a953f1a51076bb42add23b61f2457ce"
+   },
+   {
+    "phases": "perf_traj_T2_10_h1_phases.json",
+    "csv": "perf_traj_T2_10_h1.csv",
+    "csv_sha256": "fc2850a42ec9035f94699a29b02a332fcc7517fba59d9c38d9abb49322e2eefc"
+   },
+   {
+    "phases": "perf_traj_T2_10_v2_phases.json",
+    "csv": "perf_traj_T2_10_v2.csv",
+    "csv_sha256": "e8da0523abe7a892825f852915e70fb37d0f6638e08e110291ff1b76beafedf0"
+   },
+   {
+    "phases": "perf_traj_T2_40_h1_phases.json",
+    "csv": "perf_traj_T2_40_h1.csv",
+    "csv_sha256": "400f478248f8f2419d80a8033bd0fc277304ae06494133bb0e958c1ae50622dc"
+   },
+   {
+    "phases": "perf_traj_T2_40_v2_phases.json",
+    "csv": "perf_traj_T2_40_v2.csv",
+    "csv_sha256": "c514648b212f523ef89ff59dfe18f947988cd86ee31c0ab58a6b9980e5174943"
+   },
+   {
+    "phases": "perf_traj_T3_h1_phases.json",
+    "csv": "perf_traj_T3_h1.csv",
+    "csv_sha256": "8b6db08d1f3abf890b06ff3c15bd23584c8d6e79df0a676cf9d2a94ea96d6a38"
+   },
+   {
+    "phases": "perf_traj_T3_v2_phases.json",
+    "csv": "perf_traj_T3_v2.csv",
+    "csv_sha256": "392f37404a793d44871bb8b29c58ada0c40120a9fb3f25148a67f08cb4a1c5f4"
+   },
+   {
+    "phases": "perf_traj_T4_h1_phases.json",
+    "csv": "perf_traj_T4_h1.csv",
+    "csv_sha256": "c482edef471d7bc1908b7e1c5d158853fb504cb9d3b5141cd7df6cdc53d2d532"
+   },
+   {
+    "phases": "perf_traj_T4_v2_phases.json",
+    "csv": "perf_traj_T4_v2.csv",
+    "csv_sha256": "ad2b82f6ef75f0aa5712d67803dc8470db3115651282943c9d7e05f0b9cbd526"
+   }
+  ],
   "hist23": [
    {
     "phases": "perf_hist_A_heat_up_r0_hist23_phases.json",
@@ -543,13 +596,42 @@
    ],
    "horizon_s": 60,
    "risk_model": "P2",
-   "mean_ms": 16.72,
-   "p50_ms": 16.82,
-   "p95_ms": 19.41,
-   "max_ms": 20.58,
+   "mean_ms": 19.39,
+   "p50_ms": 19.11,
+   "p95_ms": 22.15,
+   "max_ms": 26.64,
    "target_p95_ms": 100.0
   },
-  "tests": {}
+  "tests": {
+   "test_perf_headroom.py": {
+    "exit": 0,
+    "pass": true,
+    "tail": [
+     "回归表全部 PASS"
+    ]
+   },
+   "test_perf_risk.py": {
+    "exit": 0,
+    "pass": true,
+    "tail": [
+     "perf_risk 回归全部 PASS"
+    ]
+   },
+   "test_c2_invariants.py": {
+    "exit": 0,
+    "pass": true,
+    "tail": [
+     "C2 Phase 0 不变量全部 PASS"
+    ]
+   },
+   "test_c2_risk.py": {
+    "exit": 0,
+    "pass": true,
+    "tail": [
+     "C2 风险模型验收全部 PASS"
+    ]
+   }
+  }
  },
- "pending": "h2 独立真机确认 (run_perf_h2.py, Phase 5); 决策层 P2 若 h2 否定则回退重评停止级别"
+ "pending": "h2 独立真机确认已完成 (58/58 试验, B 级收尾); 完整管线补评见 c2_h2_pipeline_report.json, B 段敏感性见 c2_h2_b_sensitivity_summary.json; P2 跨窗口单调违反=0/60s 覆盖校准良好, 冻结参数不变"
 }

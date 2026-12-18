@@ -208,6 +208,73 @@ check("I7 白名单匹配 h1/v2",
           for f in ("perf_traj_T1_h1_phases.json",
                     "perf_traj_T3_v2_phases.json")), True)
 
+print("== I8 轨迹执行记录搜索语义 (h2-A 回归) ==")
+# paced 轨迹执行记录在 heat 段 (加热即推理), 不得误标探索性。
+q = vpm.trial_quality(dict(base_meta, kind="paced", phases=[
+    {"name": "heat", "start": 0.0, "end": 600.0, "execution": {
+        "completed_decode_tokens": 18881, "returncode": 75,
+        "exited_early": False, "rpc_errors": 0, "signed_htp_runs": 80}},
+    {"name": "cool", "start": 600.0, "end": 900.0}]))
+check("I8 heat 段执行记录被识别", q["exploratory_only"], False)
+check("I8 heat 段 rc75 软标注", "cooperative_stop_rc75" in q["flags"], True)
+# gear_switch 多段: 首段 g0 无记录, 后续段有 → 不得误标探索性。
+q = vpm.trial_quality(dict(base_meta, kind="gear_switch", phases=[
+    {"name": "act_0_g0", "start": 0.0, "end": 60.0},
+    {"name": "act_1_g10", "start": 60.0, "end": 120.0, "execution": {
+        "completed_decode_tokens": 1912, "returncode": 75,
+        "exited_early": False, "rpc_errors": 0, "signed_htp_runs": 9}}]))
+check("I8 多段后续执行记录被识别", q["exploratory_only"], False)
+# 任一段执行失败 → 整体无效。
+q = vpm.trial_quality(dict(base_meta, kind="gear_switch", phases=[
+    {"name": "act_0_g10", "start": 0.0, "end": 60.0, "execution": {
+        "completed_decode_tokens": 100, "returncode": 75,
+        "exited_early": False, "rpc_errors": 0, "signed_htp_runs": 3}},
+    {"name": "act_1_g20", "start": 60.0, "end": 120.0, "execution": {
+        "completed_decode_tokens": 100, "returncode": 1,
+        "exited_early": False, "rpc_errors": 0, "signed_htp_runs": 3}}]))
+check("I8 任一段执行失败整体无效", q["valid"], False)
+# 非推理轨迹 (npu_max/alternating/cpu_load) 无记录属采集设计。
+for kind in ("npu_max", "alternating", "cpu_load"):
+    q = vpm.trial_quality(dict(base_meta, kind=kind))
+    check(f"I8 {kind} 非推理轨迹不标探索性", q["exploratory_only"], False)
+    check(f"I8 {kind} 设计性标注", "non_inference_trajectory" in q["flags"], True)
+
+print("== I9 evaluate_actions debt/recovery 同源口径 (C2 收尾 P1) ==")
+import perf_residual as pres  # noqa: E402
+PRED = ph.CpuPerformanceCeilingPredictor(FULL)
+RP = json.load(open(os.path.join(RESULTS, "perf_residual_params.json")))
+RM = pres.load_model(RP["model"])
+ST = (44.0, 42.0, 41.0)
+HIST0 = {k: 0.0 for k in ("slope10", "slope30", "slope60",
+                          "pmean10", "pmean30", "pmean60", "heat60",
+                          "t_since_stop", "z30", "z60", "z120")}
+KW = dict(horizon=60, init_cap=58.72, gear_w=GW, power_elapsed_s=0.0)
+r_no = PRED.evaluate_actions(SCH, ST, None, (1.0, 0.5), [10, 20, -1],
+                             resid_model=None, **KW)
+r_m3 = PRED.evaluate_actions(SCH, ST, HIST0, (1.0, 0.5), [10, 20, -1],
+                             resid_model=RM, **KW)
+m20 = PRED.estimate_sequence(SCH, ST, 1.0, 0.5, THETA, [(20, 60.0)],
+                             horizon=60, dt=1.0, init_cap=58.72, gear_w=GW,
+                             power_elapsed_s=0.0)
+check("I9 无校正 debt 与 estimate_sequence 逐位一致",
+      r_no["per_candidate"][20]["incremental_debt"], m20["incremental_debt"])
+check("I9 无校正 recovery 逐位一致",
+      r_no["per_candidate"][20]["recovery_time"], m20["recovery_time"])
+# M3 debt 与返回 cap_path 同源: 用校正暂停 cap 路径独立重算。
+cap_pause = np.asarray(r_m3["per_candidate"][-1]["cap_path"])
+cap20 = np.asarray(r_m3["per_candidate"][20]["cap_path"])
+inc = np.where(cap_pause > 0, np.maximum(cap_pause - cap20, 0.0) / cap_pause, 0.0)
+debt_expect = float(np.trapezoid(inc, x=np.arange(61.0)))
+check("I9 M3 debt 与 cap_path 同源",
+      abs(r_m3["per_candidate"][20]["incremental_debt"] - debt_expect) < 1e-9,
+      True)
+check("I9 M3 暂停对暂停增量恒零",
+      abs(r_m3["per_candidate"][-1]["incremental_debt"]) < 1e-12, True)
+check("I9 M3 顶层 debt 与选挡候选一致",
+      r_m3["incremental_debt"],
+      r_m3["per_candidate"][r_m3["action"]]["incremental_debt"]
+      if r_m3["action"] is not None else r_m3["per_candidate"][-1]["incremental_debt"])
+
 if FAILS:
     print(f"\nC2 不变量 FAIL: {FAILS}")
     sys.exit(1)

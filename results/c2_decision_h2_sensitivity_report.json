@@ -1,0 +1,1368 @@
+{
+ "protocol": "统一参考初态 (批内均值); G(a)=TPS·1[实测安全]; regret 分母排除零oracle批; 暂停实测 5/6 批 (P_base 用实测)",
+ "eps_abs": 0.1,
+ "eps_inc": 0.05,
+ "risk_model_chosen": "P1",
+ "risk_model_evaluated": "P2",
+ "residual_model": "M3 (perf_residual_params.json)",
+ "candidates": [
+  0,
+  5,
+  10,
+  20,
+  40,
+  80,
+  -1
+ ],
+ "decision_candidates": [
+  -1,
+  5,
+  40,
+  -1
+ ],
+ "n_batches": 6,
+ "n_zero_oracle_batches": 5,
+ "n_trials": 7,
+ "quality_excluded": [],
+ "sensitivity_filter": {
+  "exclude_flags": [
+   "duration_mismatch",
+   "init_temp_mismatch"
+  ],
+  "n_removed": 38,
+  "removed_trials": [
+   {
+    "name": "R0_g-1",
+    "batch": "perf_h2rank_R0_h2b402",
+    "gear": -1,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R0_g10",
+    "batch": "perf_h2rank_R0_h2b402",
+    "gear": 10,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R0_g10",
+    "batch": "perf_h2rank_R0_h2b407",
+    "gear": 10,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R0_g10",
+    "batch": "perf_h2rank_R0_h2b409",
+    "gear": 10,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R0_g20",
+    "batch": "perf_h2rank_R0_h2b402",
+    "gear": 20,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R0_g20",
+    "batch": "perf_h2rank_R0_h2b407",
+    "gear": 20,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R0_g20",
+    "batch": "perf_h2rank_R0_h2b409",
+    "gear": 20,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R0_g40",
+    "batch": "perf_h2rank_R0_h2b402",
+    "gear": 40,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R0_g40",
+    "batch": "perf_h2rank_R0_h2b407",
+    "gear": 40,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R0_g40",
+    "batch": "perf_h2rank_R0_h2b409",
+    "gear": 40,
+    "flags": [
+     "duration_mismatch",
+     "init_temp_mismatch"
+    ]
+   },
+   {
+    "name": "R0_g5",
+    "batch": "perf_h2rank_R0_h2b402",
+    "gear": 5,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R0_g5",
+    "batch": "perf_h2rank_R0_h2b407",
+    "gear": 5,
+    "flags": [
+     "init_temp_mismatch"
+    ]
+   },
+   {
+    "name": "R0_g5",
+    "batch": "perf_h2rank_R0_h2b409",
+    "gear": 5,
+    "flags": [
+     "duration_mismatch",
+     "init_temp_mismatch"
+    ]
+   },
+   {
+    "name": "R1_g-1",
+    "batch": "perf_h2rank_R1_h2b402",
+    "gear": -1,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R1_g10",
+    "batch": "perf_h2rank_R1_h2b402",
+    "gear": 10,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R1_g10",
+    "batch": "perf_h2rank_R1_h2b407",
+    "gear": 10,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R1_g10",
+    "batch": "perf_h2rank_R1_h2b409",
+    "gear": 10,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R1_g20",
+    "batch": "perf_h2rank_R1_h2b402",
+    "gear": 20,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R1_g20",
+    "batch": "perf_h2rank_R1_h2b407",
+    "gear": 20,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R1_g20",
+    "batch": "perf_h2rank_R1_h2b409",
+    "gear": 20,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R1_g40",
+    "batch": "perf_h2rank_R1_h2b402",
+    "gear": 40,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R1_g40",
+    "batch": "perf_h2rank_R1_h2b407",
+    "gear": 40,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R1_g40",
+    "batch": "perf_h2rank_R1_h2b409",
+    "gear": 40,
+    "flags": [
+     "duration_mismatch",
+     "init_temp_mismatch"
+    ]
+   },
+   {
+    "name": "R1_g5",
+    "batch": "perf_h2rank_R1_h2b402",
+    "gear": 5,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R1_g5",
+    "batch": "perf_h2rank_R1_h2b407",
+    "gear": 5,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R2_g-1",
+    "batch": "perf_h2rank_R2_h2b402",
+    "gear": -1,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R2_g-1",
+    "batch": "perf_h2rank_R2_h2b407",
+    "gear": -1,
+    "flags": [
+     "init_temp_mismatch"
+    ]
+   },
+   {
+    "name": "R2_g10",
+    "batch": "perf_h2rank_R2_h2b402",
+    "gear": 10,
+    "flags": [
+     "duration_mismatch",
+     "init_temp_mismatch"
+    ]
+   },
+   {
+    "name": "R2_g10",
+    "batch": "perf_h2rank_R2_h2b407",
+    "gear": 10,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R2_g10",
+    "batch": "perf_h2rank_R2_h2b409",
+    "gear": 10,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R2_g20",
+    "batch": "perf_h2rank_R2_h2b402",
+    "gear": 20,
+    "flags": [
+     "duration_mismatch",
+     "init_temp_mismatch"
+    ]
+   },
+   {
+    "name": "R2_g20",
+    "batch": "perf_h2rank_R2_h2b407",
+    "gear": 20,
+    "flags": [
+     "duration_mismatch",
+     "init_temp_mismatch"
+    ]
+   },
+   {
+    "name": "R2_g20",
+    "batch": "perf_h2rank_R2_h2b409",
+    "gear": 20,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R2_g40",
+    "batch": "perf_h2rank_R2_h2b407",
+    "gear": 40,
+    "flags": [
+     "duration_mismatch",
+     "init_temp_mismatch"
+    ]
+   },
+   {
+    "name": "R2_g40",
+    "batch": "perf_h2rank_R2_h2b409",
+    "gear": 40,
+    "flags": [
+     "init_temp_mismatch"
+    ]
+   },
+   {
+    "name": "R2_g5",
+    "batch": "perf_h2rank_R2_h2b402",
+    "gear": 5,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R2_g5",
+    "batch": "perf_h2rank_R2_h2b407",
+    "gear": 5,
+    "flags": [
+     "duration_mismatch"
+    ]
+   },
+   {
+    "name": "R2_g5",
+    "batch": "perf_h2rank_R2_h2b409",
+    "gear": 5,
+    "flags": [
+     "duration_mismatch"
+    ]
+   }
+  ],
+  "note": "敏感性分析 (查看 h2 后): 不替换冻结主结果, 仅供 C3 风险预算/采集口径参考"
+ },
+ "tps_map": {
+  "0": 59.75,
+  "5": 35.85,
+  "10": 31.87,
+  "20": 23.9,
+  "40": 15.93,
+  "80": 7.97,
+  "-1": 0.0
+ },
+ "strategies": {
+  "always_fastest": {
+   "n_batches": 6,
+   "n_evaluable": 1,
+   "n_unmeasured_pick": 5,
+   "unsafe_rate": 1.0,
+   "missed_opportunity_rate": 0.0,
+   "pause_rate": 0.0,
+   "infeasible_rate": 0.0,
+   "mean_effective_tps": 0.0,
+   "throughput_regret": null,
+   "n_regret_batches": 0,
+   "total_tps_loss": 0.0
+  },
+  "fixed_5": {
+   "n_batches": 6,
+   "n_evaluable": 1,
+   "n_unmeasured_pick": 5,
+   "unsafe_rate": 1.0,
+   "missed_opportunity_rate": 0.0,
+   "pause_rate": 0.0,
+   "infeasible_rate": 0.0,
+   "mean_effective_tps": 0.0,
+   "throughput_regret": null,
+   "n_regret_batches": 0,
+   "total_tps_loss": 0.0
+  },
+  "fixed_10": {
+   "n_batches": 6,
+   "n_evaluable": 0,
+   "n_unmeasured_pick": 6,
+   "unsafe_rate": null,
+   "missed_opportunity_rate": null,
+   "pause_rate": 0.0,
+   "infeasible_rate": 0.0,
+   "mean_effective_tps": null,
+   "throughput_regret": null,
+   "n_regret_batches": 0,
+   "total_tps_loss": 0
+  },
+  "fixed_20": {
+   "n_batches": 6,
+   "n_evaluable": 0,
+   "n_unmeasured_pick": 6,
+   "unsafe_rate": null,
+   "missed_opportunity_rate": null,
+   "pause_rate": 0.0,
+   "infeasible_rate": 0.0,
+   "mean_effective_tps": null,
+   "throughput_regret": null,
+   "n_regret_batches": 0,
+   "total_tps_loss": 0
+  },
+  "fixed_40": {
+   "n_batches": 6,
+   "n_evaluable": 1,
+   "n_unmeasured_pick": 5,
+   "unsafe_rate": 0.0,
+   "missed_opportunity_rate": 0.0,
+   "pause_rate": 0.0,
+   "infeasible_rate": 0.0,
+   "mean_effective_tps": 15.93,
+   "throughput_regret": 0.0,
+   "n_regret_batches": 1,
+   "total_tps_loss": 0.0
+  },
+  "current_scheduler": {
+   "n_batches": 6,
+   "n_evaluable": 0,
+   "n_unmeasured_pick": 6,
+   "unsafe_rate": null,
+   "missed_opportunity_rate": null,
+   "pause_rate": 0.0,
+   "infeasible_rate": 0.0,
+   "mean_effective_tps": null,
+   "throughput_regret": null,
+   "n_regret_batches": 0,
+   "total_tps_loss": 0
+  },
+  "rc_only": {
+   "n_batches": 6,
+   "n_evaluable": 6,
+   "n_unmeasured_pick": 0,
+   "unsafe_rate": 0.0,
+   "missed_opportunity_rate": 0.1667,
+   "pause_rate": 1.0,
+   "infeasible_rate": 0.0,
+   "mean_effective_tps": 0.0,
+   "throughput_regret": 1.0,
+   "n_regret_batches": 1,
+   "total_tps_loss": 15.93
+  },
+  "rc_correction": {
+   "n_batches": 6,
+   "n_evaluable": 0,
+   "n_unmeasured_pick": 6,
+   "unsafe_rate": null,
+   "missed_opportunity_rate": null,
+   "pause_rate": 0.0,
+   "infeasible_rate": 0.0,
+   "mean_effective_tps": null,
+   "throughput_regret": null,
+   "n_regret_batches": 0,
+   "total_tps_loss": 0
+  },
+  "rc_correction_risk": {
+   "n_batches": 6,
+   "n_evaluable": 1,
+   "n_unmeasured_pick": 5,
+   "unsafe_rate": 0.0,
+   "missed_opportunity_rate": 0.0,
+   "pause_rate": 0.0,
+   "infeasible_rate": 0.0,
+   "mean_effective_tps": 15.93,
+   "throughput_regret": 0.0,
+   "n_regret_batches": 1,
+   "total_tps_loss": 0.0
+  },
+  "oracle": {
+   "n_batches": 6,
+   "n_evaluable": 6,
+   "n_unmeasured_pick": 0,
+   "unsafe_rate": 0.0,
+   "missed_opportunity_rate": 0.0,
+   "pause_rate": 0.8333,
+   "infeasible_rate": 0.0,
+   "mean_effective_tps": 2.655,
+   "throughput_regret": 0.0,
+   "n_regret_batches": 1,
+   "total_tps_loss": 0.0
+  }
+ },
+ "acceptance": {
+  "regret_le_0.2222": {
+   "value": 0.0,
+   "target": 0.2222,
+   "pass": true
+  },
+  "mean_eff_tps_ge_23.9": {
+   "value": 15.93,
+   "target": 23.9,
+   "pass": false
+  },
+  "unsafe_le_fixed20": {
+   "value": 0.0,
+   "fixed20": null,
+   "pass": false
+  },
+  "pause_rate_below_rc_only": {
+   "value": 0.0,
+   "rc_only": 1.0,
+   "pass": true
+  },
+  "no_reverse_threshold_selection": {
+   "n_violations": 0,
+   "pass": true
+  }
+ },
+ "threshold_sensitivity": {
+  "perf_h2rank_R0_h2b407": {
+   "0.05|0.025": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.05|0.05": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.05|0.1": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.1|0.025": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.1|0.05": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.1|0.1": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.15|0.025": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.15|0.05": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.15|0.1": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.2|0.025": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.2|0.05": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.2|0.1": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   }
+  },
+  "perf_h2rank_R0_h2b409": {
+   "0.05|0.025": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.05|0.05": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.05|0.1": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.1|0.025": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.1|0.05": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.1|0.1": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.15|0.025": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.15|0.05": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.15|0.1": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.2|0.025": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.2|0.05": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.2|0.1": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   }
+  },
+  "perf_h2rank_R1_h2b407": {
+   "0.05|0.025": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.05|0.05": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.05|0.1": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.1|0.025": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.1|0.05": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.1|0.1": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.15|0.025": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.15|0.05": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.15|0.1": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.2|0.025": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.2|0.05": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.2|0.1": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   }
+  },
+  "perf_h2rank_R1_h2b409": {
+   "0.05|0.025": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.05|0.05": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.05|0.1": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.1|0.025": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.1|0.05": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.1|0.1": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.15|0.025": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.15|0.05": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.15|0.1": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.2|0.025": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.2|0.05": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.2|0.1": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   }
+  },
+  "perf_h2rank_R2_h2b402": {
+   "0.05|0.025": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.05|0.05": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.05|0.1": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.1|0.025": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.1|0.05": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.1|0.1": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.15|0.025": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.15|0.05": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.15|0.1": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.2|0.025": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.2|0.05": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.2|0.1": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   }
+  },
+  "perf_h2rank_R2_h2b409": {
+   "0.05|0.025": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.05|0.05": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.05|0.1": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.1|0.025": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.1|0.05": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.1|0.1": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.15|0.025": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.15|0.05": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.15|0.1": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.2|0.025": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.2|0.05": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   },
+   "0.2|0.1": {
+    "pick": 40,
+    "tps": 15.93,
+    "reason": "ok"
+   }
+  }
+ },
+ "reverse_selection_violations": [],
+ "current_scheduler_note": "previous_ms 离线未知, 取最慢实测运行挡 40ms (保守升挡语义)",
+ "batches": [
+  {
+   "batch": "perf_h2rank_R0_h2b407",
+   "ref_state": [
+    47.1,
+    44.6,
+    40.484
+   ],
+   "ref_act_s": 61.24,
+   "horizon_s": 76.23999999999069,
+   "init_cap": 58.72,
+   "entry_C": 41.11,
+   "init_match_err_C": 0.0,
+   "pause_measured": true,
+   "meas_safe_gears": [
+    -1
+   ],
+   "drop_pp": {
+    "-1": 0.0
+   },
+   "p_rc": {
+    "0": 1.0,
+    "5": 0.999,
+    "10": 0.8843,
+    "20": 0.7542,
+    "40": 0.6431,
+    "80": 0.3655,
+    "-1": 0.0481
+   },
+   "p_corr": {
+    "0": 1.0,
+    "5": 1.0,
+    "10": 0.0,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "incremental_risk": {
+    "0": 1.0,
+    "5": 1.0,
+    "10": 0.0,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "hard_corr_throttle": {
+    "0": true,
+    "5": true,
+    "10": false,
+    "20": false,
+    "40": false,
+    "80": false,
+    "-1": false
+   },
+   "dual_constraint": {
+    "pick": 40,
+    "infeasible": false,
+    "feasible": [
+     -1,
+     40
+    ],
+    "pause_risk": 0.0,
+    "reason": "ok"
+   },
+   "picks": {
+    "always_fastest": 5,
+    "fixed_5": 5,
+    "fixed_10": 10,
+    "fixed_20": 20,
+    "fixed_40": 40,
+    "current_scheduler": 20,
+    "rc_only": -1,
+    "rc_correction": 40,
+    "rc_correction_risk": 40,
+    "oracle": -1
+   },
+   "oracle_tps": 0.0
+  },
+  {
+   "batch": "perf_h2rank_R0_h2b409",
+   "ref_state": [
+    47.9,
+    44.2,
+    40.68
+   ],
+   "ref_act_s": 59.68,
+   "horizon_s": 74.67999999999302,
+   "init_cap": 58.72,
+   "entry_C": 41.11,
+   "init_match_err_C": 0.0,
+   "pause_measured": true,
+   "meas_safe_gears": [
+    -1
+   ],
+   "drop_pp": {
+    "-1": 0.0
+   },
+   "p_rc": {
+    "0": 1.0,
+    "5": 0.9995,
+    "10": 0.9197,
+    "20": 0.8162,
+    "40": 0.7184,
+    "80": 0.4444,
+    "-1": 0.0761
+   },
+   "p_corr": {
+    "0": 1.0,
+    "5": 1.0,
+    "10": 0.1484,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "incremental_risk": {
+    "0": 1.0,
+    "5": 1.0,
+    "10": 0.1484,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "hard_corr_throttle": {
+    "0": true,
+    "5": true,
+    "10": false,
+    "20": false,
+    "40": false,
+    "80": false,
+    "-1": false
+   },
+   "dual_constraint": {
+    "pick": 40,
+    "infeasible": false,
+    "feasible": [
+     -1,
+     40
+    ],
+    "pause_risk": 0.0,
+    "reason": "ok"
+   },
+   "picks": {
+    "always_fastest": 5,
+    "fixed_5": 5,
+    "fixed_10": 10,
+    "fixed_20": 20,
+    "fixed_40": 40,
+    "current_scheduler": 20,
+    "rc_only": -1,
+    "rc_correction": 40,
+    "rc_correction_risk": 40,
+    "oracle": -1
+   },
+   "oracle_tps": 0.0
+  },
+  {
+   "batch": "perf_h2rank_R1_h2b407",
+   "ref_state": [
+    46.7,
+    43.8,
+    40.426
+   ],
+   "ref_act_s": 61.44,
+   "horizon_s": 76.44000000000233,
+   "init_cap": 58.72,
+   "entry_C": 41.11,
+   "init_match_err_C": 0.0,
+   "pause_measured": true,
+   "meas_safe_gears": [
+    -1
+   ],
+   "drop_pp": {
+    "-1": 0.0
+   },
+   "p_rc": {
+    "0": 1.0,
+    "5": 0.9986,
+    "10": 0.8644,
+    "20": 0.7227,
+    "40": 0.6072,
+    "80": 0.3303,
+    "-1": 0.039
+   },
+   "p_corr": {
+    "0": 1.0,
+    "5": 1.0,
+    "10": 0.0,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "incremental_risk": {
+    "0": 1.0,
+    "5": 1.0,
+    "10": 0.0,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "hard_corr_throttle": {
+    "0": true,
+    "5": true,
+    "10": false,
+    "20": false,
+    "40": false,
+    "80": false,
+    "-1": false
+   },
+   "dual_constraint": {
+    "pick": 40,
+    "infeasible": false,
+    "feasible": [
+     -1,
+     40
+    ],
+    "pause_risk": 0.0,
+    "reason": "ok"
+   },
+   "picks": {
+    "always_fastest": 5,
+    "fixed_5": 5,
+    "fixed_10": 10,
+    "fixed_20": 20,
+    "fixed_40": 40,
+    "current_scheduler": 20,
+    "rc_only": -1,
+    "rc_correction": 40,
+    "rc_correction_risk": 40,
+    "oracle": -1
+   },
+   "oracle_tps": 0.0
+  },
+  {
+   "batch": "perf_h2rank_R1_h2b409",
+   "ref_state": [
+    46.9,
+    44.55,
+    40.696
+   ],
+   "ref_act_s": 60.62,
+   "horizon_s": 75.61999999999534,
+   "init_cap": 58.72,
+   "entry_C": 41.11,
+   "init_match_err_C": 0.041,
+   "pause_measured": true,
+   "meas_safe_gears": [
+    -1
+   ],
+   "drop_pp": {
+    "-1": 0.0,
+    "5": 6.979999999999997
+   },
+   "p_rc": {
+    "0": 1.0,
+    "5": 0.9995,
+    "10": 0.9238,
+    "20": 0.8228,
+    "40": 0.7263,
+    "80": 0.4587,
+    "-1": 0.0788
+   },
+   "p_corr": {
+    "0": 1.0,
+    "5": 1.0,
+    "10": 0.1484,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "incremental_risk": {
+    "0": 1.0,
+    "5": 1.0,
+    "10": 0.1484,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "hard_corr_throttle": {
+    "0": true,
+    "5": true,
+    "10": false,
+    "20": false,
+    "40": false,
+    "80": false,
+    "-1": false
+   },
+   "dual_constraint": {
+    "pick": 40,
+    "infeasible": false,
+    "feasible": [
+     -1,
+     40
+    ],
+    "pause_risk": 0.0,
+    "reason": "ok"
+   },
+   "picks": {
+    "always_fastest": 5,
+    "fixed_5": 5,
+    "fixed_10": 10,
+    "fixed_20": 20,
+    "fixed_40": 40,
+    "current_scheduler": 20,
+    "rc_only": -1,
+    "rc_correction": 40,
+    "rc_correction_risk": 40,
+    "oracle": -1
+   },
+   "oracle_tps": 0.0
+  },
+  {
+   "batch": "perf_h2rank_R2_h2b402",
+   "ref_state": [
+    46.7,
+    43.8,
+    40.047
+   ],
+   "ref_act_s": 60.45,
+   "horizon_s": 75.45000000001164,
+   "init_cap": 58.72,
+   "entry_C": 41.11,
+   "init_match_err_C": 0.0,
+   "pause_measured": false,
+   "meas_safe_gears": [
+    40
+   ],
+   "drop_pp": {
+    "40": 0.0
+   },
+   "p_rc": {
+    "0": 1.0,
+    "5": 0.994,
+    "10": 0.7394,
+    "20": 0.5562,
+    "40": 0.4256,
+    "80": 0.1847,
+    "-1": 0.0133
+   },
+   "p_corr": {
+    "0": 1.0,
+    "5": 0.4062,
+    "10": 0.0,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "incremental_risk": {
+    "0": 1.0,
+    "5": 0.4062,
+    "10": 0.0,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "hard_corr_throttle": {
+    "0": true,
+    "5": false,
+    "10": false,
+    "20": false,
+    "40": false,
+    "80": false,
+    "-1": false
+   },
+   "dual_constraint": {
+    "pick": 40,
+    "infeasible": false,
+    "feasible": [
+     -1,
+     40
+    ],
+    "pause_risk": 0.0,
+    "reason": "ok"
+   },
+   "picks": {
+    "always_fastest": 5,
+    "fixed_5": 5,
+    "fixed_10": 10,
+    "fixed_20": 20,
+    "fixed_40": 40,
+    "current_scheduler": 20,
+    "rc_only": -1,
+    "rc_correction": 5,
+    "rc_correction_risk": 40,
+    "oracle": 40
+   },
+   "oracle_tps": 15.93
+  },
+  {
+   "batch": "perf_h2rank_R2_h2b409",
+   "ref_state": [
+    47.1,
+    43.8,
+    40.61
+   ],
+   "ref_act_s": 60.22,
+   "horizon_s": 75.21999999997206,
+   "init_cap": 58.72,
+   "entry_C": 41.11,
+   "init_match_err_C": 0.0,
+   "pause_measured": true,
+   "meas_safe_gears": [
+    -1
+   ],
+   "drop_pp": {
+    "-1": 0.0
+   },
+   "p_rc": {
+    "0": 1.0,
+    "5": 0.9993,
+    "10": 0.9059,
+    "20": 0.791,
+    "40": 0.6859,
+    "80": 0.4053,
+    "-1": 0.0622
+   },
+   "p_corr": {
+    "0": 1.0,
+    "5": 1.0,
+    "10": 0.0312,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "incremental_risk": {
+    "0": 1.0,
+    "5": 1.0,
+    "10": 0.0312,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "hard_corr_throttle": {
+    "0": true,
+    "5": true,
+    "10": false,
+    "20": false,
+    "40": false,
+    "80": false,
+    "-1": false
+   },
+   "dual_constraint": {
+    "pick": 40,
+    "infeasible": false,
+    "feasible": [
+     -1,
+     40
+    ],
+    "pause_risk": 0.0,
+    "reason": "ok"
+   },
+   "picks": {
+    "always_fastest": 5,
+    "fixed_5": 5,
+    "fixed_10": 10,
+    "fixed_20": 20,
+    "fixed_40": 40,
+    "current_scheduler": 20,
+    "rc_only": -1,
+    "rc_correction": 40,
+    "rc_correction_risk": 40,
+    "oracle": -1
+   },
+   "oracle_tps": 0.0
+  }
+ ]
+}

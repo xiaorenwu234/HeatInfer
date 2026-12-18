@@ -97,6 +97,7 @@ def load_trials(predictor, rank_glob):
             "state": vpm.thermal_state_at(d, mask, i0),
             "cap0": float(mc_lvl[i0]), "drop_pp": drop,
             "act_s": float(act["end"] - act["start"]),
+            "flags": q["flags"],
             "hist": {k: float(v[i0]) for k, v in hist_arr.items()}})
     return trials, excluded
 
@@ -228,6 +229,9 @@ def main():
     ap.add_argument("--rank-glob",
                     default=os.path.join(DATA, "perf_rank_*_phases.json"))
     ap.add_argument("--out", default=os.path.join(RES, "c2_decision_report.json"))
+    ap.add_argument("--exclude-flags", nargs="*", default=[],
+                    help="敏感性分析: 剔除带指定软标注的 trial (如 "
+                         "duration_mismatch init_temp_mismatch); 默认空=主结果不变")
     ap.add_argument("--record-selection", action="store_true",
                     help="后处理: 读主报告+P2消融报告, 按预注册规则写 "
                          "perf_risk_params.json decision_layer_chosen")
@@ -262,6 +266,21 @@ def main():
     trials, excluded = load_trials(predictor, args.rank_glob)
     if not trials:
         raise SystemExit("无有效 rank trials")
+    # 软标注敏感性过滤 (C2 收尾): 仅 --exclude-flags 非空时生效,
+    # 主评价默认路径逐位不变; 剔除记录显式写入报告供审计。
+    sens_removed = []
+    if args.exclude_flags:
+        kept = []
+        for tr in trials:
+            hit = [f for f in tr["flags"] if f in args.exclude_flags]
+            if hit:
+                sens_removed.append({"name": tr["name"], "batch": tr["batch"],
+                                     "gear": tr["gear"], "flags": hit})
+            else:
+                kept.append(tr)
+        trials = kept
+        if not trials:
+            raise SystemExit("敏感性过滤后无剩余 trial")
     batches = {}
     for tr in trials:
         batches.setdefault(tr["batch"], []).append(tr)
@@ -420,6 +439,12 @@ def main():
         "candidates": cands, "decision_candidates": dec_cands,
         "n_batches": nb, "n_zero_oracle_batches": n_zero_oracle,
         "n_trials": len(trials), "quality_excluded": excluded,
+        "sensitivity_filter": ({
+            "exclude_flags": args.exclude_flags,
+            "n_removed": len(sens_removed), "removed_trials": sens_removed,
+            "note": "敏感性分析 (查看 h2 后): 不替换冻结主结果, "
+                    "仅供 C3 风险预算/采集口径参考"}
+            if args.exclude_flags else None),
         "tps_map": {str(g): tps[g] for g in cands},
         "strategies": summary, "acceptance": acceptance,
         "threshold_sensitivity": sensitivity,

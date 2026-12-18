@@ -130,13 +130,22 @@ def trial_quality(meta, d=None, mask=None, levels=None, duration_tol_s=2.0):
         flags.append(f"trial_status={status}")
     if meta.get("error"):
         flags.append(f"error={meta['error']}")
-    # 执行摘要: act phase 内嵌 (新采集) 或 meta 顶层。
-    act = next((p for p in meta.get("phases", [])
-                if p["name"].startswith("act_")), None)
-    ex = (act or {}).get("execution") or meta.get("execution")
+    # 执行摘要: 逐 phase 内嵌 (新采集) 或 meta 顶层。轨迹的执行记录
+    # 可能在 heat 段 (paced 加热即推理) 或任意 act 段 (gear_switch 多段),
+    # 不能只看首个 act_*; 任一段执行失败即整体无效。
+    exs = [p["execution"] for p in meta.get("phases", [])
+           if p.get("execution")]
+    if meta.get("execution"):
+        exs.append(meta["execution"])
+    ex = exs[0] if exs else None
     if ex is None:
-        flags.append("no_execution_record")
-    else:
+        # npu_max/alternating/cpu_load 轨迹非 paced 推理, 无执行记录属
+        # 采集设计而非数据缺失; 其余无记录情形才标探索性。
+        if meta.get("kind") in ("npu_max", "alternating", "cpu_load"):
+            flags.append("non_inference_trajectory")
+        else:
+            flags.append("no_execution_record")
+    for ex in exs:
         if ex.get("stop_error"):
             valid = False
             flags.append("stop_error")
@@ -162,6 +171,8 @@ def trial_quality(meta, d=None, mask=None, levels=None, duration_tol_s=2.0):
             valid = False
             flags.append("no_signed_htp_runs")
     # 动作实际持续时间 vs 标称。
+    act = next((p for p in meta.get("phases", [])
+                if p["name"].startswith("act_")), None)
     act_s_actual = None
     nominal = (meta.get("params") or {}).get("act_s")
     if act is not None:
@@ -204,7 +215,7 @@ def trial_quality(meta, d=None, mask=None, levels=None, duration_tol_s=2.0):
         if not has_g:
             flags.append("gpu_fallback_skin")
     return {"valid": valid,
-            "exploratory_only": ex is None,
+            "exploratory_only": ex is None and "non_inference_trajectory" not in flags,
             "flags": flags, "execution": ex,
             "act_s_actual": act_s_actual}
 

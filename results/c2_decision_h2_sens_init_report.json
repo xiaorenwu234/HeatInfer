@@ -1,0 +1,1625 @@
+{
+ "protocol": "统一参考初态 (批内均值); G(a)=TPS·1[实测安全]; regret 分母排除零oracle批; 暂停实测 8/9 批 (P_base 用实测)",
+ "eps_abs": 0.1,
+ "eps_inc": 0.05,
+ "risk_model_chosen": "P1",
+ "risk_model_evaluated": "P2",
+ "residual_model": "M3 (perf_residual_params.json)",
+ "candidates": [
+  0,
+  5,
+  10,
+  20,
+  40,
+  80,
+  -1
+ ],
+ "decision_candidates": [
+  -1,
+  5,
+  10,
+  20,
+  40,
+  -1
+ ],
+ "n_batches": 9,
+ "n_zero_oracle_batches": 0,
+ "n_trials": 35,
+ "quality_excluded": [],
+ "sensitivity_filter": {
+  "exclude_flags": [
+   "init_temp_mismatch"
+  ],
+  "n_removed": 10,
+  "removed_trials": [
+   {
+    "name": "R0_g40",
+    "batch": "perf_h2rank_R0_h2b409",
+    "gear": 40,
+    "flags": [
+     "init_temp_mismatch"
+    ]
+   },
+   {
+    "name": "R0_g5",
+    "batch": "perf_h2rank_R0_h2b407",
+    "gear": 5,
+    "flags": [
+     "init_temp_mismatch"
+    ]
+   },
+   {
+    "name": "R0_g5",
+    "batch": "perf_h2rank_R0_h2b409",
+    "gear": 5,
+    "flags": [
+     "init_temp_mismatch"
+    ]
+   },
+   {
+    "name": "R1_g40",
+    "batch": "perf_h2rank_R1_h2b409",
+    "gear": 40,
+    "flags": [
+     "init_temp_mismatch"
+    ]
+   },
+   {
+    "name": "R2_g-1",
+    "batch": "perf_h2rank_R2_h2b407",
+    "gear": -1,
+    "flags": [
+     "init_temp_mismatch"
+    ]
+   },
+   {
+    "name": "R2_g10",
+    "batch": "perf_h2rank_R2_h2b402",
+    "gear": 10,
+    "flags": [
+     "init_temp_mismatch"
+    ]
+   },
+   {
+    "name": "R2_g20",
+    "batch": "perf_h2rank_R2_h2b402",
+    "gear": 20,
+    "flags": [
+     "init_temp_mismatch"
+    ]
+   },
+   {
+    "name": "R2_g20",
+    "batch": "perf_h2rank_R2_h2b407",
+    "gear": 20,
+    "flags": [
+     "init_temp_mismatch"
+    ]
+   },
+   {
+    "name": "R2_g40",
+    "batch": "perf_h2rank_R2_h2b407",
+    "gear": 40,
+    "flags": [
+     "init_temp_mismatch"
+    ]
+   },
+   {
+    "name": "R2_g40",
+    "batch": "perf_h2rank_R2_h2b409",
+    "gear": 40,
+    "flags": [
+     "init_temp_mismatch"
+    ]
+   }
+  ],
+  "note": "敏感性分析 (查看 h2 后): 不替换冻结主结果, 仅供 C3 风险预算/采集口径参考"
+ },
+ "tps_map": {
+  "0": 59.75,
+  "5": 35.85,
+  "10": 31.87,
+  "20": 23.9,
+  "40": 15.93,
+  "80": 7.97,
+  "-1": 0.0
+ },
+ "strategies": {
+  "always_fastest": {
+   "n_batches": 9,
+   "n_evaluable": 7,
+   "n_unmeasured_pick": 2,
+   "unsafe_rate": 0.2857,
+   "missed_opportunity_rate": 0.2857,
+   "pause_rate": 0.0,
+   "infeasible_rate": 0.0,
+   "mean_effective_tps": 25.607,
+   "throughput_regret": 0.2857,
+   "n_regret_batches": 7,
+   "total_tps_loss": 63.74
+  },
+  "fixed_5": {
+   "n_batches": 9,
+   "n_evaluable": 7,
+   "n_unmeasured_pick": 2,
+   "unsafe_rate": 0.2857,
+   "missed_opportunity_rate": 0.2857,
+   "pause_rate": 0.0,
+   "infeasible_rate": 0.0,
+   "mean_effective_tps": 25.607,
+   "throughput_regret": 0.2857,
+   "n_regret_batches": 7,
+   "total_tps_loss": 63.74
+  },
+  "fixed_10": {
+   "n_batches": 9,
+   "n_evaluable": 8,
+   "n_unmeasured_pick": 1,
+   "unsafe_rate": 0.125,
+   "missed_opportunity_rate": 0.625,
+   "pause_rate": 0.0,
+   "infeasible_rate": 0.0,
+   "mean_effective_tps": 27.886,
+   "throughput_regret": 0.1805,
+   "n_regret_batches": 8,
+   "total_tps_loss": 39.82
+  },
+  "fixed_20": {
+   "n_batches": 9,
+   "n_evaluable": 7,
+   "n_unmeasured_pick": 2,
+   "unsafe_rate": 0.0,
+   "missed_opportunity_rate": 0.8571,
+   "pause_rate": 0.0,
+   "infeasible_rate": 0.0,
+   "mean_effective_tps": 23.9,
+   "throughput_regret": 0.25,
+   "n_regret_batches": 7,
+   "total_tps_loss": 59.76
+  },
+  "fixed_40": {
+   "n_batches": 9,
+   "n_evaluable": 5,
+   "n_unmeasured_pick": 4,
+   "unsafe_rate": 0.0,
+   "missed_opportunity_rate": 1.0,
+   "pause_rate": 0.0,
+   "infeasible_rate": 0.0,
+   "mean_effective_tps": 15.93,
+   "throughput_regret": 0.5445,
+   "n_regret_batches": 5,
+   "total_tps_loss": 95.62
+  },
+  "current_scheduler": {
+   "n_batches": 9,
+   "n_evaluable": 7,
+   "n_unmeasured_pick": 2,
+   "unsafe_rate": 0.0,
+   "missed_opportunity_rate": 0.8571,
+   "pause_rate": 0.0,
+   "infeasible_rate": 0.0,
+   "mean_effective_tps": 23.9,
+   "throughput_regret": 0.25,
+   "n_regret_batches": 7,
+   "total_tps_loss": 59.76
+  },
+  "rc_only": {
+   "n_batches": 9,
+   "n_evaluable": 9,
+   "n_unmeasured_pick": 0,
+   "unsafe_rate": 0.0,
+   "missed_opportunity_rate": 1.0,
+   "pause_rate": 1.0,
+   "infeasible_rate": 0.0,
+   "mean_effective_tps": 0.0,
+   "throughput_regret": 1.0,
+   "n_regret_batches": 9,
+   "total_tps_loss": 298.76
+  },
+  "rc_correction": {
+   "n_batches": 9,
+   "n_evaluable": 9,
+   "n_unmeasured_pick": 0,
+   "unsafe_rate": 0.1111,
+   "missed_opportunity_rate": 0.3333,
+   "pause_rate": 0.0,
+   "infeasible_rate": 0.0,
+   "mean_effective_tps": 29.656,
+   "throughput_regret": 0.1358,
+   "n_regret_batches": 9,
+   "total_tps_loss": 31.86
+  },
+  "rc_correction_risk": {
+   "n_batches": 9,
+   "n_evaluable": 8,
+   "n_unmeasured_pick": 1,
+   "unsafe_rate": 0.0,
+   "missed_opportunity_rate": 0.625,
+   "pause_rate": 0.0,
+   "infeasible_rate": 0.0,
+   "mean_effective_tps": 29.877,
+   "throughput_regret": 0.0868,
+   "n_regret_batches": 8,
+   "total_tps_loss": 23.89
+  },
+  "oracle": {
+   "n_batches": 9,
+   "n_evaluable": 9,
+   "n_unmeasured_pick": 0,
+   "unsafe_rate": 0.0,
+   "missed_opportunity_rate": 0.0,
+   "pause_rate": 0.0,
+   "infeasible_rate": 0.0,
+   "mean_effective_tps": 33.196,
+   "throughput_regret": 0.0,
+   "n_regret_batches": 9,
+   "total_tps_loss": 0.0
+  }
+ },
+ "acceptance": {
+  "regret_le_0.2222": {
+   "value": 0.0868,
+   "target": 0.2222,
+   "pass": true
+  },
+  "mean_eff_tps_ge_23.9": {
+   "value": 29.877,
+   "target": 23.9,
+   "pass": true
+  },
+  "unsafe_le_fixed20": {
+   "value": 0.0,
+   "fixed20": 0.0,
+   "pass": true
+  },
+  "pause_rate_below_rc_only": {
+   "value": 0.0,
+   "rc_only": 1.0,
+   "pass": true
+  },
+  "no_reverse_threshold_selection": {
+   "n_violations": 0,
+   "pass": true
+  }
+ },
+ "threshold_sensitivity": {
+  "perf_h2rank_R0_h2b402": {
+   "0.05|0.025": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.05|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.05|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.1|0.025": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.1|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.1|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.15|0.025": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.15|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.15|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.2|0.025": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.2|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.2|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   }
+  },
+  "perf_h2rank_R0_h2b407": {
+   "0.05|0.025": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.05|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.05|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.1|0.025": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.1|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.1|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.15|0.025": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.15|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.15|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.2|0.025": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.2|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.2|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   }
+  },
+  "perf_h2rank_R0_h2b409": {
+   "0.05|0.025": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   },
+   "0.05|0.05": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   },
+   "0.05|0.1": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   },
+   "0.1|0.025": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   },
+   "0.1|0.05": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   },
+   "0.1|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.15|0.025": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   },
+   "0.15|0.05": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   },
+   "0.15|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.2|0.025": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   },
+   "0.2|0.05": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   },
+   "0.2|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   }
+  },
+  "perf_h2rank_R1_h2b402": {
+   "0.05|0.025": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.05|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.05|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.1|0.025": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.1|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.1|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.15|0.025": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.15|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.15|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.2|0.025": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.2|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.2|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   }
+  },
+  "perf_h2rank_R1_h2b407": {
+   "0.05|0.025": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.05|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.05|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.1|0.025": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.1|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.1|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.15|0.025": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.15|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.15|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.2|0.025": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.2|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.2|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   }
+  },
+  "perf_h2rank_R1_h2b409": {
+   "0.05|0.025": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   },
+   "0.05|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.05|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.1|0.025": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   },
+   "0.1|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.1|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.15|0.025": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   },
+   "0.15|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.15|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.2|0.025": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   },
+   "0.2|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.2|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   }
+  },
+  "perf_h2rank_R2_h2b402": {
+   "0.05|0.025": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.05|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.05|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.1|0.025": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.1|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.1|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.15|0.025": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.15|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.15|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.2|0.025": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.2|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.2|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   }
+  },
+  "perf_h2rank_R2_h2b407": {
+   "0.05|0.025": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.05|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.05|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.1|0.025": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.1|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.1|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.15|0.025": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.15|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.15|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.2|0.025": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.2|0.05": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   },
+   "0.2|0.1": {
+    "pick": 10,
+    "tps": 31.87,
+    "reason": "ok"
+   }
+  },
+  "perf_h2rank_R2_h2b409": {
+   "0.05|0.025": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   },
+   "0.05|0.05": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   },
+   "0.05|0.1": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   },
+   "0.1|0.025": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   },
+   "0.1|0.05": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   },
+   "0.1|0.1": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   },
+   "0.15|0.025": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   },
+   "0.15|0.05": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   },
+   "0.15|0.1": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   },
+   "0.2|0.025": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   },
+   "0.2|0.05": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   },
+   "0.2|0.1": {
+    "pick": 20,
+    "tps": 23.9,
+    "reason": "ok"
+   }
+  }
+ },
+ "reverse_selection_violations": [],
+ "current_scheduler_note": "previous_ms 离线未知, 取最慢实测运行挡 40ms (保守升挡语义)",
+ "batches": [
+  {
+   "batch": "perf_h2rank_R0_h2b402",
+   "ref_state": [
+    46.62,
+    43.16,
+    39.997
+   ],
+   "ref_act_s": 65.74,
+   "horizon_s": 80.7419999999809,
+   "init_cap": 58.72,
+   "entry_C": 41.11,
+   "init_match_err_C": 0.07,
+   "pause_measured": true,
+   "meas_safe_gears": [
+    -1,
+    5,
+    10,
+    20,
+    40
+   ],
+   "drop_pp": {
+    "-1": 0.0,
+    "10": 0.0,
+    "20": 0.0,
+    "40": 0.0,
+    "5": 0.0
+   },
+   "p_rc": {
+    "0": 1.0,
+    "5": 0.9944,
+    "10": 0.7274,
+    "20": 0.5348,
+    "40": 0.4017,
+    "80": 0.1947,
+    "-1": 0.0108
+   },
+   "p_corr": {
+    "0": 1.0,
+    "5": 0.4062,
+    "10": 0.0,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "incremental_risk": {
+    "0": 1.0,
+    "5": 0.4062,
+    "10": 0.0,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "hard_corr_throttle": {
+    "0": true,
+    "5": false,
+    "10": false,
+    "20": false,
+    "40": false,
+    "80": false,
+    "-1": false
+   },
+   "dual_constraint": {
+    "pick": 10,
+    "infeasible": false,
+    "feasible": [
+     -1,
+     10,
+     20,
+     40
+    ],
+    "pause_risk": 0.0,
+    "reason": "ok"
+   },
+   "picks": {
+    "always_fastest": 5,
+    "fixed_5": 5,
+    "fixed_10": 10,
+    "fixed_20": 20,
+    "fixed_40": 40,
+    "current_scheduler": 20,
+    "rc_only": -1,
+    "rc_correction": 5,
+    "rc_correction_risk": 10,
+    "oracle": 5
+   },
+   "oracle_tps": 35.85
+  },
+  {
+   "batch": "perf_h2rank_R0_h2b407",
+   "ref_state": [
+    47.875,
+    44.475,
+    40.496
+   ],
+   "ref_act_s": 63.74,
+   "horizon_s": 78.73500000001513,
+   "init_cap": 58.72,
+   "entry_C": 41.11,
+   "init_match_err_C": 0.032,
+   "pause_measured": true,
+   "meas_safe_gears": [
+    -1,
+    10,
+    20,
+    40
+   ],
+   "drop_pp": {
+    "-1": 0.0,
+    "10": 0.0,
+    "20": 0.0,
+    "40": 0.0
+   },
+   "p_rc": {
+    "0": 1.0,
+    "5": 0.9992,
+    "10": 0.8895,
+    "20": 0.7615,
+    "40": 0.6502,
+    "80": 0.3927,
+    "-1": 0.05
+   },
+   "p_corr": {
+    "0": 1.0,
+    "5": 1.0,
+    "10": 0.0,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "incremental_risk": {
+    "0": 1.0,
+    "5": 1.0,
+    "10": 0.0,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "hard_corr_throttle": {
+    "0": true,
+    "5": true,
+    "10": false,
+    "20": false,
+    "40": false,
+    "80": false,
+    "-1": false
+   },
+   "dual_constraint": {
+    "pick": 10,
+    "infeasible": false,
+    "feasible": [
+     -1,
+     10,
+     20,
+     40
+    ],
+    "pause_risk": 0.0,
+    "reason": "ok"
+   },
+   "picks": {
+    "always_fastest": 5,
+    "fixed_5": 5,
+    "fixed_10": 10,
+    "fixed_20": 20,
+    "fixed_40": 40,
+    "current_scheduler": 20,
+    "rc_only": -1,
+    "rc_correction": 10,
+    "rc_correction_risk": 10,
+    "oracle": 10
+   },
+   "oracle_tps": 31.87
+  },
+  {
+   "batch": "perf_h2rank_R0_h2b409",
+   "ref_state": [
+    47.233,
+    44.2,
+    40.655
+   ],
+   "ref_act_s": 62.86,
+   "horizon_s": 77.85666666666899,
+   "init_cap": 58.72,
+   "entry_C": 41.11,
+   "init_match_err_C": 0.038,
+   "pause_measured": true,
+   "meas_safe_gears": [
+    -1,
+    20
+   ],
+   "drop_pp": {
+    "-1": 0.0,
+    "10": 6.979999999999997,
+    "20": 0.0
+   },
+   "p_rc": {
+    "0": 1.0,
+    "5": 0.9995,
+    "10": 0.918,
+    "20": 0.811,
+    "40": 0.7103,
+    "80": 0.4513,
+    "-1": 0.0709
+   },
+   "p_corr": {
+    "0": 1.0,
+    "5": 1.0,
+    "10": 0.0938,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "incremental_risk": {
+    "0": 1.0,
+    "5": 1.0,
+    "10": 0.0938,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "hard_corr_throttle": {
+    "0": true,
+    "5": true,
+    "10": false,
+    "20": false,
+    "40": false,
+    "80": false,
+    "-1": false
+   },
+   "dual_constraint": {
+    "pick": 20,
+    "infeasible": false,
+    "feasible": [
+     -1,
+     20,
+     40
+    ],
+    "pause_risk": 0.0,
+    "reason": "ok"
+   },
+   "picks": {
+    "always_fastest": 5,
+    "fixed_5": 5,
+    "fixed_10": 10,
+    "fixed_20": 20,
+    "fixed_40": 40,
+    "current_scheduler": 20,
+    "rc_only": -1,
+    "rc_correction": 10,
+    "rc_correction_risk": 20,
+    "oracle": 20
+   },
+   "oracle_tps": 23.9
+  },
+  {
+   "batch": "perf_h2rank_R1_h2b402",
+   "ref_state": [
+    46.36,
+    43.24,
+    39.938
+   ],
+   "ref_act_s": 64.52,
+   "horizon_s": 79.51799999998184,
+   "init_cap": 58.72,
+   "entry_C": 41.11,
+   "init_match_err_C": 0.071,
+   "pause_measured": true,
+   "meas_safe_gears": [
+    -1,
+    5,
+    10,
+    20,
+    40
+   ],
+   "drop_pp": {
+    "-1": 0.0,
+    "10": 0.0,
+    "20": 0.0,
+    "40": 0.0,
+    "5": 0.0
+   },
+   "p_rc": {
+    "0": 1.0,
+    "5": 0.9928,
+    "10": 0.7033,
+    "20": 0.5041,
+    "40": 0.3728,
+    "80": 0.1715,
+    "-1": 0.0089
+   },
+   "p_corr": {
+    "0": 1.0,
+    "5": 0.4062,
+    "10": 0.0,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "incremental_risk": {
+    "0": 1.0,
+    "5": 0.4062,
+    "10": 0.0,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "hard_corr_throttle": {
+    "0": true,
+    "5": false,
+    "10": false,
+    "20": false,
+    "40": false,
+    "80": false,
+    "-1": false
+   },
+   "dual_constraint": {
+    "pick": 10,
+    "infeasible": false,
+    "feasible": [
+     -1,
+     10,
+     20,
+     40
+    ],
+    "pause_risk": 0.0,
+    "reason": "ok"
+   },
+   "picks": {
+    "always_fastest": 5,
+    "fixed_5": 5,
+    "fixed_10": 10,
+    "fixed_20": 20,
+    "fixed_40": 40,
+    "current_scheduler": 20,
+    "rc_only": -1,
+    "rc_correction": 5,
+    "rc_correction_risk": 10,
+    "oracle": 5
+   },
+   "oracle_tps": 35.85
+  },
+  {
+   "batch": "perf_h2rank_R1_h2b407",
+   "ref_state": [
+    47.0,
+    43.64,
+    40.459
+   ],
+   "ref_act_s": 64.28,
+   "horizon_s": 79.27599999997764,
+   "init_cap": 58.72,
+   "entry_C": 41.11,
+   "init_match_err_C": 0.065,
+   "pause_measured": true,
+   "meas_safe_gears": [
+    -1,
+    5,
+    10,
+    20,
+    40
+   ],
+   "drop_pp": {
+    "-1": 0.0,
+    "10": 0.0,
+    "20": 0.0,
+    "40": 0.0,
+    "5": 0.0
+   },
+   "p_rc": {
+    "0": 1.0,
+    "5": 0.999,
+    "10": 0.8777,
+    "20": 0.741,
+    "40": 0.6274,
+    "80": 0.3644,
+    "-1": 0.0424
+   },
+   "p_corr": {
+    "0": 1.0,
+    "5": 1.0,
+    "10": 0.0,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "incremental_risk": {
+    "0": 1.0,
+    "5": 1.0,
+    "10": 0.0,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "hard_corr_throttle": {
+    "0": true,
+    "5": true,
+    "10": false,
+    "20": false,
+    "40": false,
+    "80": false,
+    "-1": false
+   },
+   "dual_constraint": {
+    "pick": 10,
+    "infeasible": false,
+    "feasible": [
+     -1,
+     10,
+     20,
+     40
+    ],
+    "pause_risk": 0.0,
+    "reason": "ok"
+   },
+   "picks": {
+    "always_fastest": 5,
+    "fixed_5": 5,
+    "fixed_10": 10,
+    "fixed_20": 20,
+    "fixed_40": 40,
+    "current_scheduler": 20,
+    "rc_only": -1,
+    "rc_correction": 10,
+    "rc_correction_risk": 10,
+    "oracle": 5
+   },
+   "oracle_tps": 35.85
+  },
+  {
+   "batch": "perf_h2rank_R1_h2b409",
+   "ref_state": [
+    46.225,
+    44.075,
+    40.658
+   ],
+   "ref_act_s": 62.47,
+   "horizon_s": 77.47000000000116,
+   "init_cap": 58.72,
+   "entry_C": 41.11,
+   "init_match_err_C": 0.079,
+   "pause_measured": true,
+   "meas_safe_gears": [
+    -1,
+    10,
+    20
+   ],
+   "drop_pp": {
+    "-1": 0.0,
+    "10": 0.0,
+    "20": 0.0,
+    "5": 6.979999999999997
+   },
+   "p_rc": {
+    "0": 1.0,
+    "5": 0.9995,
+    "10": 0.9177,
+    "20": 0.8101,
+    "40": 0.7087,
+    "80": 0.4407,
+    "-1": 0.0694
+   },
+   "p_corr": {
+    "0": 1.0,
+    "5": 1.0,
+    "10": 0.0312,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "incremental_risk": {
+    "0": 1.0,
+    "5": 1.0,
+    "10": 0.0312,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "hard_corr_throttle": {
+    "0": true,
+    "5": true,
+    "10": false,
+    "20": false,
+    "40": false,
+    "80": false,
+    "-1": false
+   },
+   "dual_constraint": {
+    "pick": 10,
+    "infeasible": false,
+    "feasible": [
+     -1,
+     10,
+     20,
+     40
+    ],
+    "pause_risk": 0.0,
+    "reason": "ok"
+   },
+   "picks": {
+    "always_fastest": 5,
+    "fixed_5": 5,
+    "fixed_10": 10,
+    "fixed_20": 20,
+    "fixed_40": 40,
+    "current_scheduler": 20,
+    "rc_only": -1,
+    "rc_correction": 10,
+    "rc_correction_risk": 10,
+    "oracle": 10
+   },
+   "oracle_tps": 31.87
+  },
+  {
+   "batch": "perf_h2rank_R2_h2b402",
+   "ref_state": [
+    45.667,
+    42.867,
+    39.962
+   ],
+   "ref_act_s": 62.32,
+   "horizon_s": 77.32333333332403,
+   "init_cap": 58.72,
+   "entry_C": 41.11,
+   "init_match_err_C": 0.085,
+   "pause_measured": true,
+   "meas_safe_gears": [
+    -1,
+    5,
+    40
+   ],
+   "drop_pp": {
+    "-1": 0.0,
+    "40": 0.0,
+    "5": 0.0
+   },
+   "p_rc": {
+    "0": 1.0,
+    "5": 0.9923,
+    "10": 0.7033,
+    "20": 0.5062,
+    "40": 0.3756,
+    "80": 0.1598,
+    "-1": 0.0092
+   },
+   "p_corr": {
+    "0": 1.0,
+    "5": 0.4062,
+    "10": 0.0,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "incremental_risk": {
+    "0": 1.0,
+    "5": 0.4062,
+    "10": 0.0,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "hard_corr_throttle": {
+    "0": true,
+    "5": false,
+    "10": false,
+    "20": false,
+    "40": false,
+    "80": false,
+    "-1": false
+   },
+   "dual_constraint": {
+    "pick": 10,
+    "infeasible": false,
+    "feasible": [
+     -1,
+     10,
+     20,
+     40
+    ],
+    "pause_risk": 0.0,
+    "reason": "ok"
+   },
+   "picks": {
+    "always_fastest": 5,
+    "fixed_5": 5,
+    "fixed_10": 10,
+    "fixed_20": 20,
+    "fixed_40": 40,
+    "current_scheduler": 20,
+    "rc_only": -1,
+    "rc_correction": 5,
+    "rc_correction_risk": 10,
+    "oracle": 5
+   },
+   "oracle_tps": 35.85
+  },
+  {
+   "batch": "perf_h2rank_R2_h2b407",
+   "ref_state": [
+    45.9,
+    43.0,
+    40.416
+   ],
+   "ref_act_s": 64.74,
+   "horizon_s": 79.74499999999534,
+   "init_cap": 58.72,
+   "entry_C": 41.11,
+   "init_match_err_C": 0.01,
+   "pause_measured": false,
+   "meas_safe_gears": [
+    5,
+    10
+   ],
+   "drop_pp": {
+    "10": 0.0,
+    "5": 0.0
+   },
+   "p_rc": {
+    "0": 1.0,
+    "5": 0.9987,
+    "10": 0.8585,
+    "20": 0.7116,
+    "40": 0.5942,
+    "80": 0.3408,
+    "-1": 0.0355
+   },
+   "p_corr": {
+    "0": 1.0,
+    "5": 0.9375,
+    "10": 0.0,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "incremental_risk": {
+    "0": 1.0,
+    "5": 0.9375,
+    "10": 0.0,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "hard_corr_throttle": {
+    "0": true,
+    "5": true,
+    "10": false,
+    "20": false,
+    "40": false,
+    "80": false,
+    "-1": false
+   },
+   "dual_constraint": {
+    "pick": 10,
+    "infeasible": false,
+    "feasible": [
+     -1,
+     10,
+     20,
+     40
+    ],
+    "pause_risk": 0.0,
+    "reason": "ok"
+   },
+   "picks": {
+    "always_fastest": 5,
+    "fixed_5": 5,
+    "fixed_10": 10,
+    "fixed_20": 20,
+    "fixed_40": 40,
+    "current_scheduler": 20,
+    "rc_only": -1,
+    "rc_correction": 10,
+    "rc_correction_risk": 10,
+    "oracle": 5
+   },
+   "oracle_tps": 35.85
+  },
+  {
+   "batch": "perf_h2rank_R2_h2b409",
+   "ref_state": [
+    47.4,
+    44.1,
+    40.693
+   ],
+   "ref_act_s": 65.37,
+   "horizon_s": 80.36500000000524,
+   "init_cap": 58.72,
+   "entry_C": 41.11,
+   "init_match_err_C": 0.083,
+   "pause_measured": true,
+   "meas_safe_gears": [
+    -1,
+    10,
+    20
+   ],
+   "drop_pp": {
+    "-1": 0.0,
+    "10": 0.0,
+    "20": 0.0,
+    "5": 6.979999999999997
+   },
+   "p_rc": {
+    "0": 1.0,
+    "5": 0.9997,
+    "10": 0.9291,
+    "20": 0.8288,
+    "40": 0.7313,
+    "80": 0.4831,
+    "-1": 0.0771
+   },
+   "p_corr": {
+    "0": 1.0,
+    "5": 1.0,
+    "10": 0.1484,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "incremental_risk": {
+    "0": 1.0,
+    "5": 1.0,
+    "10": 0.1484,
+    "20": 0.0,
+    "40": 0.0,
+    "80": 0.0,
+    "-1": 0.0
+   },
+   "hard_corr_throttle": {
+    "0": true,
+    "5": true,
+    "10": false,
+    "20": false,
+    "40": false,
+    "80": false,
+    "-1": false
+   },
+   "dual_constraint": {
+    "pick": 20,
+    "infeasible": false,
+    "feasible": [
+     -1,
+     20,
+     40
+    ],
+    "pause_risk": 0.0,
+    "reason": "ok"
+   },
+   "picks": {
+    "always_fastest": 5,
+    "fixed_5": 5,
+    "fixed_10": 10,
+    "fixed_20": 20,
+    "fixed_40": 40,
+    "current_scheduler": 20,
+    "rc_only": -1,
+    "rc_correction": 10,
+    "rc_correction_risk": 20,
+    "oracle": 10
+   },
+   "oracle_tps": 31.87
+  }
+ ]
+}

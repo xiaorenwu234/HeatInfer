@@ -912,6 +912,16 @@ class CpuPerformanceCeilingPredictor:
             else:
                 corr = sensor
             cap_c, meta_c = self._evolve(corr, init_cap)
+            # recovery 口径统一 (C2 收尾 P1): 有 M3 校正时从校正末态
+            # 起算, 与 cap_c 同源; 无校正保持 estimate_sequence 原值。
+            # debt 在全部候选评估后统一用校正暂停路径作参考重算
+            # (见循环后), 保证暂停对暂停增量恒零。
+            recov = m["recovery_time"]
+            if resid_model is not None:
+                recov = self._recovery_after(
+                    scheduler, state, pc, pg, scheduler.theta,
+                    float(corr[-1]), float(cap_c[-1]), float(cap_c[0]),
+                    recovery_horizon, 1.0)
             entry, skipped = self._next_entry(meta_c["init_level"])
             if entry is None:
                 p = 0.0
@@ -938,7 +948,7 @@ class CpuPerformanceCeilingPredictor:
                 "thermal_margin": (float(entry - np.max(corr))
                                    if entry is not None else None),
                 "incremental_debt": m["incremental_debt"],
-                "recovery_time": m["recovery_time"],
+                "recovery_time": recov,
                 "uncertain": bool(m["init_uncertain"] or skipped
                                   or (resid_model is not None
                                       and history is None)),
@@ -947,6 +957,19 @@ class CpuPerformanceCeilingPredictor:
                 "uncertain_levels": meta_c["uncertain_levels"],
             }
         p_pause = per[-1]["throttle_probability"]
+        # debt 口径统一 (C2 收尾 P1): 有 M3 校正时参考 = 同接口校正后的
+        # 暂停 cap 路径 (per[-1]), 与候选 cap_path 同用 _evolve 迟滞口径;
+        # 暂停对暂停增量恒零。无校正保持 estimate_sequence 原值。
+        if resid_model is not None:
+            cap_pause = np.asarray(per[-1]["cap_path"], dtype=float)
+            t_grid = np.arange(int(H) + 1, dtype=float)
+            for g in per:
+                cap_g = np.asarray(per[g]["cap_path"], dtype=float)
+                with np.errstate(divide="ignore", invalid="ignore"):
+                    inc = np.where(cap_pause > 0,
+                                   np.maximum(cap_pause - cap_g, 0.0)
+                                   / cap_pause, 0.0)
+                per[g]["incremental_debt"] = float(np.trapezoid(inc, x=t_grid))
         gs = sorted(per.keys())  # 挡位键 (候选可为 (g,dur) 元组)
         # 决策: 概率双约束 (与 c2_decision_eval 同口径) 或硬门控回退。
         action, infeasible, reason = None, False, ""
