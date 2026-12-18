@@ -66,17 +66,17 @@ def run_cpu_trial(round_i, gear, args, limits, stamp):
     act_start_temps = None
     try:
         ph, heat_obj = heat_to_target(lambda: start_npu_max(args.heat_timeout + 30),
-                                      limits, args.t_start - args.heat_margin,
+                                      limits, args.t_start_c - args.heat_margin,
                                       args.heat_timeout)
         phases.append(ph)
         stop_heat_obj(heat_obj); heat_obj = None
         t_settle0 = device.device_uptime()
-        settle_to_start(limits, args.t_start)
+        settle_to_start(limits, args.t_start_c)
         phases.append({"name": "settle", "start": t_settle0,
                        "end": device.device_uptime()})
         act_start_temps = psc.read_temps()
         print(f"    act 起始 T={act_start_temps['quiet']:.2f}°C "
-              f"(目标 {args.t_start}°C)", flush=True)
+              f"(目标 {args.t_start_c}°C)", flush=True)
         device.push_scripts()
         load_proc = device.start_load(args.cpus)
         ph, act_obj = run_action(gear, ACT_S, limits, f"h2c_{name}_{stamp}")
@@ -114,7 +114,7 @@ def run_cpu_trial(round_i, gear, args, limits, stamp):
                 "params": {"sleep_ms": gear, "round": round_i,
                            "act_s": ACT_S, "observe_s": OBSERVE_S,
                            "cpus": args.cpus},
-                "t_start_target_C": args.t_start,
+                "t_start_target_C": args.t_start_c,
                 "act_start_temp_C": (round(act_start_temps["quiet"], 3)
                                      if act_start_temps else None),
                 "act_start_temps": ({k: round(float(v), 3)

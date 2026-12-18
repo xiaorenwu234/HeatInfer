@@ -292,7 +292,7 @@ def main():
     gw = {g["sleep_ms"]: float(g["equivalent_W"])
           for g in json.load(open(os.path.join(RES, "pace_v3_gears_npu_gears.json")))["gears"]}
 
-    traj_trajs = vpm.discover_test_trajs(os.path.join(DATA, "perf_traj_*_phases.json"))
+    traj_trajs = vpm.discover_dev_trajs(DATA)  # h1+v2 白名单, 禁 h2 泄漏
     hist_trajs = vpm.discover_test_trajs(os.path.join(DATA, "perf_hist_*_hist23_phases.json"))
     rank_trajs = vpm.discover_test_trajs(os.path.join(DATA, "perf_rank_*_phases.json"))
     ha_path = os.path.join(RES, "perf_hist_analysis.json")

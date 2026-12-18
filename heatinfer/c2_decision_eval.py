@@ -86,8 +86,13 @@ def load_trials(predictor, rank_glob):
             continue
         drop = float(mc_lvl[iw[0]] - np.min(mc_lvl[iw]))
         hist_arr = fcr.history_arrays(d, mask, meta, predictor_gw)
+        # 批键 = 轮次 × 采集批 (tag 尾缀): dev rank 无尾缀→R0/R1/R2 不变;
+        # h2 三温度锚点必须分批 (R0_h2b402 等), 否则跨锚点混批参考初态失真。
+        tag = meta.get("tag", meta["name"])
+        batch = tag.split("_g")[0] + "_" + tag.split("_g", 1)[1].split("_", 1)[1] \
+            if "_" in tag.split("_g", 1)[1] else tag.split("_g")[0]
         trials.append({
-            "name": meta["name"], "batch": meta["name"].split("_g")[0],
+            "name": meta["name"], "batch": batch,
             "gear": int(meta["params"]["sleep_ms"]),
             "state": vpm.thermal_state_at(d, mask, i0),
             "cap0": float(mc_lvl[i0]), "drop_pp": drop,
@@ -401,10 +406,13 @@ def main():
         "no_reverse_threshold_selection": {
             "n_violations": len(reverse_violations),
             "pass": not reverse_violations}}
+    n_pause_meas = sum(1 for b in det if b["pause_measured"])
     out = {
-        "protocol": "rank_r1 决策开发集; 统一参考初态 (批内均值); "
+        "protocol": "统一参考初态 (批内均值); "
                     "G(a)=TPS·1[实测安全]; regret 分母排除零oracle批; "
-                    "暂停未实测 (P_base 预测反事实, G_pause=0 恒成立)",
+                    + (f"暂停实测 {n_pause_meas}/{nb} 批 (P_base 用实测)"
+                       if n_pause_meas else
+                       "暂停未实测 (P_base 预测反事实, G_pause=0 恒成立)"),
         "eps_abs": args.eps_abs, "eps_inc": args.eps_inc,
         "risk_model_chosen": risk["chosen"],
         "risk_model_evaluated": risk_choice,

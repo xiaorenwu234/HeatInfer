@@ -94,6 +94,21 @@ def discover_test_trajs(pattern):
     return out
 
 
+# 开发集轨迹白名单: 仅 h1+v2。禁用 perf_traj_* 泛 glob 做开发拟合/评价,
+# 否则 h2 held-out 轨迹会泄漏进拟合 (冻结前提: 所有拟合在开发数据完成)。
+DEV_TRAJ_PATTERNS = ("perf_traj_*_h1_phases.json", "perf_traj_*_v2_phases.json")
+
+
+def discover_dev_trajs(data_dir):
+    """开发集轨迹发现 (h1+v2 白名单; 合并后按 phases 路径排序,
+    与原 sorted(glob(perf_traj_*)) 字母序一致, 保证拟合确定性)。"""
+    out = []
+    for pat in DEV_TRAJ_PATTERNS:
+        out += discover_test_trajs(os.path.join(data_dir, pat))
+    out.sort(key=lambda cp: cp[1])
+    return out
+
+
 # ---------------- 数据有效性 (C2 最终攻关 Phase 0.3) ----------------
 def trial_quality(meta, d=None, mask=None, levels=None, duration_tol_s=2.0):
     """试验数据质量检查 (统一入口, 评价前调用)。
@@ -129,9 +144,13 @@ def trial_quality(meta, d=None, mask=None, levels=None, duration_tol_s=2.0):
             valid = False
             flags.append("exited_early")
         rc = ex.get("returncode")
-        if rc is not None and rc != 0:
+        # 75 = PowerServe 合作停载预期退出码 (run.cpp: "HEATINFER stop:" → 75),
+        # 动作窗结束由采集侧主动停载触发, 非执行失败; 软标注供审计。
+        if rc is not None and rc not in (0, 75):
             valid = False
             flags.append(f"returncode={rc}")
+        elif rc == 75:
+            flags.append("cooperative_stop_rc75")
         tok = ex.get("completed_decode_tokens")
         if tok is not None and tok <= 0:
             valid = False
@@ -808,7 +827,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--params", default=os.path.join(RESULTS, "perf_headroom_params.json"))
-    ap.add_argument("--test-glob", default=os.path.join(DATA, "perf_traj_*_phases.json"))
+    ap.add_argument("--test-glob", nargs="+",
+                    default=[os.path.join(DATA, p) for p in DEV_TRAJ_PATTERNS],
+                    help="测试轨迹 glob (可多个; 默认开发集 h1+v2 白名单)")
     ap.add_argument("--dp", default=os.path.join(RESULTS, "dual_params.json"))
     ap.add_argument("--gears", default=os.path.join(RESULTS, "pace_v3_gears_npu_gears.json"))
     ap.add_argument("--redline", type=float, default=45.0)
@@ -831,7 +852,9 @@ def main():
     skin_levels = models.get("skin", {}).get("levels", levels)
     sel_sensor = params["sensor"]
 
-    test_trajs = discover_test_trajs(args.test_glob)
+    test_trajs = []
+    for pat in args.test_glob:
+        test_trajs += discover_test_trajs(pat)
     if not test_trajs:
         raise SystemExit(f"未找到独立测试轨迹 ({args.test_glob}); 先运行 run_perf_trajectories.py")
     print(f"[validate_models] 独立测试轨迹 {len(test_trajs)} 条; 标定传感器={sel_sensor}", flush=True)

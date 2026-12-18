@@ -1,5 +1,5 @@
 {
- "protocol": "rank_r1 决策开发集; 统一参考初态 (批内均值); G(a)=TPS·1[实测安全]; regret 分母排除零oracle批; 暂停未实测 (P_base 预测反事实, G_pause=0 恒成立)",
+ "protocol": "统一参考初态 (批内均值); G(a)=TPS·1[实测安全]; regret 分母排除零oracle批; 暂停未实测 (P_base 预测反事实, G_pause=0 恒成立)",
  "eps_abs": 0.1,
  "eps_inc": 0.05,
  "risk_model_chosen": "P1",
@@ -192,7 +192,7 @@
   }
  },
  "threshold_sensitivity": {
-  "R0": {
+  "perf_rank_R0_r1": {
    "0.05|0.025": {
     "pick": 20,
     "tps": 23.9,
@@ -254,7 +254,7 @@
     "reason": "ok"
    }
   },
-  "R1": {
+  "perf_rank_R1_r1": {
    "0.05|0.025": {
     "pick": 20,
     "tps": 23.9,
@@ -316,7 +316,7 @@
     "reason": "ok"
    }
   },
-  "R2": {
+  "perf_rank_R2_r1": {
    "0.05|0.025": {
     "pick": 20,
     "tps": 23.9,
@@ -383,7 +383,7 @@
  "current_scheduler_note": "previous_ms 离线未知, 取最慢实测运行挡 20ms (保守升挡语义)",
  "batches": [
   {
-   "batch": "R0",
+   "batch": "perf_rank_R0_r1",
    "ref_state": [
     47.1,
     44.333,
@@ -464,7 +464,7 @@
    "oracle_tps": 23.9
   },
   {
-   "batch": "R1",
+   "batch": "perf_rank_R1_r1",
    "ref_state": [
     47.867,
     44.567,
@@ -547,7 +547,7 @@
    "oracle_tps": 35.85
   },
   {
-   "batch": "R2",
+   "batch": "perf_rank_R2_r1",
    "ref_state": [
     47.5,
     45.033,

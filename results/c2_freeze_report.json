@@ -5,21 +5,21 @@
   "pick_mismatches": [],
   "batches": [
    {
-    "batch": "R0",
+    "batch": "perf_rank_R0_r1",
     "max_abs_dp": 0.0,
     "hard_match": true,
     "pick_match": true,
     "pick": 20
    },
    {
-    "batch": "R1",
+    "batch": "perf_rank_R1_r1",
     "max_abs_dp": 0.0,
     "hard_match": true,
     "pick_match": true,
     "pick": 20
    },
    {
-    "batch": "R2",
+    "batch": "perf_rank_R2_r1",
     "max_abs_dp": 0.0,
     "hard_match": true,
     "pick_match": true,
@@ -41,10 +41,10 @@
   ],
   "horizon_s": 60,
   "risk_model": "P2",
-  "mean_ms": 24.93,
-  "p50_ms": 24.69,
-  "p95_ms": 28.67,
-  "max_ms": 30.05,
+  "mean_ms": 16.72,
+  "p50_ms": 16.82,
+  "p95_ms": 19.41,
+  "max_ms": 20.58,
   "target_p95_ms": 100.0
  },
  "tests": {},

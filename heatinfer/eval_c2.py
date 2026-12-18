@@ -26,11 +26,14 @@ heldout 要求 --freeze; h2 数据缺失时输出 awaiting_collection 状态 (�
 供 Phase 5 采集后重跑。所有子报告同时保留原始 perf_* 文件以便溯源。
 """
 import argparse
+import glob
 import json
 import os
 import subprocess
 import sys
 import time
+
+import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -46,6 +49,8 @@ BATCHES = {
     "rank_r1": "perf_rank_*_phases.json",
     "hist23": "perf_hist_*_hist23_phases.json",
     "h2": "perf_traj_*_h2_phases.json",
+    "h2rank": "perf_h2rank_*_phases.json",
+    "h2cpu": "perf_h2cpu_*_phases.json",
 }
 TESTS = ["test_perf_headroom.py", "test_perf_risk.py",
          "test_c2_invariants.py", "test_c2_risk.py"]
@@ -119,9 +124,10 @@ def development(args):
     gates = regression_gates(args.skip_tests)
 
     # h1+v2 统一开发评价; 恒 --freeze (开发评价不写回正式参数)。
+    # 轨迹用开发白名单 (禁 perf_traj_* 泛 glob 拾取 h2 held-out)。
     rc_val, _ = run_script(
         "validate_perf_models.py",
-        ["--test-glob", os.path.join(DATA, "perf_traj_*_phases.json"),
+        ["--test-glob", *[os.path.join(DATA, p) for p in vpm.DEV_TRAJ_PATTERNS],
          "--freeze", "--out", os.path.join(RESULTS, "perf_model_comparison.json")])
     rc_ev, _ = run_script("r6_event_classification.py")
     rc_risk, _ = run_script("r6_risk_baselines.py")
@@ -271,16 +277,64 @@ def heldout(args):
         "validate_perf_models.py",
         ["--test-glob", os.path.join(DATA, BATCHES["h2"]), "--freeze",
          "--out", os.path.join(RESULTS, "perf_model_comparison_h2.json")])
+    # B 段: 冻结决策层 (获选模型) 在 h2 临界初态 45 trials 上独立验证。
+    risk = json.load(open(os.path.join(RESULTS, "perf_risk_params.json")))
+    dec_model = risk.get("decision_layer_chosen", risk["chosen"])
+    h2rank = glob.glob(os.path.join(DATA, BATCHES["h2rank"]))
+    rc_dec, dec_rep = None, None
+    if h2rank:
+        rc_dec, _ = run_script(
+            "c2_decision_eval.py",
+            ["--rank-glob", os.path.join(DATA, BATCHES["h2rank"]),
+             "--risk-model", dec_model, "--out",
+             os.path.join(RESULTS, "c2_decision_h2_report.json")])
+        dec_rep = json.load(open(os.path.join(
+            RESULTS, "c2_decision_h2_report.json")))
+    # C 段: 前台自身温升/降档 vs 后台增量 (描述性分离, 不混入决策验收)。
+    cpu_sum = []
+    for ph_path in sorted(glob.glob(os.path.join(DATA, BATCHES["h2cpu"]))):
+        csv_path = ph_path.replace("_phases.json", ".csv")
+        if not os.path.exists(csv_path):
+            continue
+        meta = json.load(open(ph_path))
+        d = np.genfromtxt(csv_path, delimiter=",", names=True)
+        act = next((p for p in meta["phases"]
+                    if p["name"].startswith("act_")), None)
+        if act is None:
+            continue
+        m = (d["uptime"] >= act["start"]) & (d["uptime"] <= act["end"])
+        q = d["quiet"][m] / 1000.0
+        # cap 列是 kHz 原始值, 须除各自硬件上限归一化 (与 load_sweep 同口径)。
+        pcts = []
+        for capk, hwk in (("cpu0_cap", "cpu0_hw"), ("cpu4_cap", "cpu4_hw"),
+                          ("cpu7_cap", "cpu7_hw")):
+            hw = d[hwk][m]
+            ok = np.isfinite(hw) & (hw > 0)
+            pcts.append(d[capk][m][ok] / hw[ok] * 100.0)
+        caps = np.concatenate(pcts) if pcts else np.array([])
+        cpu_sum.append({
+            "name": meta["name"], "gear": meta["params"]["sleep_ms"],
+            "act_start_C": meta.get("act_start_temp_C"),
+            "act_end_C": round(float(q[-1]), 3) if len(q) else None,
+            "rise_C": round(float(q[-1] - q[0]), 3) if len(q) else None,
+            "min_cap_pct": round(float(caps.min()), 2) if len(caps) else None})
     out = {"experiment": "C2 h2 held-out evaluation", "split": "heldout",
            "freeze": True, "status": "evaluated",
            "n_h2_trajectories": len(h2), "data_quality": quality,
            "validate_exit": rc_val,
            "model_comparison": os.path.join(
-               RESULTS, "perf_model_comparison_h2.json")}
+               RESULTS, "perf_model_comparison_h2.json"),
+           "decision_h2": {"risk_model": dec_model, "exit": rc_dec,
+                           "acceptance": (dec_rep or {}).get("acceptance"),
+                           "strategies": (dec_rep or {}).get("strategies"),
+                           "report": os.path.join(
+                               RESULTS, "c2_decision_h2_report.json")},
+           "cpu_foreground_h2": cpu_sum}
     with open(op, "w") as f:
         json.dump(out, f, indent=2, ensure_ascii=False)
     print(f"[eval_c2] heldout DONE → {op}", flush=True)
-    return 0 if rc_val == 0 else 1
+    ok = rc_val == 0 and (rc_dec is None or rc_dec == 0)
+    return 0 if ok else 1
 
 
 def main():

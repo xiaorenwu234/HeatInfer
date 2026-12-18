@@ -215,8 +215,13 @@ def run_tests():
 
 def training_data_manifest(predictor):
     """训练/开发数据清单 (与 fit_c2_residual/fit_c2_risk 同 glob)。"""
+    out = {}
+    # traj 用开发白名单 (h1+v2), 禁 perf_traj_* 泛 glob 混入 h2 held-out。
+    out["traj_h1_v2"] = [
+        {"phases": os.path.basename(p), "csv": os.path.basename(c),
+         "csv_sha256": sha256(c)}
+        for c, p in vpm.discover_dev_trajs(DATA)]
     groups = {
-        "traj_h1_v2": os.path.join(DATA, "perf_traj_*_phases.json"),
         "hist23": os.path.join(DATA, "perf_hist_*_hist23_phases.json"),
         "rank_r1": os.path.join(DATA, "perf_rank_*_phases.json"),
     }

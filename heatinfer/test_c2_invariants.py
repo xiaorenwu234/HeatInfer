@@ -182,12 +182,31 @@ q = vpm.trial_quality(dict(base_meta, execution={
     "rpc_errors": 0, "signed_htp_runs": 3}))
 check("I6 完整执行记录有效", q["valid"], True)
 check("I6 有执行记录非探索性", q["exploratory_only"], False)
+q = vpm.trial_quality(dict(base_meta, execution={
+    "completed_decode_tokens": 1912, "returncode": 75, "exited_early": False,
+    "rpc_errors": 0, "signed_htp_runs": 9}))
+check("I6 合作停载 rc75 有效 (h2 回归)", q["valid"], True)
+check("I6 rc75 软标注审计", "cooperative_stop_rc75" in q["flags"], True)
+q = vpm.trial_quality(dict(base_meta, execution={
+    "completed_decode_tokens": 100, "returncode": 1, "exited_early": False,
+    "rpc_errors": 0, "signed_htp_runs": 3}))
+check("I6 非预期退出码硬排除", q["valid"], False)
 q = vpm.trial_quality(base_meta)
 check("I6 无执行记录标探索性", q["exploratory_only"], True)
 check("I6 无执行记录仍可用 (开发)", q["valid"], True)
 short = dict(base_meta, phases=[{"name": "act_10", "start": 0.0, "end": 30.0}])
 q = vpm.trial_quality(short)
 check("I6 时长<80%标称硬排除", q["valid"], False)
+
+print("== I7 开发集白名单 (h2 泄漏回归) ==")
+import fnmatch  # noqa: E402
+check("I7 白名单不匹配 h2 轨迹",
+      any(fnmatch.fnmatch("perf_traj_T1_h2_phases.json", p)
+          for p in vpm.DEV_TRAJ_PATTERNS), False)
+check("I7 白名单匹配 h1/v2",
+      all(any(fnmatch.fnmatch(f, p) for p in vpm.DEV_TRAJ_PATTERNS)
+          for f in ("perf_traj_T1_h1_phases.json",
+                    "perf_traj_T3_v2_phases.json")), True)
 
 if FAILS:
     print(f"\nC2 不变量 FAIL: {FAILS}")

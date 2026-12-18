@@ -303,7 +303,7 @@ def main():
     lam = rp["lam"]
     p0 = pr.P0GlobalGaussian(base["peak_residual_std_C"])
 
-    traj_trajs = vpm.discover_test_trajs(os.path.join(DATA, "perf_traj_*_phases.json"))
+    traj_trajs = vpm.discover_dev_trajs(DATA)  # h1+v2 白名单, 禁 h2 泄漏
     hist_trajs = vpm.discover_test_trajs(os.path.join(DATA, "perf_hist_*_hist23_phases.json"))
     ha = json.load(open(os.path.join(RES, "perf_hist_analysis.json")))
 
