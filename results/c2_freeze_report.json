@@ -1,0 +1,53 @@
+{
+ "pipeline_parity": {
+  "pass": true,
+  "max_abs_dp": 0.0,
+  "pick_mismatches": [],
+  "batches": [
+   {
+    "batch": "R0",
+    "max_abs_dp": 0.0,
+    "hard_match": true,
+    "pick_match": true,
+    "pick": 20
+   },
+   {
+    "batch": "R1",
+    "max_abs_dp": 0.0,
+    "hard_match": true,
+    "pick_match": true,
+    "pick": 20
+   },
+   {
+    "batch": "R2",
+    "max_abs_dp": 0.0,
+    "hard_match": true,
+    "pick_match": true,
+    "pick": 20
+   }
+  ]
+ },
+ "latency": {
+  "pass": true,
+  "n_calls": 50,
+  "candidates": [
+   0,
+   5,
+   10,
+   20,
+   40,
+   80,
+   -1
+  ],
+  "horizon_s": 60,
+  "risk_model": "P2",
+  "mean_ms": 24.93,
+  "p50_ms": 24.69,
+  "p95_ms": 28.67,
+  "max_ms": 30.05,
+  "target_p95_ms": 100.0
+ },
+ "tests": {},
+ "quality_excluded_rank": [],
+ "all_pass": true
+}

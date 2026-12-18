@@ -1,0 +1,913 @@
+{
+  "experiment": "r6 probability baselines P0-P3",
+  "horizons_s": [
+    5,
+    15,
+    30,
+    60
+  ],
+  "sigma_table": {
+    "5": 0.0433,
+    "15": 0.1368,
+    "30": 0.2647,
+    "60": 0.7002
+  },
+  "v2_leave_one_traj_out": {
+    "P0": {
+      "mean_brier": 0.0307,
+      "folds": [
+        {
+          "brier": 0.0297,
+          "n": 220,
+          "base_rate": 0.1318,
+          "mean_pred": 0.159
+        },
+        {
+          "brier": 0.0158,
+          "n": 212,
+          "base_rate": 0.033,
+          "mean_pred": 0.016
+        },
+        {
+          "brier": 0.0408,
+          "n": 180,
+          "base_rate": 0.0444,
+          "mean_pred": 0.0973
+        },
+        {
+          "brier": 0.0173,
+          "n": 148,
+          "base_rate": 0.0405,
+          "mean_pred": 0.0491
+        },
+        {
+          "brier": 0.0498,
+          "n": 208,
+          "base_rate": 0.0673,
+          "mean_pred": 0.1263
+        }
+      ]
+    },
+    "P1": {
+      "mean_brier": 0.0237,
+      "folds": [
+        {
+          "brier": 0.0249,
+          "n": 220,
+          "base_rate": 0.1318,
+          "mean_pred": 0.1245
+        },
+        {
+          "brier": 0.0255,
+          "n": 212,
+          "base_rate": 0.033,
+          "mean_pred": 0.0049
+        },
+        {
+          "brier": 0.0235,
+          "n": 180,
+          "base_rate": 0.0444,
+          "mean_pred": 0.0354
+        },
+        {
+          "brier": 0.0164,
+          "n": 148,
+          "base_rate": 0.0405,
+          "mean_pred": 0.0343
+        },
+        {
+          "brier": 0.0282,
+          "n": 208,
+          "base_rate": 0.0673,
+          "mean_pred": 0.0996
+        }
+      ]
+    },
+    "P2": {
+      "mean_brier": 0.024,
+      "folds": [
+        {
+          "brier": 0.026,
+          "n": 220,
+          "base_rate": 0.1318,
+          "mean_pred": 0.1206
+        },
+        {
+          "brier": 0.0259,
+          "n": 212,
+          "base_rate": 0.033,
+          "mean_pred": 0.0048
+        },
+        {
+          "brier": 0.0245,
+          "n": 180,
+          "base_rate": 0.0444,
+          "mean_pred": 0.0394
+        },
+        {
+          "brier": 0.0174,
+          "n": 148,
+          "base_rate": 0.0405,
+          "mean_pred": 0.0365
+        },
+        {
+          "brier": 0.0263,
+          "n": 208,
+          "base_rate": 0.0673,
+          "mean_pred": 0.0411
+        }
+      ]
+    },
+    "P3": {
+      "mean_brier": 0.054,
+      "folds": [
+        {
+          "brier": 0.1088,
+          "n": 220,
+          "base_rate": 0.1318,
+          "mean_pred": 0.0367
+        },
+        {
+          "brier": 0.0279,
+          "n": 212,
+          "base_rate": 0.033,
+          "mean_pred": 0.0241
+        },
+        {
+          "brier": 0.0445,
+          "n": 180,
+          "base_rate": 0.0444,
+          "mean_pred": 0.0079
+        },
+        {
+          "brier": 0.0359,
+          "n": 148,
+          "base_rate": 0.0405,
+          "mean_pred": 0.058
+        },
+        {
+          "brier": 0.0529,
+          "n": 208,
+          "base_rate": 0.0673,
+          "mean_pred": 0.0435
+        }
+      ]
+    }
+  },
+  "hist23_loco": {
+    "P0": {
+      "mean_brier": 0.182,
+      "folds": [
+        {
+          "condition": "A_heat_up",
+          "brier": 0.1562,
+          "n": 15,
+          "base_rate": 0.0,
+          "mean_pred": 0.2593
+        },
+        {
+          "condition": "B_cool_down",
+          "brier": 0.1976,
+          "n": 15,
+          "base_rate": 0.0,
+          "mean_pred": 0.3107
+        },
+        {
+          "condition": "C_hold",
+          "brier": 0.155,
+          "n": 15,
+          "base_rate": 0.0,
+          "mean_pred": 0.2576
+        },
+        {
+          "condition": "D_pulse",
+          "brier": 0.2265,
+          "n": 15,
+          "base_rate": 0.0,
+          "mean_pred": 0.3444
+        },
+        {
+          "condition": "E_intermittent",
+          "brier": 0.1747,
+          "n": 15,
+          "base_rate": 0.0,
+          "mean_pred": 0.2821
+        }
+      ]
+    },
+    "P1": {
+      "mean_brier": 0.0,
+      "folds": [
+        {
+          "condition": "A_heat_up",
+          "brier": 0.0,
+          "n": 15,
+          "base_rate": 0.0,
+          "mean_pred": 0.0
+        },
+        {
+          "condition": "B_cool_down",
+          "brier": 0.0,
+          "n": 15,
+          "base_rate": 0.0,
+          "mean_pred": 0.0
+        },
+        {
+          "condition": "C_hold",
+          "brier": 0.0,
+          "n": 15,
+          "base_rate": 0.0,
+          "mean_pred": 0.0
+        },
+        {
+          "condition": "D_pulse",
+          "brier": 0.0,
+          "n": 15,
+          "base_rate": 0.0,
+          "mean_pred": 0.0
+        },
+        {
+          "condition": "E_intermittent",
+          "brier": 0.0,
+          "n": 15,
+          "base_rate": 0.0,
+          "mean_pred": 0.0
+        }
+      ]
+    },
+    "P2": {
+      "mean_brier": 0.0007,
+      "folds": [
+        {
+          "condition": "A_heat_up",
+          "brier": 0.0,
+          "n": 15,
+          "base_rate": 0.0,
+          "mean_pred": 0.0
+        },
+        {
+          "condition": "B_cool_down",
+          "brier": 0.0,
+          "n": 15,
+          "base_rate": 0.0,
+          "mean_pred": 0.0003
+        },
+        {
+          "condition": "C_hold",
+          "brier": 0.0,
+          "n": 15,
+          "base_rate": 0.0,
+          "mean_pred": 0.0003
+        },
+        {
+          "condition": "D_pulse",
+          "brier": 0.0033,
+          "n": 15,
+          "base_rate": 0.0,
+          "mean_pred": 0.0209
+        },
+        {
+          "condition": "E_intermittent",
+          "brier": 0.0,
+          "n": 15,
+          "base_rate": 0.0,
+          "mean_pred": 0.0001
+        }
+      ]
+    },
+    "P3": {
+      "mean_brier": 0.0,
+      "folds": [
+        {
+          "condition": "A_heat_up",
+          "brier": 0.0,
+          "n": 15,
+          "base_rate": 0.0,
+          "mean_pred": 0.0
+        },
+        {
+          "condition": "B_cool_down",
+          "brier": 0.0,
+          "n": 15,
+          "base_rate": 0.0,
+          "mean_pred": 0.0
+        },
+        {
+          "condition": "C_hold",
+          "brier": 0.0,
+          "n": 15,
+          "base_rate": 0.0,
+          "mean_pred": 0.0
+        },
+        {
+          "condition": "D_pulse",
+          "brier": 0.0,
+          "n": 15,
+          "base_rate": 0.0,
+          "mean_pred": 0.0
+        },
+        {
+          "condition": "E_intermittent",
+          "brier": 0.0,
+          "n": 15,
+          "base_rate": 0.0,
+          "mean_pred": 0.0
+        }
+      ]
+    }
+  },
+  "p1_branch_stats": {
+    "heating": {
+      "5": {
+        "n": 55,
+        "mu_C": 0.028,
+        "sigma_C": 0.0781
+      },
+      "15": {
+        "n": 82,
+        "mu_C": -0.1155,
+        "sigma_C": 0.2066
+      },
+      "30": {
+        "n": 92,
+        "mu_C": -0.3201,
+        "sigma_C": 0.3276
+      },
+      "60": {
+        "n": 99,
+        "mu_C": -1.0007,
+        "sigma_C": 0.6561
+      }
+    },
+    "cooling": {
+      "5": {
+        "n": 170,
+        "mu_C": 0.0017,
+        "sigma_C": 0.0214
+      },
+      "15": {
+        "n": 102,
+        "mu_C": -0.0071,
+        "sigma_C": 0.0201
+      },
+      "30": {
+        "n": 99,
+        "mu_C": -0.0041,
+        "sigma_C": 0.0347
+      },
+      "60": {
+        "n": 98,
+        "mu_C": -0.0056,
+        "sigma_C": 0.0316
+      }
+    },
+    "steady": {
+      "5": {
+        "n": 17,
+        "mu_C": 0.0688,
+        "sigma_C": 0.0458
+      },
+      "15": {
+        "n": 83,
+        "mu_C": -0.0051,
+        "sigma_C": 0.0534
+      },
+      "30": {
+        "n": 76,
+        "mu_C": 0.0184,
+        "sigma_C": 0.0866
+      },
+      "60": {
+        "n": 70,
+        "mu_C": -0.01,
+        "sigma_C": 0.1513
+      }
+    }
+  },
+  "hist23_insample": {
+    "P0": {
+      "brier": 0.182,
+      "n": 75,
+      "base_rate": 0.0,
+      "mean_pred": 0.2908
+    },
+    "P1": {
+      "brier": 0.0184,
+      "n": 75,
+      "base_rate": 0.0,
+      "mean_pred": 0.0869
+    },
+    "P2": {
+      "brier": 0.0219,
+      "n": 75,
+      "base_rate": 0.0,
+      "mean_pred": 0.0912
+    },
+    "P3": {
+      "brier": 0.0138,
+      "n": 75,
+      "base_rate": 0.0,
+      "mean_pred": 0.0955
+    }
+  },
+  "ranking_dual_constraint": [
+    {
+      "trial": "perf_rank_R0_g10_r1",
+      "P0_decision": {
+        "pick": -1,
+        "infeasible": false,
+        "feasible": [
+          -1
+        ],
+        "abs_feasible": [
+          -1
+        ],
+        "pause_risk": 0.0801,
+        "incremental": {
+          "0": 0.9199,
+          "5": 0.9195,
+          "10": 0.846,
+          "20": 0.7465,
+          "40": 0.6507,
+          "80": 0.3757,
+          "-1": 0.0
+        },
+        "reason": "ok"
+      },
+      "P1_pmap": {
+        "0": 1.0,
+        "5": 0.9557,
+        "10": 0.4417,
+        "20": 0.2533,
+        "40": 0.1584,
+        "80": 0.1363,
+        "-1": 0.0
+      },
+      "P1_decision": {
+        "pick": -1,
+        "infeasible": false,
+        "feasible": [
+          -1
+        ],
+        "abs_feasible": [
+          -1
+        ],
+        "pause_risk": 0.0,
+        "incremental": {
+          "0": 1.0,
+          "5": 0.9557,
+          "10": 0.4417,
+          "20": 0.2533,
+          "40": 0.1584,
+          "80": 0.1363,
+          "-1": 0.0
+        },
+        "reason": "ok"
+      }
+    },
+    {
+      "trial": "perf_rank_R0_g20_r1",
+      "P0_decision": {
+        "pick": -1,
+        "infeasible": false,
+        "feasible": [
+          -1
+        ],
+        "abs_feasible": [
+          -1
+        ],
+        "pause_risk": 0.0868,
+        "incremental": {
+          "0": 0.9132,
+          "5": 0.9128,
+          "10": 0.8453,
+          "20": 0.7509,
+          "40": 0.6585,
+          "80": 0.3855,
+          "-1": 0.0
+        },
+        "reason": "ok"
+      },
+      "P1_pmap": {
+        "0": 1.0,
+        "5": 0.9616,
+        "10": 0.4681,
+        "20": 0.2751,
+        "40": 0.175,
+        "80": 0.1854,
+        "-1": 0.0
+      },
+      "P1_decision": {
+        "pick": -1,
+        "infeasible": false,
+        "feasible": [
+          -1
+        ],
+        "abs_feasible": [
+          -1
+        ],
+        "pause_risk": 0.0,
+        "incremental": {
+          "0": 1.0,
+          "5": 0.9616,
+          "10": 0.4681,
+          "20": 0.2751,
+          "40": 0.175,
+          "80": 0.1854,
+          "-1": 0.0
+        },
+        "reason": "ok"
+      }
+    },
+    {
+      "trial": "perf_rank_R0_g5_r1",
+      "P0_decision": {
+        "pick": -1,
+        "infeasible": false,
+        "feasible": [
+          -1
+        ],
+        "abs_feasible": [
+          -1
+        ],
+        "pause_risk": 0.0765,
+        "incremental": {
+          "0": 0.9235,
+          "5": 0.923,
+          "10": 0.8462,
+          "20": 0.7439,
+          "40": 0.6463,
+          "80": 0.3695,
+          "-1": 0.0
+        },
+        "reason": "ok"
+      },
+      "P1_pmap": {
+        "0": 1.0,
+        "5": 0.9523,
+        "10": 0.4282,
+        "20": 0.2425,
+        "40": 0.1502,
+        "80": 0.1128,
+        "-1": 0.0
+      },
+      "P1_decision": {
+        "pick": -1,
+        "infeasible": false,
+        "feasible": [
+          -1
+        ],
+        "abs_feasible": [
+          -1
+        ],
+        "pause_risk": 0.0,
+        "incremental": {
+          "0": 1.0,
+          "5": 0.9523,
+          "10": 0.4282,
+          "20": 0.2425,
+          "40": 0.1502,
+          "80": 0.1128,
+          "-1": 0.0
+        },
+        "reason": "ok"
+      }
+    },
+    {
+      "trial": "perf_rank_R1_g10_r1",
+      "P0_decision": {
+        "pick": -1,
+        "infeasible": false,
+        "feasible": [
+          -1
+        ],
+        "abs_feasible": [
+          -1
+        ],
+        "pause_risk": 0.08,
+        "incremental": {
+          "0": 0.92,
+          "5": 0.9196,
+          "10": 0.8458,
+          "20": 0.7462,
+          "40": 0.6502,
+          "80": 0.3758,
+          "-1": 0.0
+        },
+        "reason": "ok"
+      },
+      "P1_pmap": {
+        "0": 1.0,
+        "5": 0.9553,
+        "10": 0.4402,
+        "20": 0.2521,
+        "40": 0.1574,
+        "80": 0.1354,
+        "-1": 0.0
+      },
+      "P1_decision": {
+        "pick": -1,
+        "infeasible": false,
+        "feasible": [
+          -1
+        ],
+        "abs_feasible": [
+          -1
+        ],
+        "pause_risk": 0.0,
+        "incremental": {
+          "0": 1.0,
+          "5": 0.9553,
+          "10": 0.4402,
+          "20": 0.2521,
+          "40": 0.1574,
+          "80": 0.1354,
+          "-1": 0.0
+        },
+        "reason": "ok"
+      }
+    },
+    {
+      "trial": "perf_rank_R1_g20_r1",
+      "P0_decision": {
+        "pick": -1,
+        "infeasible": false,
+        "feasible": [
+          -1
+        ],
+        "abs_feasible": [
+          -1
+        ],
+        "pause_risk": 0.0769,
+        "incremental": {
+          "0": 0.9231,
+          "5": 0.9226,
+          "10": 0.8462,
+          "20": 0.7443,
+          "40": 0.647,
+          "80": 0.3702,
+          "-1": 0.0
+        },
+        "reason": "ok"
+      },
+      "P1_pmap": {
+        "0": 1.0,
+        "5": 0.9528,
+        "10": 0.43,
+        "20": 0.2439,
+        "40": 0.1513,
+        "80": 0.1155,
+        "-1": 0.0
+      },
+      "P1_decision": {
+        "pick": -1,
+        "infeasible": false,
+        "feasible": [
+          -1
+        ],
+        "abs_feasible": [
+          -1
+        ],
+        "pause_risk": 0.0,
+        "incremental": {
+          "0": 1.0,
+          "5": 0.9528,
+          "10": 0.43,
+          "20": 0.2439,
+          "40": 0.1513,
+          "80": 0.1155,
+          "-1": 0.0
+        },
+        "reason": "ok"
+      }
+    },
+    {
+      "trial": "perf_rank_R1_g5_r1",
+      "P0_decision": {
+        "pick": -1,
+        "infeasible": false,
+        "feasible": [
+          -1
+        ],
+        "abs_feasible": [
+          -1
+        ],
+        "pause_risk": 0.0708,
+        "incremental": {
+          "0": 0.9292,
+          "5": 0.9286,
+          "10": 0.8457,
+          "20": 0.7386,
+          "40": 0.638,
+          "80": 0.3599,
+          "-1": 0.0
+        },
+        "reason": "ok"
+      },
+      "P1_pmap": {
+        "0": 1.0,
+        "5": 0.9459,
+        "10": 0.404,
+        "20": 0.2235,
+        "40": 0.1362,
+        "80": 0.0807,
+        "-1": 0.0
+      },
+      "P1_decision": {
+        "pick": -1,
+        "infeasible": false,
+        "feasible": [
+          -1
+        ],
+        "abs_feasible": [
+          80,
+          -1
+        ],
+        "pause_risk": 0.0,
+        "incremental": {
+          "0": 1.0,
+          "5": 0.9459,
+          "10": 0.404,
+          "20": 0.2235,
+          "40": 0.1362,
+          "80": 0.0807,
+          "-1": 0.0
+        },
+        "reason": "ok"
+      }
+    },
+    {
+      "trial": "perf_rank_R2_g10_r1",
+      "P0_decision": {
+        "pick": -1,
+        "infeasible": false,
+        "feasible": [
+          -1
+        ],
+        "abs_feasible": [
+          -1
+        ],
+        "pause_risk": 0.0764,
+        "incremental": {
+          "0": 0.9236,
+          "5": 0.9231,
+          "10": 0.846,
+          "20": 0.7436,
+          "40": 0.6459,
+          "80": 0.3697,
+          "-1": 0.0
+        },
+        "reason": "ok"
+      },
+      "P1_pmap": {
+        "0": 1.0,
+        "5": 0.952,
+        "10": 0.4269,
+        "20": 0.2414,
+        "40": 0.1494,
+        "80": 0.1123,
+        "-1": 0.0
+      },
+      "P1_decision": {
+        "pick": -1,
+        "infeasible": false,
+        "feasible": [
+          -1
+        ],
+        "abs_feasible": [
+          -1
+        ],
+        "pause_risk": 0.0,
+        "incremental": {
+          "0": 1.0,
+          "5": 0.952,
+          "10": 0.4269,
+          "20": 0.2414,
+          "40": 0.1494,
+          "80": 0.1123,
+          "-1": 0.0
+        },
+        "reason": "ok"
+      }
+    },
+    {
+      "trial": "perf_rank_R2_g20_r1",
+      "P0_decision": {
+        "pick": -1,
+        "infeasible": false,
+        "feasible": [
+          -1
+        ],
+        "abs_feasible": [
+          -1
+        ],
+        "pause_risk": 0.0831,
+        "incremental": {
+          "0": 0.9169,
+          "5": 0.9165,
+          "10": 0.8456,
+          "20": 0.7484,
+          "40": 0.654,
+          "80": 0.3804,
+          "-1": 0.0
+        },
+        "reason": "ok"
+      },
+      "P1_pmap": {
+        "0": 1.0,
+        "5": 0.9582,
+        "10": 0.4528,
+        "20": 0.2624,
+        "40": 0.1652,
+        "80": 0.1572,
+        "-1": 0.0
+      },
+      "P1_decision": {
+        "pick": -1,
+        "infeasible": false,
+        "feasible": [
+          -1
+        ],
+        "abs_feasible": [
+          -1
+        ],
+        "pause_risk": 0.0,
+        "incremental": {
+          "0": 1.0,
+          "5": 0.9582,
+          "10": 0.4528,
+          "20": 0.2624,
+          "40": 0.1652,
+          "80": 0.1572,
+          "-1": 0.0
+        },
+        "reason": "ok"
+      }
+    },
+    {
+      "trial": "perf_rank_R2_g5_r1",
+      "P0_decision": {
+        "pick": -1,
+        "infeasible": false,
+        "feasible": [
+          -1
+        ],
+        "abs_feasible": [
+          -1
+        ],
+        "pause_risk": 0.0849,
+        "incremental": {
+          "0": 0.9151,
+          "5": 0.9147,
+          "10": 0.8454,
+          "20": 0.7496,
+          "40": 0.6561,
+          "80": 0.3831,
+          "-1": 0.0
+        },
+        "reason": "ok"
+      },
+      "P1_pmap": {
+        "0": 1.0,
+        "5": 0.9598,
+        "10": 0.46,
+        "20": 0.2683,
+        "40": 0.1698,
+        "80": 0.1711,
+        "-1": 0.0
+      },
+      "P1_decision": {
+        "pick": -1,
+        "infeasible": false,
+        "feasible": [
+          -1
+        ],
+        "abs_feasible": [
+          -1
+        ],
+        "pause_risk": 0.0,
+        "incremental": {
+          "0": 1.0,
+          "5": 0.9598,
+          "10": 0.46,
+          "20": 0.2683,
+          "40": 0.1698,
+          "80": 0.1711,
+          "-1": 0.0
+        },
+        "reason": "ok"
+      }
+    }
+  ],
+  "note": "P0=当前全局 Gaussian; P1=分支条件 mu+sigma; P2=经验 CDF; P3=首次越界时间。v2 留一轨迹/hist23 LOCO 防泄漏; 双约束: 绝对风险 eps_abs + 增量预算 eps_inc, 不可行显式 infeasible。小样本探索性, 最终校准证据需全新 h2 批次。",
+  "conclusions": {
+    "conditional_fixes_cooling_calibration": "hist23 LOCO Brier P0=0.182→P1=0.0/P2=0.0007; 冷却分支残差 sigma≈0.0316°C vs 全局 0.70°C — 全局 sigma 高估冷却不确定性 ~20×, 是动作无关下界问题的概率根源",
+    "heating_branch_bias": "升温分支 60s mu=-1.0007°C (模型高估持续加热), sigma=0.6561°C; 与冷却分支残差结构明显不同",
+    "v2_no_regression": "v2 留一轨迹 Brier P0=0.0307→P1=0.0237/P2=0.024 (改善); P3=0.054 (首次越界经验 CDF 过粗, 不采纳)",
+    "ranking_not_fixed_by_prob_alone": "ranking 安全动作 P1 仍选暂停: 决策依赖升温分支温度预测 (动作致热), 20ms P≈0.52 仍>ε — 温度模型升温高估 (M1.1 偏置) 是独立问题; 印证评审三个独立失效 (温度偏置/概率保守/决策层), 单修概率不够",
+    "dual_constraint_works": "双约束机制实现: 绝对不可行显式 infeasible; 绝对可行但增量超预算降级暂停 (C3 接口); 不得仅凭增量低宣称安全",
+    "recommendation": "P1 分支条件概率作为 C2 校准机制原型 (不写回正式 params, 待 h2 确认); 与 M1.1 温度偏置校正联合才能解决 ranking 零吞吐; P3 不采纳"
+  },
+  "generated_by": "eval_c2.py",
+  "split": "development"
+}

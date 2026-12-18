@@ -1,0 +1,941 @@
+{
+  "experiment": "C2 development evaluation (unified entry)",
+  "split": "development",
+  "freeze": true,
+  "data_quality": {
+    "h1": {
+      "n_trials": 5,
+      "n_valid": 5,
+      "n_exploratory": 5,
+      "flag_histogram": {
+        "no_execution_record": 5
+      },
+      "trials": [
+        {
+          "name": "T1",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": null
+        },
+        {
+          "name": "T2_10",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": null
+        },
+        {
+          "name": "T2_40",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": null
+        },
+        {
+          "name": "T3",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": null
+        },
+        {
+          "name": "T4",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": null
+        }
+      ]
+    },
+    "v2": {
+      "n_trials": 5,
+      "n_valid": 5,
+      "n_exploratory": 5,
+      "flag_histogram": {
+        "no_execution_record": 5
+      },
+      "trials": [
+        {
+          "name": "T1",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": null
+        },
+        {
+          "name": "T2_10",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": null
+        },
+        {
+          "name": "T2_40",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": null
+        },
+        {
+          "name": "T3",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": null
+        },
+        {
+          "name": "T4",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": null
+        }
+      ]
+    },
+    "rank_r1": {
+      "n_trials": 9,
+      "n_valid": 9,
+      "n_exploratory": 9,
+      "flag_histogram": {
+        "no_execution_record": 9,
+        "duration_mismatch": 6
+      },
+      "trials": [
+        {
+          "name": "R0_g10",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 67.48000000003958
+        },
+        {
+          "name": "R0_g20",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": 60.1699999999837
+        },
+        {
+          "name": "R0_g5",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 67.64000000001397
+        },
+        {
+          "name": "R1_g10",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": 60.35999999998603
+        },
+        {
+          "name": "R1_g20",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 67.65000000002328
+        },
+        {
+          "name": "R1_g5",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 66.65999999997439
+        },
+        {
+          "name": "R2_g10",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 67.04999999998836
+        },
+        {
+          "name": "R2_g20",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": 60.47000000003027
+        },
+        {
+          "name": "R2_g5",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 67.10999999998603
+        }
+      ]
+    },
+    "hist23": {
+      "n_trials": 25,
+      "n_valid": 25,
+      "n_exploratory": 25,
+      "flag_histogram": {
+        "no_execution_record": 25,
+        "duration_mismatch": 23,
+        "init_temp_mismatch": 7
+      },
+      "trials": [
+        {
+          "name": "A_heat_up_r0",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch",
+            "init_temp_mismatch"
+          ],
+          "act_s_actual": 69.72000000003027
+        },
+        {
+          "name": "A_heat_up_r1",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch",
+            "init_temp_mismatch"
+          ],
+          "act_s_actual": 63.820000000006985
+        },
+        {
+          "name": "A_heat_up_r2",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 63.98000000003958
+        },
+        {
+          "name": "A_heat_up_r3",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 62.570000000006985
+        },
+        {
+          "name": "A_heat_up_r4",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 65.72000000003027
+        },
+        {
+          "name": "B_cool_down_r0",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch",
+            "init_temp_mismatch"
+          ],
+          "act_s_actual": 64.71000000002095
+        },
+        {
+          "name": "B_cool_down_r1",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 65.48000000003958
+        },
+        {
+          "name": "B_cool_down_r2",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 65.63999999995576
+        },
+        {
+          "name": "B_cool_down_r3",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 62.179999999993015
+        },
+        {
+          "name": "B_cool_down_r4",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 64.94000000000233
+        },
+        {
+          "name": "C_hold_r0",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch",
+            "init_temp_mismatch"
+          ],
+          "act_s_actual": 64.38000000000466
+        },
+        {
+          "name": "C_hold_r1",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": 60.47999999998137
+        },
+        {
+          "name": "C_hold_r2",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch",
+            "init_temp_mismatch"
+          ],
+          "act_s_actual": 65.0800000000163
+        },
+        {
+          "name": "C_hold_r3",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch",
+            "init_temp_mismatch"
+          ],
+          "act_s_actual": 66.01000000000931
+        },
+        {
+          "name": "C_hold_r4",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 63.45000000001164
+        },
+        {
+          "name": "D_pulse_r0",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 63.570000000006985
+        },
+        {
+          "name": "D_pulse_r1",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 65.42999999999302
+        },
+        {
+          "name": "D_pulse_r2",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 64.95999999996275
+        },
+        {
+          "name": "D_pulse_r3",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 64.46999999997206
+        },
+        {
+          "name": "D_pulse_r4",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": 60.55999999999767
+        },
+        {
+          "name": "E_intermittent_r0",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch",
+            "init_temp_mismatch"
+          ],
+          "act_s_actual": 64.76000000000931
+        },
+        {
+          "name": "E_intermittent_r1",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 63.79999999998836
+        },
+        {
+          "name": "E_intermittent_r2",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 66.26000000000931
+        },
+        {
+          "name": "E_intermittent_r3",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 66.36999999999534
+        },
+        {
+          "name": "E_intermittent_r4",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 63.36999999999534
+        }
+      ]
+    },
+    "h2": {
+      "n_trials": 0,
+      "n_valid": 0,
+      "n_exploratory": 0,
+      "flag_histogram": {},
+      "trials": []
+    }
+  },
+  "regression_gates": {
+    "test_perf_headroom.py": {
+      "pass": true,
+      "seconds": 0.7
+    },
+    "test_perf_risk.py": {
+      "pass": true,
+      "seconds": 0.5
+    },
+    "test_c2_invariants.py": {
+      "pass": true,
+      "seconds": 0.7
+    },
+    "test_c2_risk.py": {
+      "pass": true,
+      "seconds": 3.5
+    }
+  },
+  "subprocess_exit": {
+    "validate_perf_models": 0,
+    "r6_event_classification": 0,
+    "r6_risk_baselines": 0,
+    "fit_c2_residual": 0,
+    "c2_event_diagnosis": 0,
+    "fit_c2_risk": 0,
+    "c2_decision_eval": 0,
+    "c2_decision_eval_p2": 0,
+    "c2_decision_record_selection": 0,
+    "freeze_c2": 0,
+    "r6_ablation": null
+  },
+  "model_comparison_summary": {
+    "selected_model": "Quiet-Hysteresis",
+    "n_test_trajectories": 10,
+    "temp_rmse_by_horizon_C": {
+      "5": 0.0601,
+      "15": 0.1018,
+      "30": 0.1725,
+      "60": 0.393
+    },
+    "throttle_event_by_horizon_micro": {
+      "5": {
+        "precision": 1.0,
+        "recall": 0.4286,
+        "f1": 0.6,
+        "n_pred": 3,
+        "n_meas": 7,
+        "n_matched": 3,
+        "timing_err_s": 2.0
+      },
+      "15": {
+        "precision": 0.6538,
+        "recall": 0.6538,
+        "f1": 0.6538,
+        "n_pred": 26,
+        "n_meas": 26,
+        "n_matched": 17,
+        "timing_err_s": 2.471
+      },
+      "30": {
+        "precision": 0.5926,
+        "recall": 0.5818,
+        "f1": 0.5872,
+        "n_pred": 54,
+        "n_meas": 55,
+        "n_matched": 32,
+        "timing_err_s": 2.344
+      },
+      "60": {
+        "precision": 0.3276,
+        "recall": 0.4086,
+        "f1": 0.3636,
+        "n_pred": 116,
+        "n_meas": 93,
+        "n_matched": 38,
+        "timing_err_s": 2.237
+      }
+    },
+    "ranking_accuracy": 0.8,
+    "n_ranking_pairs": 10,
+    "safe_action_selection": {
+      "risk_eps": 0.1,
+      "n_batches": 3,
+      "offline_approx_decision_eval": true,
+      "candidates": [
+        0,
+        5,
+        10,
+        20,
+        40,
+        80,
+        -1
+      ],
+      "decision_candidates": [
+        5,
+        10,
+        20,
+        -1
+      ],
+      "unsafe_action_rate": 0.0,
+      "missed_opportunity_rate": 1.0,
+      "infeasible_state_rate": 0.0,
+      "pause_rate": 1.0,
+      "mean_feasible_action_count": 1.0,
+      "mean_predicted_pause_risk": 0.0794,
+      "oracle_throughput_regret": 1.0,
+      "raw_throughput_regret": 1.0,
+      "naive_always_fastest_unsafe_rate": 0.3333,
+      "fixed_gear_baselines": {
+        "5": {
+          "unsafe_rate": 0.3333,
+          "mean_effective_tps": 23.9,
+          "effective_throughput_regret": 0.3333
+        },
+        "10": {
+          "unsafe_rate": 0.3333,
+          "mean_effective_tps": 21.247,
+          "effective_throughput_regret": 0.4073
+        },
+        "20": {
+          "unsafe_rate": 0.0,
+          "mean_effective_tps": 23.9,
+          "effective_throughput_regret": 0.2222
+        }
+      },
+      "tps_map": {
+        "0": 59.75,
+        "2": 47.8,
+        "5": 35.85,
+        "8": 31.87,
+        "10": 31.87,
+        "15": 27.88,
+        "20": 23.9,
+        "30": 15.93,
+        "40": 15.93,
+        "60": 11.95,
+        "80": 7.97
+      },
+      "batches": [
+        {
+          "batch": "R0",
+          "risk_eps": 0.1,
+          "ref_state": [
+            47.1,
+            44.333,
+            40.712
+          ],
+          "ref_act_s": 65.1,
+          "init_match_err_C": 0.038,
+          "pause_measured": false,
+          "p_throttle": {
+            "0": 1.0,
+            "5": 0.9997,
+            "10": 0.9326,
+            "20": 0.8355,
+            "40": 0.74,
+            "80": 0.4934,
+            "-1": 0.081
+          },
+          "incremental_risk": {
+            "0": 0.919,
+            "5": 0.9187,
+            "10": 0.8516,
+            "20": 0.7545,
+            "40": 0.659,
+            "80": 0.4124,
+            "-1": 0.0
+          },
+          "feasible_action_count": 1,
+          "predicted_safe_unmeasured": [],
+          "meas_safe_gears": [
+            20
+          ],
+          "model_pick": -1,
+          "oracle_pick": 20,
+          "naive_pick": 5,
+          "infeasible": false,
+          "unsafe": false,
+          "missed_opportunity": true,
+          "effective_tps": 0.0,
+          "throughput_regret": 1.0,
+          "raw_throughput_regret": 1.0
+        },
+        {
+          "batch": "R1",
+          "risk_eps": 0.1,
+          "ref_state": [
+            47.867,
+            44.567,
+            40.67
+          ],
+          "ref_act_s": 64.89,
+          "init_match_err_C": 0.029,
+          "pause_measured": false,
+          "p_throttle": {
+            "0": 1.0,
+            "5": 0.9996,
+            "10": 0.9255,
+            "20": 0.8232,
+            "40": 0.7249,
+            "80": 0.4793,
+            "-1": 0.0758
+          },
+          "incremental_risk": {
+            "0": 0.9242,
+            "5": 0.9238,
+            "10": 0.8497,
+            "20": 0.7474,
+            "40": 0.6491,
+            "80": 0.4035,
+            "-1": 0.0
+          },
+          "feasible_action_count": 1,
+          "predicted_safe_unmeasured": [],
+          "meas_safe_gears": [
+            5,
+            10,
+            20
+          ],
+          "model_pick": -1,
+          "oracle_pick": 5,
+          "naive_pick": 5,
+          "infeasible": false,
+          "unsafe": false,
+          "missed_opportunity": true,
+          "effective_tps": 0.0,
+          "throughput_regret": 1.0,
+          "raw_throughput_regret": 1.0
+        },
+        {
+          "batch": "R2",
+          "risk_eps": 0.1,
+          "ref_state": [
+            47.5,
+            45.033,
+            40.693
+          ],
+          "ref_act_s": 64.88,
+          "init_match_err_C": 0.025,
+          "pause_measured": false,
+          "p_throttle": {
+            "0": 1.0,
+            "5": 0.9997,
+            "10": 0.9306,
+            "20": 0.8328,
+            "40": 0.7374,
+            "80": 0.494,
+            "-1": 0.0814
+          },
+          "incremental_risk": {
+            "0": 0.9186,
+            "5": 0.9183,
+            "10": 0.8492,
+            "20": 0.7514,
+            "40": 0.656,
+            "80": 0.4126,
+            "-1": 0.0
+          },
+          "feasible_action_count": 1,
+          "predicted_safe_unmeasured": [],
+          "meas_safe_gears": [
+            5,
+            10,
+            20
+          ],
+          "model_pick": -1,
+          "oracle_pick": 5,
+          "naive_pick": 5,
+          "infeasible": false,
+          "unsafe": false,
+          "missed_opportunity": true,
+          "effective_tps": 0.0,
+          "throughput_regret": 1.0,
+          "raw_throughput_regret": 1.0
+        }
+      ],
+      "note": "统一参考初态 (批内均值) 下预测全候选含暂停; a*=argmax TPS s.t. P≤ε, 无可行解显式 infeasible; G(a)=TPS·1[实测安全], regret 用有效吞吐; incremental_risk=P_a-P_pause (反事实增量, C3 接口)"
+    },
+    "data_quality_block": {
+      "n_excluded": 0,
+      "excluded": [],
+      "n_exploratory_only": 9,
+      "note": "无执行记录的历史试验仅供探索性开发 (Phase 0.3)"
+    }
+  },
+  "reports": {
+    "model_comparison": "/home/xht/HeatInfer/results/perf_model_comparison.json",
+    "event": "/home/xht/HeatInfer/results/c2_event_report.json",
+    "risk": "/home/xht/HeatInfer/results/c2_risk_report.json",
+    "ablation": null,
+    "residual": "/home/xht/HeatInfer/results/c2_residual_report.json",
+    "event_diagnosis": "/home/xht/HeatInfer/results/c2_event_diagnosis_report.json",
+    "risk_calibration": "/home/xht/HeatInfer/results/c2_risk_calibration_report.json",
+    "decision": "/home/xht/HeatInfer/results/c2_decision_report.json",
+    "decision_p2_ablation": "/home/xht/HeatInfer/results/c2_decision_p2_ablation_report.json"
+  },
+  "phase1_4_summary": {
+    "residual_chosen": "M3",
+    "residual_acceptance": {
+      "hist23_rise_mae_C": {
+        "value": 0.09,
+        "target": 0.25,
+        "pass": true
+      },
+      "rank_rise_mae_C": {
+        "value": 0.3066,
+        "target": 0.35,
+        "pass": true
+      },
+      "v2_rmse_15_C": {
+        "value": 0.1324,
+        "target": 0.15,
+        "pass": true
+      },
+      "v2_rmse_30_C": {
+        "value": 0.1339,
+        "target": 0.25,
+        "pass": true
+      },
+      "v2_rmse_60_C": {
+        "value": 0.3129,
+        "target": 0.45,
+        "pass": true
+      },
+      "low_gear_bias_C": {
+        "value": 0.1009,
+        "target": 0.2,
+        "pass": true
+      }
+    },
+    "risk_calibration_chosen": "P1",
+    "risk_invariants": {
+      "monotonic_violations": 0,
+      "range_violations": 0,
+      "prefix_consistent_by_construction": true
+    },
+    "decision_layer_chosen": "P2",
+    "decision_acceptance_p1": {
+      "regret_le_0.2222": {
+        "value": 0.5555,
+        "target": 0.2222,
+        "pass": false
+      },
+      "mean_eff_tps_ge_23.9": {
+        "value": 15.933,
+        "target": 23.9,
+        "pass": false
+      },
+      "unsafe_le_fixed20": {
+        "value": 0.0,
+        "fixed20": 0.0,
+        "pass": true
+      },
+      "pause_rate_below_rc_only": {
+        "value": 0.3333,
+        "rc_only": 1.0,
+        "pass": true
+      },
+      "no_reverse_threshold_selection": {
+        "n_violations": 0,
+        "pass": true
+      }
+    },
+    "decision_acceptance_p2": {
+      "regret_le_0.2222": {
+        "value": 0.2222,
+        "target": 0.2222,
+        "pass": true
+      },
+      "mean_eff_tps_ge_23.9": {
+        "value": 23.9,
+        "target": 23.9,
+        "pass": true
+      },
+      "unsafe_le_fixed20": {
+        "value": 0.0,
+        "fixed20": 0.0,
+        "pass": true
+      },
+      "pause_rate_below_rc_only": {
+        "value": 0.0,
+        "rc_only": 1.0,
+        "pass": true
+      },
+      "no_reverse_threshold_selection": {
+        "n_violations": 0,
+        "pass": true
+      }
+    },
+    "freeze_verification": {
+      "pipeline_parity": {
+        "pass": true,
+        "max_abs_dp": 0.0,
+        "pick_mismatches": [],
+        "batches": [
+          {
+            "batch": "R0",
+            "max_abs_dp": 0.0,
+            "hard_match": true,
+            "pick_match": true,
+            "pick": 20
+          },
+          {
+            "batch": "R1",
+            "max_abs_dp": 0.0,
+            "hard_match": true,
+            "pick_match": true,
+            "pick": 20
+          },
+          {
+            "batch": "R2",
+            "max_abs_dp": 0.0,
+            "hard_match": true,
+            "pick_match": true,
+            "pick": 20
+          }
+        ]
+      },
+      "latency": {
+        "pass": true,
+        "n_calls": 50,
+        "candidates": [
+          0,
+          5,
+          10,
+          20,
+          40,
+          80,
+          -1
+        ],
+        "horizon_s": 60,
+        "risk_model": "P2",
+        "mean_ms": 24.93,
+        "p50_ms": 24.69,
+        "p95_ms": 28.67,
+        "max_ms": 30.05,
+        "target_p95_ms": 100.0
+      },
+      "tests": {},
+      "quality_excluded_rank": [],
+      "all_pass": true
+    }
+  },
+  "low_gear_zero_match_alerts": [
+    "h1/low_power_sustained",
+    "v2/low_power_sustained"
+  ],
+  "acceptance": {
+    "regression_all_pass": true,
+    "all_subprocess_ok": true,
+    "note": "Phase 0 验收: 回归全过+接口一致+前缀因果+概率单调+暂停增量为零+无泄漏 (test_c2_invariants/risk 门控); 温度/事件/概率指标达标判定见 Phase 1-3 报告"
+  }
+}

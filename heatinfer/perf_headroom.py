@@ -721,20 +721,22 @@ class CpuPerformanceCeilingPredictor:
         }
 
     def estimate(self, scheduler, state, pc, pg, npu_w, theta,
-                 horizon=15.0, dt=1.0, init_cap=None, recovery_horizon=120.0):
+                 horizon=15.0, dt=1.0, init_cap=None, recovery_horizon=120.0,
+                 power_elapsed_s=None, dyn_state_init=None):
         """预测动作 a 的未来 cap 轨迹与指标。参考路径=同初态同前台下暂停(npu_w=0)。
         recovery_time 为 R(a): 动作结束后暂停 (前台保持) 恢复到初始档的时间
-        (自停止时刻起); None = recovery_horizon 内不可恢复。"""
-        t2_a, t_grid = self._t2_path(scheduler, state, pc, pg, npu_w, theta, horizon, dt)
-        t2_ref, _ = self._t2_path(scheduler, state, pc, pg, 0.0, theta, horizon, dt)
-        # 概率 canonical: 原始 1s 路径 (第五轮 P1), 恒定功率 timeline。
-        n1 = int(math.floor(float(horizon) + 1e-9)) + 1
-        t2_c = t2_a if dt == 1.0 and len(t_grid) == n1 else \
-            self._t2_path(scheduler, state, pc, pg, npu_w, theta, horizon, 1.0)[0]
-        tl_c = np.full(len(t2_c), float(npu_w))
-        return self._metrics(scheduler, state, pc, pg, theta, t2_a, t2_ref, t_grid,
-                             init_cap, horizon, dt, recovery_horizon, npu_w=npu_w,
-                             canonical_t2=t2_c, canonical_timeline=tl_c)
+        (自停止时刻起); None = recovery_horizon 内不可恢复。
+
+        Phase 0.1 统一预测接口: 恒定动作委托 estimate_sequence([(a,H)])
+        同一底层演化 (_sensor_cap_path + 逐时间步门控/连续 z), 硬门控与
+        连续门控两种模式都满足 estimate(a,H)=estimate_sequence([(a,H)],H);
+        compare_actions/暂停反事实/恢复路径同用该演化。power_elapsed_s/
+        dyn_state_init 透传 (缺省持续高功率语义不变)。"""
+        return self.estimate_sequence(
+            scheduler, state, pc, pg, theta, [(float(npu_w), float(horizon))],
+            horizon=horizon, dt=dt, init_cap=init_cap, gear_w=None,
+            recovery_horizon=recovery_horizon, power_elapsed_s=power_elapsed_s,
+            dyn_state_init=dyn_state_init)
 
     @staticmethod
     def _step_response(timeline, basis, L):
@@ -826,16 +828,17 @@ class CpuPerformanceCeilingPredictor:
             if s >= horizon:
                 break
         action_end = min(s, horizon)
-        # 重采样到 dt 网格 (与 estimate 一致, 含末端点)。
+        # 重采样到 dt 网格 (与 estimate 一致, 含末端点)。用真实 1s 时间
+        # 坐标 t_grid (分数 horizon 末端点非整秒, arange 索引会错位)。
         tg = self._time_grid(horizon, dt)
-        t2_a = np.interp(tg, np.arange(L, dtype=float), t2_seq)
-        t2_ref = np.interp(tg, np.arange(L, dtype=float), t2_ref_1s)
+        t2_a = np.interp(tg, t_grid, t2_seq)
+        t2_ref = np.interp(tg, t_grid, t2_ref_1s)
         # 逐时间步功率门控 (评审 P0-1 因果性): 功率轨迹重采样到 dt 网格,
         # 每步增量按当前功率/连续高功率时长门控。等价动作序列 (含默认
         # 补齐暂停 vs 显式暂停) 功率轨迹相同 → 预测逐位相同; 相同动作
         # 前缀在分叉前预测相同 (MPC/序列搜索基础)。旧窗级 w_min 门控
         # 会让未来暂停关闭此前所有时刻的 dyn, 已废弃。
-        tl_dt = np.interp(tg, np.arange(L, dtype=float), timeline)
+        tl_dt = np.interp(tg, t_grid, timeline)
         m = self._metrics(scheduler, state, pc, pg, theta, t2_a, t2_ref, tg,
                           init_cap, horizon, dt, recovery_horizon,
                           power_elapsed_s=power_elapsed_s, power_timeline=tl_dt,
@@ -844,6 +847,157 @@ class CpuPerformanceCeilingPredictor:
         m["power_timeline_W"] = timeline.tolist()
         m["action_end_s"] = action_end
         return m
+
+    def evaluate_actions(self, scheduler, state, history, foreground,
+                         candidate_actions, horizon=60, init_cap=None,
+                         gear_w=None, resid_model=None, risk_model=None,
+                         tps_map=None, eps_abs=0.10, eps_inc=0.05,
+                         power_elapsed_s=0.0, recovery_horizon=120.0):
+        """C2 冻结统一接口 (最终攻关计划 §十, 供 C3 决策调用):
+        F(x_t, a_{t:t+H}) → {action, temperature_path, cap_path, min_cap,
+        time_to_throttle, throttle_probability, pause_probability,
+        incremental_risk, incremental_debt, recovery_time, thermal_margin,
+        uncertain, ood}。
+
+        state=(T1c,T1g,T2) 热状态; foreground=(pc,pg) 前台功率;
+        history=M3 历史特征 dict (fit_c2_residual.history_arrays 口径,
+        缺 None 时校正仍可用但标 uncertain); candidate_actions=候选
+        sleep_ms 列表 (-1=暂停, 始终内隐评估作增量基线); 元素为 int
+        时恒动作 [(g,H)], 为 (g,dur_s) 时执行 dur 后暂停补齐 H
+        (与 c2_decision_eval 的 act+lag 口径一致); 同一底层演化,
+        前缀因果。
+        管线: RC 预测 → M3 残差校正 (resid_model) → 迟滞 cap 演化 →
+        风险概率 (risk_model: P0/P1/P2, P2 传 init_cap/tq) → 双约束
+        argmax TPS (eps_abs/eps_inc, 与 c2_decision_eval 同口径)。
+        risk_model=None 时退化为硬门控判降档 (无概率, 显式标注);
+        tps_map=None 时不做决策 (action=None, 仅返回逐候选预测)。
+        ood: quiet 超出开发覆盖包络 [33,48]°C (实测 33.08-47.14) /
+        候选挡不在 gear_w / init_cap 超已知最高档。"""
+        import perf_residual as pres
+        import perf_risk as pr
+        import fit_c2_residual as fcr
+        if gear_w is None:
+            raise ValueError("evaluate_actions 需 gear_w (sleep_ms→等效入热 W)")
+        H = float(horizon)
+        pc, pg = float(foreground[0]), float(foreground[1])
+        tq = float(state[2])
+        cands = list(candidate_actions)
+        if not any((a[0] if isinstance(a, (tuple, list)) else a) == -1
+                   for a in cands):
+            cands.append(-1)  # 暂停基线始终评估 (增量风险参考)
+        tq_ood = not (33.0 <= tq <= 48.0)
+        cap_ood = (init_cap is not None
+                   and float(init_cap) > self.levels[0]["cap_pct"] + 0.5)
+        per = {}
+        for a in cands:
+            if isinstance(a, (tuple, list)):
+                g, dur = int(a[0]), float(a[1])
+                acts = [(g, dur), (-1, max(H - dur, 0.0))]
+            else:
+                g = int(a)
+                acts = [(g, float(H))]
+            m = self.estimate_sequence(
+                scheduler, state, pc, pg, scheduler.theta, acts,
+                horizon=H, dt=1.0, init_cap=init_cap, gear_w=gear_w,
+                power_elapsed_s=power_elapsed_s,
+                recovery_horizon=recovery_horizon)
+            sensor = np.asarray(m["sensor_path"], dtype=float)[:int(H) + 1]
+            if resid_model is not None:
+                cap0 = (float(init_cap) if init_cap is not None
+                        else float(m["cap_path"][0]))
+                s = fcr._mk_sample("evaluate_actions", "live", "live", g,
+                                   state, cap0, pc, pg, power_elapsed_s,
+                                   sensor, sensor, acts, gear_w, hist=history)
+                corr = pres.corrected_path(resid_model, s)
+            else:
+                corr = sensor
+            cap_c, meta_c = self._evolve(corr, init_cap)
+            entry, skipped = self._next_entry(meta_c["init_level"])
+            if entry is None:
+                p = 0.0
+            elif risk_model is None:
+                p = None  # 硬门控模式: 无概率, 决策用 hard_throttle
+            elif isinstance(risk_model, pr.P2TrajectorySampling):
+                p = float(risk_model.predict(
+                    corr, entry, H, branch=pr.branch_of(corr), gear=g,
+                    init_cap=init_cap, tq=tq))
+            else:
+                # P0/P1 不传整窗 branch: P1 逐 k 前缀分支保因果
+                # (与 c2_decision_eval/fit_c2_risk 同口径)。
+                p = float(risk_model.predict(corr, entry, H))
+            hard = bool(np.min(cap_c[1:]) < cap_c[0] - 1e-9)
+            below = np.where(cap_c[1:] < cap_c[0] - 1e-9)[0]
+            per[g] = {
+                "gear": g,
+                "throttle_probability": p,
+                "hard_throttle": hard,
+                "temperature_path": corr.tolist(),
+                "cap_path": cap_c.tolist(),
+                "min_cap": float(np.min(cap_c)),
+                "time_to_throttle": float(below[0] + 1) if len(below) else None,
+                "thermal_margin": (float(entry - np.max(corr))
+                                   if entry is not None else None),
+                "incremental_debt": m["incremental_debt"],
+                "recovery_time": m["recovery_time"],
+                "uncertain": bool(m["init_uncertain"] or skipped
+                                  or (resid_model is not None
+                                      and history is None)),
+                "ood": bool(tq_ood or cap_ood
+                            or (g != -1 and g not in gear_w)),
+                "uncertain_levels": meta_c["uncertain_levels"],
+            }
+        p_pause = per[-1]["throttle_probability"]
+        gs = sorted(per.keys())  # 挡位键 (候选可为 (g,dur) 元组)
+        # 决策: 概率双约束 (与 c2_decision_eval 同口径) 或硬门控回退。
+        action, infeasible, reason = None, False, ""
+        if tps_map is None:
+            reason = "no_tps_map (仅预测, 不做决策)"
+        else:
+            tps = {int(g): float(v) for g, v in tps_map.items()}
+            tps[-1] = 0.0
+            if risk_model is not None:
+                dec = pr.dual_constraint_decision(
+                    {g: per[g]["throttle_probability"] for g in gs},
+                    tps, eps_abs, eps_inc)
+                action, infeasible = dec["pick"], dec["infeasible"]
+                reason = dec["reason"]
+            else:
+                safe = [g for g in gs if not per[g]["hard_throttle"]]
+                if safe:
+                    action = max(safe, key=lambda g: tps.get(g, 0.0))
+                    reason = "hard_gate_only (无概率模型, 硬判降档选挡)"
+                else:
+                    infeasible = True
+                    reason = "hard_gate_infeasible (含暂停均硬判降档)"
+        sel = per[action] if action is not None else per[-1]
+        p_sel = sel["throttle_probability"]
+        inc_risk = (float(p_sel - p_pause)
+                    if p_sel is not None and p_pause is not None else None)
+        return {
+            "action": action,
+            "infeasible": bool(infeasible),
+            "reason": reason,
+            "temperature_path": sel["temperature_path"],
+            "cap_path": sel["cap_path"],
+            "min_cap": sel["min_cap"],
+            "time_to_throttle": sel["time_to_throttle"],
+            "throttle_probability": p_sel,
+            "pause_probability": p_pause,
+            "incremental_risk": inc_risk,
+            "incremental_debt": sel["incremental_debt"],
+            "recovery_time": sel["recovery_time"],
+            "thermal_margin": sel["thermal_margin"],
+            "uncertain": bool(sel["uncertain"]),
+            "ood": bool(tq_ood or cap_ood
+                        or any(per[g]["ood"] for g in gs)),
+            "per_candidate": per,
+            "horizon_s": H,
+            "eps_abs": float(eps_abs), "eps_inc": float(eps_inc),
+            "risk_model": (getattr(risk_model, "name", None)
+                           or type(risk_model).__name__
+                           if risk_model is not None else "hard_gate"),
+            "residual_correction": resid_model is not None,
+        }
 
     def compare_actions(self, scheduler, state, pc, pg, theta, actions,
                         horizon=15.0, dt=1.0, init_cap=None):

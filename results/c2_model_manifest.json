@@ -1,0 +1,554 @@
+{
+ "artifact": "C2 frozen model bundle (最终攻关计划 Phase 6)",
+ "frozen_at": "2026-12-18 12:12:12",
+ "core_commit": "af5cb5622f90665bf2c201c9813bec2085601239",
+ "core_note": "HeatInferCore 独立仓库 HEAD; 主仓工作区非 git, 代码指纹以下方 sha256 为准",
+ "versions": {
+  "python": "3.14.10",
+  "numpy": "2.5.5"
+ },
+ "interface": {
+  "entry": "CpuPerformanceCeilingPredictor.evaluate_actions",
+  "signature": "(scheduler, state, history, foreground, candidate_actions, horizon=60, init_cap=None, gear_w=None, resid_model=None, risk_model=None, tps_map=None, eps_abs=0.10, eps_inc=0.05, power_elapsed_s=0.0, recovery_horizon=120.0)",
+  "returns": [
+   "action",
+   "temperature_path",
+   "cap_path",
+   "min_cap",
+   "time_to_throttle",
+   "throttle_probability",
+   "pause_probability",
+   "incremental_risk",
+   "incremental_debt",
+   "recovery_time",
+   "thermal_margin",
+   "uncertain",
+   "ood",
+   "per_candidate"
+  ],
+  "candidate_semantics": "int=恒动作[(g,H)]; (g,dur)=执行dur后暂停补齐H"
+ },
+ "units": {
+  "temperature": "degC",
+  "cap": "pct",
+  "power": "W",
+  "time": "s",
+  "throughput": "tok/s",
+  "probability": "[0,1]",
+  "incremental_debt": "s (相对暂停参考)"
+ },
+ "features": {
+  "residual": [
+   "tq",
+   "dc",
+   "dg",
+   "cap0",
+   "p_npu",
+   "p_cpu",
+   "p_gpu",
+   "elapsed",
+   "dT_rc",
+   "e_npu",
+   "k",
+   "p_npu_tq",
+   "p_npu_dc",
+   "p_npu_k",
+   "slope10",
+   "slope30",
+   "slope60",
+   "pmean30",
+   "pmean60",
+   "t_since_stop",
+   "heat60",
+   "z30",
+   "z60",
+   "z120"
+  ],
+  "history": [
+   "slope10",
+   "slope30",
+   "slope60",
+   "pmean30",
+   "pmean60",
+   "t_since_stop",
+   "heat60",
+   "z30",
+   "z60",
+   "z120"
+  ],
+  "history_source": "fit_c2_residual.history_arrays"
+ },
+ "grids": {
+  "ridge_lambda": [
+   0.01,
+   0.1,
+   1,
+   10,
+   100
+  ],
+  "eps_abs": [
+   0.05,
+   0.1,
+   0.15,
+   0.2
+  ],
+  "eps_inc": [
+   0.025,
+   0.05,
+   0.1
+  ],
+  "risk_epsilons": [
+   0.05,
+   0.1,
+   0.2
+  ],
+  "horizons_s": [
+   15,
+   30,
+   60
+  ]
+ },
+ "seeds": {
+  "p2_trajectory": 20261218,
+  "p2_n_samples": 128,
+  "p2_stability_n": 256,
+  "h2_collection": 20261218
+ },
+ "selection": {
+  "residual_chosen": "M3",
+  "residual_lam": 10.0,
+  "risk_calibration_chosen": "P1",
+  "decision_layer_chosen": "P2",
+  "decision_layer_rationale": {
+   "rule": "默认=校准获选; 获选模型 regret/effTPS FAIL 且 P2 全验收 PASS → 决策层 P2 (计划 §七 P2 主推荐; h2 独立确认)",
+   "calibration_chosen": "P1",
+   "main_acceptance": {
+    "regret_le_0.2222": false,
+    "mean_eff_tps_ge_23.9": false,
+    "unsafe_le_fixed20": true,
+    "pause_rate_below_rc_only": true,
+    "no_reverse_threshold_selection": true
+   },
+   "p2_ablation_acceptance": {
+    "regret_le_0.2222": true,
+    "mean_eff_tps_ge_23.9": true,
+    "unsafe_le_fixed20": true,
+    "pause_rate_below_rc_only": true,
+    "no_reverse_threshold_selection": true
+   },
+   "decision": "P2",
+   "why": "校准获选 P1 决策硬门槛 FAIL 且 P2 消融全 PASS; Brier 差小于稳定性噪声, 决策硬门槛优先",
+   "evidence": [
+    "c2_decision_report.json",
+    "c2_decision_p2_ablation_report.json"
+   ],
+   "pending": "h2 独立真机确认 (Phase 5)"
+  },
+  "phase2_conditional_threshold": {
+   "delta_low": -0.06,
+   "scope": "低功率持续动作 L5 entry"
+  }
+ },
+ "code_sha256": {
+  "perf_headroom.py": "15ee0f9ad34af171cbf88f5066c9690088a994397d9356d1cbc63bbf14d53022",
+  "perf_residual.py": "2df3276045cef750f19b4f667ea524ee65deea62ab2aecb0fc151c5324bb1421",
+  "perf_risk.py": "87d1e6801bac476232a5d38d507971dae3fd83c9b7b1a4ad36bc46921a5979a5",
+  "fit_perf_model.py": "f764795c30d83de5fc5f8f1bdc5ce652c71056fea1a4fe533b6a76540e8b731a",
+  "fit_c2_residual.py": "7827bd38f1d558a981fb481de2702fedaaf10129a5fa8de8bc15be57c543fe6a",
+  "fit_c2_risk.py": "a6b21efc1075cba8d3d43fd186fc75ef570ecc6467bb0b71c0c6c2fa59310cd8",
+  "c2_event_diagnosis.py": "c6b37a0f98a9d8b7f4befed6f7290607266139c3b395d0b3b7fd71de3dc708e7",
+  "c2_decision_eval.py": "485fdd2ec04a6d46fc8ab9aaf0ffeae7ef691953036129b241f6a045e188324e",
+  "validate_perf_models.py": "60514d8c124fb2663d5b54210e74f2377f1d8f9470696c44f032a0ec4947c2aa",
+  "eval_c2.py": "66838a54bb80a5e27d12340d80a400c50fb02b8cb9e3ebee9967dceea116537b",
+  "freeze_c2.py": "7a4044e472c2642d1aaafb2dcb0964555d02819e7cea948fd247c3a054055da3",
+  "run_perf_trajectories.py": "8d8ed4aa450ea789a0346aeb23f82f30b367c4d148ad917731a3d75aacd3e613",
+  "run_perf_ranking.py": "419ac6c94be0957b5bdda90046757ac21decab5a4ee34edefe110d52d40b964f",
+  "run_perf_h2.py": "bf1edd77bcc5962217ed3e656bd48366b77520615a9ab9794e5c55850caf20ef",
+  "test_perf_headroom.py": "e4310f5c1bfc16796fceb441b363a894ede307e814ea3415493e84424e9c3d4f",
+  "test_perf_risk.py": "5ec2c3ec702f159eb41fb0c5e78056e836d0c8e675381d93e9e376d97d157ca8",
+  "test_c2_invariants.py": "68aaaa1d2ce6a20cd3c1e9e39059a9d23b5cd481b0b699efa2242a242f42a52d",
+  "test_c2_risk.py": "ffff140be8349c06cb16b7a13c278ebbcb10e2052a004777d4c4c685573d969d"
+ },
+ "params_sha256": {
+  "perf_headroom_params.json": "fc34bcabdb8a7ad8f25361f6171da6e6d8acd0bb13fe21935c75868d18e09359",
+  "perf_residual_params.json": "dddbe9aa3f9f13e81d358d2c3f667eae46b0d48bab508ba99d03c40169d34c96",
+  "perf_risk_params.json": "dd87822273bd3978c7f65193071b0d558abae48e265a6e7718551cfb3a96b90f",
+  "dual_params.json": "8f0e048b80830e262aaeaa675e88b4a309afcfbe40ce0b6821145fbcd0d6242a",
+  "pace_v3_gears_npu_gears.json": "0fa25f067265127feadc57227f8c28d4e4d6ea22a0c57018110ef06809373679",
+  "efficiency_sweep_214243.json": "8a64cf4d641002f6b282ca1f9848e2cbe1b8f796d78e516356a053d11711d150"
+ },
+ "training_data": {
+  "traj_h1_v2": [
+   {
+    "phases": "perf_traj_T1_h1_phases.json",
+    "csv": "perf_traj_T1_h1.csv",
+    "csv_sha256": "bdb464aa27f73aaf555d0f2433178f1ccc3d7b769b93156ec79d99c4743c4d65"
+   },
+   {
+    "phases": "perf_traj_T1_v2_phases.json",
+    "csv": "perf_traj_T1_v2.csv",
+    "csv_sha256": "17da4ce4284766d20284838b4b0e0a141a953f1a51076bb42add23b61f2457ce"
+   },
+   {
+    "phases": "perf_traj_T2_10_h1_phases.json",
+    "csv": "perf_traj_T2_10_h1.csv",
+    "csv_sha256": "fc2850a42ec9035f94699a29b02a332fcc7517fba59d9c38d9abb49322e2eefc"
+   },
+   {
+    "phases": "perf_traj_T2_10_v2_phases.json",
+    "csv": "perf_traj_T2_10_v2.csv",
+    "csv_sha256": "e8da0523abe7a892825f852915e70fb37d0f6638e08e110291ff1b76beafedf0"
+   },
+   {
+    "phases": "perf_traj_T2_40_h1_phases.json",
+    "csv": "perf_traj_T2_40_h1.csv",
+    "csv_sha256": "400f478248f8f2419d80a8033bd0fc277304ae06494133bb0e958c1ae50622dc"
+   },
+   {
+    "phases": "perf_traj_T2_40_v2_phases.json",
+    "csv": "perf_traj_T2_40_v2.csv",
+    "csv_sha256": "c514648b212f523ef89ff59dfe18f947988cd86ee31c0ab58a6b9980e5174943"
+   },
+   {
+    "phases": "perf_traj_T3_h1_phases.json",
+    "csv": "perf_traj_T3_h1.csv",
+    "csv_sha256": "8b6db08d1f3abf890b06ff3c15bd23584c8d6e79df0a676cf9d2a94ea96d6a38"
+   },
+   {
+    "phases": "perf_traj_T3_v2_phases.json",
+    "csv": "perf_traj_T3_v2.csv",
+    "csv_sha256": "392f37404a793d44871bb8b29c58ada0c40120a9fb3f25148a67f08cb4a1c5f4"
+   },
+   {
+    "phases": "perf_traj_T4_h1_phases.json",
+    "csv": "perf_traj_T4_h1.csv",
+    "csv_sha256": "c482edef471d7bc1908b7e1c5d158853fb504cb9d3b5141cd7df6cdc53d2d532"
+   },
+   {
+    "phases": "perf_traj_T4_v2_phases.json",
+    "csv": "perf_traj_T4_v2.csv",
+    "csv_sha256": "ad2b82f6ef75f0aa5712d67803dc8470db3115651282943c9d7e05f0b9cbd526"
+   }
+  ],
+  "hist23": [
+   {
+    "phases": "perf_hist_A_heat_up_r0_hist23_phases.json",
+    "csv": "perf_hist_A_heat_up_r0_hist23.csv",
+    "csv_sha256": "4650500a756730d5722a89728af451f7eab1c629c1860e25bf5ae5b49ae03945"
+   },
+   {
+    "phases": "perf_hist_A_heat_up_r1_hist23_phases.json",
+    "csv": "perf_hist_A_heat_up_r1_hist23.csv",
+    "csv_sha256": "2478273b97b4a813a9c4a776e334fd7513fa5608e6c26421049b378e8d324534"
+   },
+   {
+    "phases": "perf_hist_A_heat_up_r2_hist23_phases.json",
+    "csv": "perf_hist_A_heat_up_r2_hist23.csv",
+    "csv_sha256": "4e3796f7f980ba00a3b67ade1c25eb3ecab4a9ba610362b27b123b143e397f0e"
+   },
+   {
+    "phases": "perf_hist_A_heat_up_r3_hist23_phases.json",
+    "csv": "perf_hist_A_heat_up_r3_hist23.csv",
+    "csv_sha256": "a18468cf9343e196cec6b714dfbd2f9071438e4d55ea5bf7c040ffdf02db0883"
+   },
+   {
+    "phases": "perf_hist_A_heat_up_r4_hist23_phases.json",
+    "csv": "perf_hist_A_heat_up_r4_hist23.csv",
+    "csv_sha256": "69aa76ede64b09a90c282ceeecde3003579ec3a40db91103cc00493c90318497"
+   },
+   {
+    "phases": "perf_hist_B_cool_down_r0_hist23_phases.json",
+    "csv": "perf_hist_B_cool_down_r0_hist23.csv",
+    "csv_sha256": "6d6c9137e70c7397c092f07d4ec44353b7e210654089dbfc7f77da2d6f72bf9e"
+   },
+   {
+    "phases": "perf_hist_B_cool_down_r1_hist23_phases.json",
+    "csv": "perf_hist_B_cool_down_r1_hist23.csv",
+    "csv_sha256": "a2d681d7bdbcff7f1c056f640d5efe815dd00385adb56ca6279c5d47ec73d68c"
+   },
+   {
+    "phases": "perf_hist_B_cool_down_r2_hist23_phases.json",
+    "csv": "perf_hist_B_cool_down_r2_hist23.csv",
+    "csv_sha256": "f6dc4f436e6f80fcd97513792021c95e0657a0dec71263dc1e27389a5cc4e872"
+   },
+   {
+    "phases": "perf_hist_B_cool_down_r3_hist23_phases.json",
+    "csv": "perf_hist_B_cool_down_r3_hist23.csv",
+    "csv_sha256": "f1006c3a4b76f1738bd37eafd7b79fc007db15936e2e2bdfcf5cc8e56fada083"
+   },
+   {
+    "phases": "perf_hist_B_cool_down_r4_hist23_phases.json",
+    "csv": "perf_hist_B_cool_down_r4_hist23.csv",
+    "csv_sha256": "049eb7255f5c9551b3dbb6acbcd50a36bbfb29dcce1c10befe02460dc1a1948c"
+   },
+   {
+    "phases": "perf_hist_C_hold_r0_hist23_phases.json",
+    "csv": "perf_hist_C_hold_r0_hist23.csv",
+    "csv_sha256": "08b982aa01b4681b899bec5ab69d098332c747eae575f7d670679ed1fb070489"
+   },
+   {
+    "phases": "perf_hist_C_hold_r1_hist23_phases.json",
+    "csv": "perf_hist_C_hold_r1_hist23.csv",
+    "csv_sha256": "68f9b0f03787ed823ea8a283c7d01f62454825d0116384088cf1b76f2bd160a7"
+   },
+   {
+    "phases": "perf_hist_C_hold_r2_hist23_phases.json",
+    "csv": "perf_hist_C_hold_r2_hist23.csv",
+    "csv_sha256": "1022f326d71ba49b075511430541afbf4f97357a2af5460a08dd0dd5acc083ab"
+   },
+   {
+    "phases": "perf_hist_C_hold_r3_hist23_phases.json",
+    "csv": "perf_hist_C_hold_r3_hist23.csv",
+    "csv_sha256": "fe51b1f5855be43c4a9ae9e2ad917aa24bec7fce6067ad7967509ce86a5d0027"
+   },
+   {
+    "phases": "perf_hist_C_hold_r4_hist23_phases.json",
+    "csv": "perf_hist_C_hold_r4_hist23.csv",
+    "csv_sha256": "4b5e6dd9dc355ad3a97953206c528223764a329fd6279f4bf17f7c9806183634"
+   },
+   {
+    "phases": "perf_hist_D_pulse_r0_hist23_phases.json",
+    "csv": "perf_hist_D_pulse_r0_hist23.csv",
+    "csv_sha256": "868255290682684c8d69337aabcae4365693f7fbed4813b6c9c51cbb5fd34a56"
+   },
+   {
+    "phases": "perf_hist_D_pulse_r1_hist23_phases.json",
+    "csv": "perf_hist_D_pulse_r1_hist23.csv",
+    "csv_sha256": "4bf0152230e3107247021442291edd36c3ebed2872ac65c0bfae4f902e21f9e2"
+   },
+   {
+    "phases": "perf_hist_D_pulse_r2_hist23_phases.json",
+    "csv": "perf_hist_D_pulse_r2_hist23.csv",
+    "csv_sha256": "fceb1dfe84eae629ba336dd9d0ef2fb9856054942c48c02d92a1b9be9672d82e"
+   },
+   {
+    "phases": "perf_hist_D_pulse_r3_hist23_phases.json",
+    "csv": "perf_hist_D_pulse_r3_hist23.csv",
+    "csv_sha256": "698d308cf7ca835f6fd73ad2208e0f5e5640004d1861e67cba07420cd004837e"
+   },
+   {
+    "phases": "perf_hist_D_pulse_r4_hist23_phases.json",
+    "csv": "perf_hist_D_pulse_r4_hist23.csv",
+    "csv_sha256": "d21ca31cae734227cb068dedcd230e8a894e37585820c6ae0d905e56fb2ac6a0"
+   },
+   {
+    "phases": "perf_hist_E_intermittent_r0_hist23_phases.json",
+    "csv": "perf_hist_E_intermittent_r0_hist23.csv",
+    "csv_sha256": "58aff4b2d74b05248ec79c774398bdfd39dd63e3c35a4944ee56cc32187a18a7"
+   },
+   {
+    "phases": "perf_hist_E_intermittent_r1_hist23_phases.json",
+    "csv": "perf_hist_E_intermittent_r1_hist23.csv",
+    "csv_sha256": "0ba803792e6bf5498f9f989f12eba4e4894f9b19cebbd4bc82add5ed944585ff"
+   },
+   {
+    "phases": "perf_hist_E_intermittent_r2_hist23_phases.json",
+    "csv": "perf_hist_E_intermittent_r2_hist23.csv",
+    "csv_sha256": "7f6898adc8b85c896407caa8080df98a75a743e1e9088487d89e9a4c0f5e6263"
+   },
+   {
+    "phases": "perf_hist_E_intermittent_r3_hist23_phases.json",
+    "csv": "perf_hist_E_intermittent_r3_hist23.csv",
+    "csv_sha256": "767100876dc93b5133008a7be1d79b113d91ba89b3e6edfbcf4c122b94a5a467"
+   },
+   {
+    "phases": "perf_hist_E_intermittent_r4_hist23_phases.json",
+    "csv": "perf_hist_E_intermittent_r4_hist23.csv",
+    "csv_sha256": "3d30328292b896d1511e82888386119a8050d5ae8bf5eb986d4225c281b10860"
+   }
+  ],
+  "rank_r1": [
+   {
+    "phases": "perf_rank_R0_g10_r1_phases.json",
+    "csv": "perf_rank_R0_g10_r1.csv",
+    "csv_sha256": "870e82d8ad4a108e73c51c02b59a3ae81246c1b252e1b61cbff5c6c45ade62aa"
+   },
+   {
+    "phases": "perf_rank_R0_g20_r1_phases.json",
+    "csv": "perf_rank_R0_g20_r1.csv",
+    "csv_sha256": "e8646dfb0fdf39f1830755a385c88fa14446d3d7c590f694d1d93cf370f29e02"
+   },
+   {
+    "phases": "perf_rank_R0_g5_r1_phases.json",
+    "csv": "perf_rank_R0_g5_r1.csv",
+    "csv_sha256": "11cc9039735d8a771003bd47b1a35ce174d991da0723a139d991fbf72fe59ef7"
+   },
+   {
+    "phases": "perf_rank_R1_g10_r1_phases.json",
+    "csv": "perf_rank_R1_g10_r1.csv",
+    "csv_sha256": "97224dba2c3ce2edbb9ff682b7d8482042c0dd70b80dedf780495dcbcc614fd1"
+   },
+   {
+    "phases": "perf_rank_R1_g20_r1_phases.json",
+    "csv": "perf_rank_R1_g20_r1.csv",
+    "csv_sha256": "1e783c93f873e0086cb2094f6eb2c2312fb2eea8fa55c38ecc0df7f58e9655f3"
+   },
+   {
+    "phases": "perf_rank_R1_g5_r1_phases.json",
+    "csv": "perf_rank_R1_g5_r1.csv",
+    "csv_sha256": "a9bc06851007d25862abf9b6b686027db1691593c67925c9fd360e97565b594f"
+   },
+   {
+    "phases": "perf_rank_R2_g10_r1_phases.json",
+    "csv": "perf_rank_R2_g10_r1.csv",
+    "csv_sha256": "1134a079a293393aa04a70a8c5883e807d4b52eaf9f76898bab6423f4394e984"
+   },
+   {
+    "phases": "perf_rank_R2_g20_r1_phases.json",
+    "csv": "perf_rank_R2_g20_r1.csv",
+    "csv_sha256": "4cfa2b4bafcb90b4d6c06b8d5c2af88cbe123c66bcc598cd855e97fecf99841d"
+   },
+   {
+    "phases": "perf_rank_R2_g5_r1_phases.json",
+    "csv": "perf_rank_R2_g5_r1.csv",
+    "csv_sha256": "6c44a2e3636864554268dc9eaaaf4ed2443fe0f5c3a2622af830e9531c50069e"
+   }
+  ]
+ },
+ "development_acceptance": {
+  "residual_chosen": "M3",
+  "residual_acceptance": {
+   "hist23_rise_mae_C": {
+    "value": 0.09,
+    "target": 0.25,
+    "pass": true
+   },
+   "rank_rise_mae_C": {
+    "value": 0.3066,
+    "target": 0.35,
+    "pass": true
+   },
+   "v2_rmse_15_C": {
+    "value": 0.1324,
+    "target": 0.15,
+    "pass": true
+   },
+   "v2_rmse_30_C": {
+    "value": 0.1339,
+    "target": 0.25,
+    "pass": true
+   },
+   "v2_rmse_60_C": {
+    "value": 0.3129,
+    "target": 0.45,
+    "pass": true
+   },
+   "low_gear_bias_C": {
+    "value": 0.1009,
+    "target": 0.2,
+    "pass": true
+   }
+  },
+  "risk_calibration_chosen": "P1",
+  "risk_invariants": {
+   "monotonic_violations": 0,
+   "range_violations": 0,
+   "prefix_consistent_by_construction": true
+  },
+  "decision_layer_chosen": "P2",
+  "decision_acceptance_p1": {
+   "regret_le_0.2222": {
+    "value": 0.5555,
+    "target": 0.2222,
+    "pass": false
+   },
+   "mean_eff_tps_ge_23.9": {
+    "value": 15.933,
+    "target": 23.9,
+    "pass": false
+   },
+   "unsafe_le_fixed20": {
+    "value": 0.0,
+    "fixed20": 0.0,
+    "pass": true
+   },
+   "pause_rate_below_rc_only": {
+    "value": 0.3333,
+    "rc_only": 1.0,
+    "pass": true
+   },
+   "no_reverse_threshold_selection": {
+    "n_violations": 0,
+    "pass": true
+   }
+  },
+  "decision_acceptance_p2": {
+   "regret_le_0.2222": {
+    "value": 0.2222,
+    "target": 0.2222,
+    "pass": true
+   },
+   "mean_eff_tps_ge_23.9": {
+    "value": 23.9,
+    "target": 23.9,
+    "pass": true
+   },
+   "unsafe_le_fixed20": {
+    "value": 0.0,
+    "fixed20": 0.0,
+    "pass": true
+   },
+   "pause_rate_below_rc_only": {
+    "value": 0.0,
+    "rc_only": 1.0,
+    "pass": true
+   },
+   "no_reverse_threshold_selection": {
+    "n_violations": 0,
+    "pass": true
+   }
+  }
+ },
+ "freeze_verification": {
+  "pipeline_parity": {
+   "pass": true,
+   "max_abs_dp": 0.0,
+   "pick_mismatches": [],
+   "batches": [
+    {
+     "batch": "R0",
+     "max_abs_dp": 0.0,
+     "hard_match": true,
+     "pick_match": true,
+     "pick": 20
+    },
+    {
+     "batch": "R1",
+     "max_abs_dp": 0.0,
+     "hard_match": true,
+     "pick_match": true,
+     "pick": 20
+    },
+    {
+     "batch": "R2",
+     "max_abs_dp": 0.0,
+     "hard_match": true,
+     "pick_match": true,
+     "pick": 20
+    }
+   ]
+  },
+  "latency": {
+   "pass": true,
+   "n_calls": 50,
+   "candidates": [
+    0,
+    5,
+    10,
+    20,
+    40,
+    80,
+    -1
+   ],
+   "horizon_s": 60,
+   "risk_model": "P2",
+   "mean_ms": 24.93,
+   "p50_ms": 24.69,
+   "p95_ms": 28.67,
+   "max_ms": 30.05,
+   "target_p95_ms": 100.0
+  },
+  "tests": {}
+ },
+ "pending": "h2 独立真机确认 (run_perf_h2.py, Phase 5); 决策层 P2 若 h2 否定则回退重评停止级别"
+}

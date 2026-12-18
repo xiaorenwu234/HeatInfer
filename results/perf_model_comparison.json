@@ -4634,6 +4634,12 @@
     "match_tol_C": 0.15,
     "n_pred_ties": 0,
     "tie_abstain_rate": 0.0,
+    "data_quality": {
+      "n_excluded": 0,
+      "excluded": [],
+      "n_exploratory_only": 9,
+      "note": "无执行记录的历史试验仅供探索性开发 (Phase 0.3)"
+    },
     "trials": [
       {
         "name": "R0_g10",
@@ -4642,6 +4648,11 @@
         "cap0": 58.72,
         "drop_pp": 6.979999999999997,
         "act_s": 67.48,
+        "quality_flags": [
+          "no_execution_record",
+          "duration_mismatch"
+        ],
+        "exploratory_only": true,
         "state": [
           47.9,
           44.6,
@@ -4659,6 +4670,10 @@
         "cap0": 58.72,
         "drop_pp": 0.0,
         "act_s": 60.17,
+        "quality_flags": [
+          "no_execution_record"
+        ],
+        "exploratory_only": true,
         "state": [
           46.7,
           44.2,
@@ -4676,6 +4691,11 @@
         "cap0": 58.72,
         "drop_pp": 6.979999999999997,
         "act_s": 67.64,
+        "quality_flags": [
+          "no_execution_record",
+          "duration_mismatch"
+        ],
+        "exploratory_only": true,
         "state": [
           46.7,
           44.2,
@@ -4693,6 +4713,10 @@
         "cap0": 58.72,
         "drop_pp": 0.0,
         "act_s": 60.36,
+        "quality_flags": [
+          "no_execution_record"
+        ],
+        "exploratory_only": true,
         "state": [
           49.8,
           44.9,
@@ -4710,6 +4734,11 @@
         "cap0": 58.72,
         "drop_pp": 0.0,
         "act_s": 67.65,
+        "quality_flags": [
+          "no_execution_record",
+          "duration_mismatch"
+        ],
+        "exploratory_only": true,
         "state": [
           46.3,
           44.2,
@@ -4727,6 +4756,11 @@
         "cap0": 58.72,
         "drop_pp": 0.0,
         "act_s": 66.66,
+        "quality_flags": [
+          "no_execution_record",
+          "duration_mismatch"
+        ],
+        "exploratory_only": true,
         "state": [
           47.5,
           44.6,
@@ -4744,12 +4778,17 @@
         "cap0": 58.72,
         "drop_pp": 0.0,
         "act_s": 67.05,
+        "quality_flags": [
+          "no_execution_record",
+          "duration_mismatch"
+        ],
+        "exploratory_only": true,
         "state": [
           47.5,
           44.9,
           40.668
         ],
-        "debt_s": 6.2466,
+        "debt_s": 6.2436,
         "min_cap": 51.74,
         "ttt": 30.0,
         "p_throttle": 0.9304
@@ -4761,6 +4800,10 @@
         "cap0": 58.72,
         "drop_pp": 0.0,
         "act_s": 60.47,
+        "quality_flags": [
+          "no_execution_record"
+        ],
+        "exploratory_only": true,
         "state": [
           47.1,
           45.3,
@@ -4778,6 +4821,11 @@
         "cap0": 58.72,
         "drop_pp": 0.0,
         "act_s": 67.11,
+        "quality_flags": [
+          "no_execution_record",
+          "duration_mismatch"
+        ],
+        "exploratory_only": true,
         "state": [
           47.9,
           44.9,
@@ -4936,6 +4984,7 @@
           ],
           "ref_act_s": 65.1,
           "init_match_err_C": 0.038,
+          "pause_measured": false,
           "p_throttle": {
             "0": 1.0,
             "5": 0.9997,
@@ -4979,6 +5028,7 @@
           ],
           "ref_act_s": 64.89,
           "init_match_err_C": 0.029,
+          "pause_measured": false,
           "p_throttle": {
             "0": 1.0,
             "5": 0.9996,
@@ -5024,6 +5074,7 @@
           ],
           "ref_act_s": 64.88,
           "init_match_err_C": 0.025,
+          "pause_measured": false,
           "p_throttle": {
             "0": 1.0,
             "5": 0.9997,

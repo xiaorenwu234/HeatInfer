@@ -46,9 +46,14 @@ REMOTE = "/data/local/tmp"
 TRAJ_SPECS = {
     "T1": ("npu_max", {}),
     "T2_10": ("paced", {"sleep_ms": 10}),
+    "T2_20": ("paced", {"sleep_ms": 20}),
     "T2_40": ("paced", {"sleep_ms": 40}),
     "T3": ("alternating", {"on_s": 30, "off_s": 30, "rounds": 5}),
     "T4": ("cpu_load", {"cpus": [4, 5, 6, 7]}),
+    # T5 多挡位切换序列 (h2 实验 A, 最终计划 §9.2): 逐段独立会话,
+    # phase 显式 gear 字段供 phase_gear 逐段识别 (0=MAX 走 npu_max)。
+    "T5": ("gear_switch", {"sequence": [0, 10, 20, 40, 20, 10, 0],
+                            "seg_s": 60}),
 }
 DEFAULT_ORDER = ["T1", "T2_10", "T2_40", "T3", "T4"]
 
@@ -218,6 +223,30 @@ def run_trajectory(name, spec, args, limits):
                 t_off = device.device_uptime()
                 guarded_wait(off_s, limits)
                 phases.append({"name": f"off_{r}", "start": t_off, "end": device.device_uptime()})
+            phases.append(cool_to_target(limits, args.cool_target, args.cool_timeout))
+
+        elif kind == "gear_switch":
+            seq, seg_s = params["sequence"], params["seg_s"]
+            for i, g in enumerate(seq):
+                t0 = device.device_uptime()
+                if g == 0:
+                    heat_obj = start_npu_max(seg_s + 15)
+                    guarded_wait(seg_s, limits)
+                    ex = stop_heat_obj(heat_obj); heat_obj = None
+                else:
+                    pq = PacedQnn(device, f"traj_{name}_{stamp}_s{i}")
+                    pq.start(seg_s + 30, g)
+                    heat_obj = pq
+                    while device.device_uptime() - t0 < seg_s:
+                        pq.publish(g)  # 续租 (12s 租约)
+                        psc.safety_guard(psc.read_temps(), limits)
+                        time.sleep(3)
+                    ex = stop_heat_obj(heat_obj); heat_obj = None
+                ph = {"name": f"act_{i}_g{g}", "gear": int(g),
+                      "start": t0, "end": device.device_uptime()}
+                if ex is not None:
+                    ph["execution"] = ex
+                phases.append(ph)
             phases.append(cool_to_target(limits, args.cool_target, args.cool_timeout))
 
         elif kind == "cpu_load":

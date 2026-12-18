@@ -14,10 +14,10 @@
         "z0": null
       },
       "hist23": {
-        "rise_mae_C": 1.3723,
-        "rise_rmse_C": 1.3784,
-        "rise_bias_C": 1.3723,
-        "pred_rise_mean_C": 1.4821,
+        "rise_mae_C": 1.3725,
+        "rise_rmse_C": 1.3786,
+        "rise_bias_C": 1.3725,
+        "pred_rise_mean_C": 1.4823,
         "meas_rise_mean_C": 0.1098,
         "brier_score": 0.7192,
         "model_p_mean": 0.8471,
@@ -75,10 +75,10 @@
         "z0": null
       },
       "hist23": {
-        "rise_mae_C": 0.5953,
-        "rise_rmse_C": 0.6087,
-        "rise_bias_C": 0.5953,
-        "pred_rise_mean_C": 0.7051,
+        "rise_mae_C": 0.5955,
+        "rise_rmse_C": 0.6089,
+        "rise_bias_C": 0.5955,
+        "pred_rise_mean_C": 0.7053,
         "meas_rise_mean_C": 0.1098,
         "brier_score": 0.227,
         "model_p_mean": 0.4719,
@@ -136,10 +136,10 @@
         "z0": 1.0
       },
       "hist23": {
-        "rise_mae_C": 1.1156,
-        "rise_rmse_C": 1.1248,
-        "rise_bias_C": 1.1156,
-        "pred_rise_mean_C": 1.2254,
+        "rise_mae_C": 1.1158,
+        "rise_rmse_C": 1.1249,
+        "rise_bias_C": 1.1158,
+        "pred_rise_mean_C": 1.2256,
         "meas_rise_mean_C": 0.1098,
         "brier_score": 0.5598,
         "model_p_mean": 0.7465,
@@ -197,10 +197,10 @@
         "z0": 1.0
       },
       "hist23": {
-        "rise_mae_C": 0.8381,
-        "rise_rmse_C": 0.8494,
-        "rise_bias_C": 0.8381,
-        "pred_rise_mean_C": 0.9479,
+        "rise_mae_C": 0.8383,
+        "rise_rmse_C": 0.8495,
+        "rise_bias_C": 0.8383,
+        "pred_rise_mean_C": 0.9481,
         "meas_rise_mean_C": 0.1098,
         "brier_score": 0.3725,
         "model_p_mean": 0.6073,
@@ -319,7 +319,7 @@
     "note": "常数偏置校正 (M1.1 诊断); 完整条件残差 P1-P3 见 r6risk"
   },
   "conclusions": {
-    "hard_gate_is_bias_source": "M1.0_e45 使 hist23 MAE 1.3723→0.5953°C, Brier 0.7192→0.227; 45s 硬门控 (elapsed=0 前 45s dyn off) 是 hist23 系统性高估的主要来源之一",
+    "hard_gate_is_bias_source": "M1.0_e45 使 hist23 MAE 1.3725→0.5955°C, Brier 0.7192→0.227; 45s 硬门控 (elapsed=0 前 45s dyn off) 是 hist23 系统性高估的主要来源之一",
     "continuous_z0_1_regresses_v2": "连续 z (z0=1) v2 F1_30 0.5714→{'M1.2_tau30': 0.3273, 'M1.2_tau60': 0.3462, 'M1.2_tau120': 0.3265}; 固定 z0=1 在冷启动/短窗轨迹上过早施加饱和增益, 推迟降档时刻, 事件 F1 显著回归 — 不可采纳固定 z0=1 连续模式",
     "v2_unchanged_by_e45": "M1.0_e45 v2 F1_30=0.5714 = M1.0 0.5714 (v2 npu_max 真实 elapsed 已≥45s, 门控本已开)",
     "bias_correction_best_hist23": "M1.1 LOCO 常数偏置校正 hist23 MAE=0.1173°C 远低于任何动力学变体; 主导误差是系统性偏置而非动力学结构",

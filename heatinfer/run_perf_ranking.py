@@ -94,7 +94,7 @@ def settle_to_start(limits, t_start, timeout_s=300):
 
 def run_trial(round_i, gear, args, limits, stamp):
     name = f"R{round_i}_g{gear}"
-    tag = f"perf_rank_{name}_{stamp}"
+    tag = f"{args.prefix}_{name}_{stamp}"
     remote_csv = f"{REMOTE}/heatinfer_{tag}.csv"
     print(f"\n[rank] === {name} (gear={gear}ms) ===", flush=True)
     device.keep_awake()
@@ -177,6 +177,9 @@ def main():
     ap.add_argument("--heat-timeout", type=int, default=300)
     ap.add_argument("--cool-timeout", type=int, default=600)
     ap.add_argument("--stamp", default=time.strftime("%H%M%S"))
+    ap.add_argument("--prefix", default="perf_rank",
+                    help="文件名前缀 (h2 独立集用 perf_h2rank, 避免被开发集 "
+                         "perf_rank_* glob 拾取)")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -213,7 +216,7 @@ def main():
     finally:
         psc.stop_inference()
         os.makedirs(DATA, exist_ok=True)
-        mpath = os.path.join(DATA, f"perf_rank_{args.stamp}_manifest.json")
+        mpath = os.path.join(DATA, f"{args.prefix}_{args.stamp}_manifest.json")
         with open(mpath, "w") as f:
             json.dump(manifest, f, indent=2, ensure_ascii=False)
         print(f"\n[rank] DONE manifest → {mpath}", flush=True)

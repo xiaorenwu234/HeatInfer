@@ -1,0 +1,491 @@
+{
+  "experiment": "C2 h2 held-out evaluation",
+  "split": "heldout",
+  "freeze": true,
+  "status": "awaiting_collection",
+  "data_quality": {
+    "h1": {
+      "n_trials": 5,
+      "n_valid": 5,
+      "n_exploratory": 5,
+      "flag_histogram": {
+        "no_execution_record": 5
+      },
+      "trials": [
+        {
+          "name": "T1",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": null
+        },
+        {
+          "name": "T2_10",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": null
+        },
+        {
+          "name": "T2_40",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": null
+        },
+        {
+          "name": "T3",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": null
+        },
+        {
+          "name": "T4",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": null
+        }
+      ]
+    },
+    "v2": {
+      "n_trials": 5,
+      "n_valid": 5,
+      "n_exploratory": 5,
+      "flag_histogram": {
+        "no_execution_record": 5
+      },
+      "trials": [
+        {
+          "name": "T1",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": null
+        },
+        {
+          "name": "T2_10",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": null
+        },
+        {
+          "name": "T2_40",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": null
+        },
+        {
+          "name": "T3",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": null
+        },
+        {
+          "name": "T4",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": null
+        }
+      ]
+    },
+    "rank_r1": {
+      "n_trials": 9,
+      "n_valid": 9,
+      "n_exploratory": 9,
+      "flag_histogram": {
+        "no_execution_record": 9,
+        "duration_mismatch": 6
+      },
+      "trials": [
+        {
+          "name": "R0_g10",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 67.48000000003958
+        },
+        {
+          "name": "R0_g20",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": 60.1699999999837
+        },
+        {
+          "name": "R0_g5",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 67.64000000001397
+        },
+        {
+          "name": "R1_g10",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": 60.35999999998603
+        },
+        {
+          "name": "R1_g20",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 67.65000000002328
+        },
+        {
+          "name": "R1_g5",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 66.65999999997439
+        },
+        {
+          "name": "R2_g10",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 67.04999999998836
+        },
+        {
+          "name": "R2_g20",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": 60.47000000003027
+        },
+        {
+          "name": "R2_g5",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 67.10999999998603
+        }
+      ]
+    },
+    "hist23": {
+      "n_trials": 25,
+      "n_valid": 25,
+      "n_exploratory": 25,
+      "flag_histogram": {
+        "no_execution_record": 25,
+        "duration_mismatch": 23,
+        "init_temp_mismatch": 7
+      },
+      "trials": [
+        {
+          "name": "A_heat_up_r0",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch",
+            "init_temp_mismatch"
+          ],
+          "act_s_actual": 69.72000000003027
+        },
+        {
+          "name": "A_heat_up_r1",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch",
+            "init_temp_mismatch"
+          ],
+          "act_s_actual": 63.820000000006985
+        },
+        {
+          "name": "A_heat_up_r2",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 63.98000000003958
+        },
+        {
+          "name": "A_heat_up_r3",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 62.570000000006985
+        },
+        {
+          "name": "A_heat_up_r4",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 65.72000000003027
+        },
+        {
+          "name": "B_cool_down_r0",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch",
+            "init_temp_mismatch"
+          ],
+          "act_s_actual": 64.71000000002095
+        },
+        {
+          "name": "B_cool_down_r1",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 65.48000000003958
+        },
+        {
+          "name": "B_cool_down_r2",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 65.63999999995576
+        },
+        {
+          "name": "B_cool_down_r3",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 62.179999999993015
+        },
+        {
+          "name": "B_cool_down_r4",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 64.94000000000233
+        },
+        {
+          "name": "C_hold_r0",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch",
+            "init_temp_mismatch"
+          ],
+          "act_s_actual": 64.38000000000466
+        },
+        {
+          "name": "C_hold_r1",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": 60.47999999998137
+        },
+        {
+          "name": "C_hold_r2",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch",
+            "init_temp_mismatch"
+          ],
+          "act_s_actual": 65.0800000000163
+        },
+        {
+          "name": "C_hold_r3",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch",
+            "init_temp_mismatch"
+          ],
+          "act_s_actual": 66.01000000000931
+        },
+        {
+          "name": "C_hold_r4",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 63.45000000001164
+        },
+        {
+          "name": "D_pulse_r0",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 63.570000000006985
+        },
+        {
+          "name": "D_pulse_r1",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 65.42999999999302
+        },
+        {
+          "name": "D_pulse_r2",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 64.95999999996275
+        },
+        {
+          "name": "D_pulse_r3",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 64.46999999997206
+        },
+        {
+          "name": "D_pulse_r4",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record"
+          ],
+          "act_s_actual": 60.55999999999767
+        },
+        {
+          "name": "E_intermittent_r0",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch",
+            "init_temp_mismatch"
+          ],
+          "act_s_actual": 64.76000000000931
+        },
+        {
+          "name": "E_intermittent_r1",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 63.79999999998836
+        },
+        {
+          "name": "E_intermittent_r2",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 66.26000000000931
+        },
+        {
+          "name": "E_intermittent_r3",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 66.36999999999534
+        },
+        {
+          "name": "E_intermittent_r4",
+          "valid": true,
+          "exploratory_only": true,
+          "flags": [
+            "no_execution_record",
+            "duration_mismatch"
+          ],
+          "act_s_actual": 63.36999999999534
+        }
+      ]
+    },
+    "h2": {
+      "n_trials": 0,
+      "n_valid": 0,
+      "n_exploratory": 0,
+      "flag_histogram": {},
+      "trials": []
+    }
+  },
+  "note": "h2 数据未采集 (Phase 5: 7 轨迹 + 45 动作试验 + 前台组合); 采集后重跑 eval_c2.py --split heldout --freeze。禁选择性删数据。"
+}

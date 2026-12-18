@@ -94,6 +94,102 @@ def discover_test_trajs(pattern):
     return out
 
 
+# ---------------- 数据有效性 (C2 最终攻关 Phase 0.3) ----------------
+def trial_quality(meta, d=None, mask=None, levels=None, duration_tol_s=2.0):
+    """试验数据质量检查 (统一入口, 评价前调用)。
+
+    硬排除 (valid=False): trial_status=incomplete / 执行失败
+    (exited_early / returncode!=0 / stop_error / tokens<=0 / rpc_errors>0 /
+    signed_htp_runs==0) / 动作实际时长<80% 标称 (异常提前退出) /
+    温度缺失>5% / 时间戳非单调。
+    软标注 (flags, 不排除): 初态失配 / cap 未恢复 / 时长偏差 /
+    采样大间隙 / GPU 回退 skin (因果 ZOH) / 无执行记录。
+    历史数据缺少执行记录 (旧 rank_r1/hist23/h1/v2): exploratory_only=True,
+    可继续用于探索性开发但报告必须单独标注 (最终计划 §0.3)。
+    返回 {valid, exploratory_only, flags, execution, act_s_actual}。"""
+    flags = []
+    valid = True
+    status = meta.get("trial_status")
+    if status is not None and status != "ok":
+        valid = False
+        flags.append(f"trial_status={status}")
+    if meta.get("error"):
+        flags.append(f"error={meta['error']}")
+    # 执行摘要: act phase 内嵌 (新采集) 或 meta 顶层。
+    act = next((p for p in meta.get("phases", [])
+                if p["name"].startswith("act_")), None)
+    ex = (act or {}).get("execution") or meta.get("execution")
+    if ex is None:
+        flags.append("no_execution_record")
+    else:
+        if ex.get("stop_error"):
+            valid = False
+            flags.append("stop_error")
+        if ex.get("exited_early"):
+            valid = False
+            flags.append("exited_early")
+        rc = ex.get("returncode")
+        if rc is not None and rc != 0:
+            valid = False
+            flags.append(f"returncode={rc}")
+        tok = ex.get("completed_decode_tokens")
+        if tok is not None and tok <= 0:
+            valid = False
+            flags.append("zero_tokens")
+        if ex.get("rpc_errors", 0) > 0:
+            valid = False
+            flags.append(f"rpc_errors={ex['rpc_errors']}")
+        if ex.get("signed_htp_runs", 1) == 0:
+            valid = False
+            flags.append("no_signed_htp_runs")
+    # 动作实际持续时间 vs 标称。
+    act_s_actual = None
+    nominal = (meta.get("params") or {}).get("act_s")
+    if act is not None:
+        act_s_actual = float(act["end"] - act["start"])
+        if nominal:
+            if act_s_actual < 0.8 * float(nominal):
+                valid = False
+                flags.append("early_termination")
+            elif abs(act_s_actual - float(nominal)) > duration_tol_s:
+                flags.append("duration_mismatch")
+    # 初态匹配 / cap 恢复 (hist/rank 采集记录)。
+    if meta.get("start_mismatch"):
+        flags.append("init_temp_mismatch")
+    tgt = meta.get("t_start_target_C")
+    a0 = meta.get("act_start_temp_C")
+    if tgt is not None and a0 is not None and abs(a0 - tgt) > 0.25 \
+            and "init_temp_mismatch" not in flags:
+        flags.append("init_temp_mismatch")
+    if meta.get("cap_recovery_ok") is False:
+        flags.append("cap_not_recovered")
+    cap0 = meta.get("act_start_cap")
+    if levels is not None and cap0 is not None:
+        lv = [r["cap_pct"] for r in levels]
+        if min(abs(cap0 - v) for v in lv) > 0.5:
+            flags.append("init_cap_ood")
+    # 温度缺失 / 时间戳异常 / GPU 回退 (因果 ZOH 口径)。
+    if d is not None and mask is not None:
+        q = np.asarray(d["quiet"])[mask]
+        if np.mean(~np.isfinite(q)) > 0.05:
+            valid = False
+            flags.append("temp_missing_gt5pct")
+        t = np.asarray(d["uptime"])[mask]
+        dt = np.diff(t)
+        if len(dt) and np.any(dt <= 0):
+            valid = False
+            flags.append("timestamp_non_monotonic")
+        if len(dt) and float(np.max(dt)) > 3.0:
+            flags.append("sampling_gap_gt3s")
+        has_g = "gpuss" in d and np.all(np.isfinite(d["gpuss"][mask]))
+        if not has_g:
+            flags.append("gpu_fallback_skin")
+    return {"valid": valid,
+            "exploratory_only": ex is None,
+            "flags": flags, "execution": ex,
+            "act_s_actual": act_s_actual}
+
+
 # ---------------- 事件级指标 ----------------
 def detect_events(idx_path, t):
     down, up = [], []
@@ -214,10 +310,17 @@ def eval_model_a(name, cap_model, model_levels, sensor_T, meas_cap, t, levels):
 # ---------------- 口径 b: RC 预测温度完整管线 (已知动作序列重放) ----------------
 def phase_gear(p, meta):
     """phase → 挡位 (sleep_ms 口径, -1=暂停): 加热/on 段按负载类型,
-    off/cool 段一律暂停 (NPU 0W)。"""
+    off/cool 段一律暂停 (NPU 0W)。phase 显式 gear 字段优先 (T5 多挡位
+    切换序列逐段标注, h2 实验 A)。"""
     name = p["name"]
     kind = meta.get("kind", "npu_max")
-    if name.startswith("off_") or name in ("cool", "pre_cool"):
+    if "gear" in p:
+        return int(p["gear"])
+    # 注意: settle/obs/cap_wait/stabilize 等停载段旧口径按 MAX 入热
+    # (历史特征近似, M3 残差模型在此口径下拟合并自洽补偿); 改为 -1
+    # 须全链重拟合重验收, 冻结阶段不改 (h2 同口径采集保持一致)。
+    # observe 仅新 cpu_paced kind 使用 (无 legacy 拟合依赖)。
+    if name.startswith("off_") or name in ("cool", "pre_cool", "observe"):
         return -1
     if kind == "paced":
         return int(meta.get("params", {}).get("sleep_ms", 0))
@@ -255,10 +358,15 @@ def fg_timeline_in_window(meta, t0, horizon, base_pc, load_pc):
     网格语义与 estimate_sequence 动作 timeline 一致: tl[k] = [k,k+1) 功率。"""
     L = int(round(horizon)) + 1
     tl = np.full(L, float(base_pc))
-    if meta.get("kind") != "cpu_load" or load_pc is None:
+    if load_pc is None:
         return tl
+    # fg_load 显式标记 (h2 实验 C cpu_paced: act+observe 段前台负载);
+    # 旧 cpu_load 轨迹仅 heat 段生效 (向后兼容)。
+    kind = meta.get("kind")
     for p in meta.get("phases", []):
-        if p["name"] != "heat":
+        active = (p.get("fg_load") if kind == "cpu_paced"
+                  else (kind == "cpu_load" and p["name"] == "heat"))
+        if not active:
             continue
         s = max(p["start"], t0) - t0
         e = min(p["end"], t0 + horizon) - t0
@@ -478,8 +586,17 @@ def eval_ranking_trials(predictor, sch, rank_trajs, gear_w, pc=1.0, pg=0.5,
                 -(mar if mar is not None else float("inf")))
 
     trials = []
+    quality_excluded = []
+    n_exploratory = 0
     for csv_path, ph_path in rank_trajs:
         d, mask, meta = load_traj(csv_path, ph_path)
+        # Phase 0.3 数据有效性: 硬排除无效试验, 无执行记录标探索性。
+        q = trial_quality(meta, d, mask, predictor.levels)
+        if not q["valid"]:
+            quality_excluded.append({"name": meta.get("name"),
+                                     "flags": q["flags"]})
+            continue
+        n_exploratory += int(q["exploratory_only"])
         act = next((p for p in meta["phases"]
                     if p["name"].startswith("act_")), None)
         if act is None:
@@ -505,6 +622,8 @@ def eval_ranking_trials(predictor, sch, rank_trajs, gear_w, pc=1.0, pg=0.5,
                        "t0_C": round(state[2], 3),
                        "cap0": float(mc_lvl[i0]), "drop_pp": drop,
                        "act_s": round(act_s, 2),
+                       "quality_flags": q["flags"],
+                       "exploratory_only": q["exploratory_only"],
                        "state": [round(state[0], 3), round(state[1], 3),
                                  round(state[2], 3)],
                        "debt_s": round(m["incremental_debt"], 4),
@@ -540,6 +659,11 @@ def eval_ranking_trials(predictor, sch, rank_trajs, gear_w, pc=1.0, pg=0.5,
     out = {"n_trials": len(trials), "n_pairs": n, "match_tol_C": match_tol_C,
            "n_pred_ties": n_tie,
            "tie_abstain_rate": round(n_tie / n, 4) if n else 0.0,
+           "data_quality": {
+               "n_excluded": len(quality_excluded),
+               "excluded": quality_excluded,
+               "n_exploratory_only": n_exploratory,
+               "note": "无执行记录的历史试验仅供探索性开发 (Phase 0.3)"},
            "trials": trials, "pairs": pairs}
     if n:
         out["action_ranking_accuracy"] = round(correct / n, 4)
@@ -635,6 +759,7 @@ def eval_ranking_trials(predictor, sch, rank_trajs, gear_w, pc=1.0, pg=0.5,
                         "ref_state": [round(v, 3) for v in ref_state],
                         "ref_act_s": round(ref_act_s, 2),
                         "init_match_err_C": round(match_err, 3),
+                        "pause_measured": -1 in cand_meas,
                         "p_throttle": {str(g): pmap[g] for g in cands},
                         "incremental_risk": {str(g): round(pmap[g] - pmap[-1], 4)
                                              for g in cands},
