@@ -1,0 +1,97 @@
+{
+ "artifact": "C3 frozen bundle (计划 v2 §5 第三步, 预试后冻结)",
+ "frozen_at": "2026-12-19 11:39:23",
+ "parent_c2": "2a81358 (C2 B 级结项, 见 C2_closeout.md)",
+ "core_commit": "51d5c11b42509cbcc2ce18a3a92c0fc44425ae73",
+ "versions": {
+  "python": "3.14.10",
+  "numpy": "2.5.5"
+ },
+ "policy": {
+  "control_period_s": 4.0,
+  "horizon_s": 30,
+  "online_gears": [
+   5,
+   10,
+   20,
+   40,
+   80
+  ],
+  "quiet_pause_C": 41.5,
+  "cap_entry_C": 41.11,
+  "init_cap_pct": 58.72,
+  "arms": [
+   "fg_only",
+   "fixed10",
+   "fixed20",
+   "current",
+   "m3",
+   "headroom"
+  ],
+  "fast_loop": false
+ },
+ "protocol": {
+  "sha256": "512a1a2dd8fe1743bf6d7eedb68d8a653a7a2b7de337691c3d125f243e538e0d",
+  "n_blocks": 20,
+  "n_pilot_rounds": 12,
+  "n_formal_rounds": 108
+ },
+ "demand": {
+  "present": true,
+  "sha256": "3c21e7f5807121bda947c76e1ea007e0a5a30325ad581585708b27ae92c93595",
+  "data_hash_sha256": "cc2f1c92e4e5082bfbec524fefbfd14c42600f110c23fbb1710a098887e6178b",
+  "usable_gears": [
+   10
+  ],
+  "premise_met": true,
+  "B_prediction_pp": 6.976,
+  "pass": true
+ },
+ "code_sha256": {
+  "c3_policy.py": "b5a4d0ad6d29c0ecba6ed14842bdcadd249f2921a1b1b9da22aeb84e99b157ac",
+  "c3_state.py": "32140a527a53cf16b2119d5c2b3ac0ffd939cf88ee5bb16b0a47209966bebd47",
+  "run_c3.py": "dcc0a7ffa397609aca8b29f5d56b746bee0b1951548b0e992752a4d03043e5c1",
+  "eval_c3.py": "83990af370331b86251c5bc1622ab4f81878842f663c06830861016cf1f24585",
+  "c3_calibrate_fg.py": "0f3dc837c952680fad79b0444e6fabd767c5f4d5e800a89a66aae6e0d46f24fe",
+  "eval_c3_calibration.py": "917a605a3debd318824e4058f3be3e4debc818c7ec09c6eba71c1f319b79d0ca",
+  "c3_transition.py": "a9008e6c6fcdf02fcf122b35b1543ae1ba2593896b0342fb134f9a186b7fa6dd",
+  "c3_eval_transition.py": "92f5c762bfdee6213ab725f4e4937f6001e2cacab01bf0021581697e518dc8aa",
+  "c3_demand_table.py": "91bb6da34db4aeab97594687fdf375202a3b12d1612cdd7143bea2d1249cb1d3",
+  "gen_c3_protocol.py": "de86ee11ec36ee0c3da86c3933b62464e7395f6cb05fab27e78abc5e99a13fea",
+  "test_c3_policy.py": "94cadb9ffc8545cef767cff55d3984b52452e90021d30996c22f16fd475d09e7",
+  "freeze_c3.py": "f4d6060bd0209d53e02ebed6ce5c53aa4d20b2ccd4ec2eeed4c2554092910d92",
+  "sampler.sh": "a57f384a819785742a9b4024bb31172f3998075d036e3e7a16f70f3e85a3c96b",
+  "c3_fg_probe.sh": "03658d5206b806477af39f60ad9f8ec653174444f454999efd2517095d4c0a30",
+  "c3_fg_script.sh": "908d0949903aabffa04b4531c0c688741f55934cba684cf305953951fba92b74"
+ },
+ "params_sha256": {
+  "perf_headroom_params.json": "fc34bcabdb8a7ad8f25361f6171da6e6d8acd0bb13fe21935c75868d18e09359",
+  "perf_residual_params.json": "dddbe9aa3f9f13e81d358d2c3f667eae46b0d48bab508ba99d03c40169d34c96",
+  "perf_risk_params.json": "dd87822273bd3978c7f65193071b0d558abae48e265a6e7718551cfb3a96b90f",
+  "dual_params.json": "8f0e048b80830e262aaeaa675e88b4a309afcfbe40ce0b6821145fbcd0d6242a",
+  "pace_v3_gears_npu_gears.json": "0fa25f067265127feadc57227f8c28d4e4d6ea22a0c57018110ef06809373679",
+  "efficiency_sweep_214243.json": "8a64cf4d641002f6b282ca1f9848e2cbe1b8f796d78e516356a053d11711d150"
+ },
+ "freeze_verification": {
+  "tests": {
+   "test_c3_policy": {
+    "pass": true,
+    "returncode": 0,
+    "tail": "[test_c3_policy] 全部 PASS (合成测试, 不代表手机实测)"
+   }
+  },
+  "latency": {
+   "n_calls": 50,
+   "p50_ms": 6.4,
+   "p95_ms": 8.61,
+   "max_ms": 9.11,
+   "pass": true
+  },
+  "fastloop_guard": {
+   "pass": true,
+   "detail": "run_c3 PacedQnn fast_loop=False 且无快环入口"
+  }
+ },
+ "eval_seed": 20261218,
+ "note": "正式 108 轮须使用本清单同一代码/参数/需求表/协议; 任何变更须重新冻结并重跑预试。"
+}

@@ -1,0 +1,1076 @@
+{
+  "version": "v2",
+  "date": "2026-12-18",
+  "parent_commit": "2a81358",
+  "v1_status": "作废",
+  "seed": 20261218,
+  "arms": [
+    "fg_only",
+    "fixed10",
+    "fixed20",
+    "current",
+    "m3",
+    "headroom"
+  ],
+  "scenes": [
+    "read",
+    "burst",
+    "cpu_ui"
+  ],
+  "init_temps_C": [
+    40.0,
+    40.6
+  ],
+  "repeats": 3,
+  "control_period_s": 4.0,
+  "horizon_s": 30,
+  "recovery_observe_s": 30,
+  "init_cap_pct": 58.72,
+  "guards": {
+    "quiet_pause_C": 41.5,
+    "cap_entry_C": 41.11,
+    "quiet_window_C": [
+      33.0,
+      48.0
+    ]
+  },
+  "tps_prior": {
+    "5": 35.85,
+    "10": 31.87,
+    "20": 23.9,
+    "40": 15.93,
+    "80": 7.97
+  },
+  "scene_scripts": {
+    "read": {
+      "period_s": 60,
+      "swipes": [
+        {
+          "t": 8,
+          "dur_ms": 300
+        },
+        {
+          "t": 28,
+          "dur_ms": 300
+        },
+        {
+          "t": 48,
+          "dur_ms": 300
+        }
+      ],
+      "cpu_load": []
+    },
+    "burst": {
+      "period_s": 60,
+      "swipe_windows": [
+        [
+          5,
+          15
+        ],
+        [
+          25,
+          35
+        ],
+        [
+          45,
+          55
+        ]
+      ],
+      "swipe_interval_s": 1,
+      "dur_ms": 300,
+      "cpu_load": []
+    },
+    "cpu_ui": {
+      "period_s": 60,
+      "swipe_windows": [
+        [
+          5,
+          15
+        ],
+        [
+          25,
+          35
+        ],
+        [
+          45,
+          55
+        ]
+      ],
+      "swipe_interval_s": 1,
+      "dur_ms": 300,
+      "cpu_load": [
+        [
+          10,
+          25
+        ],
+        [
+          40,
+          55
+        ]
+      ],
+      "cpu_load_cores": "4-7"
+    }
+  },
+  "pilot": {
+    "blocks": 2,
+    "rounds": 12,
+    "duration_s": 120,
+    "note": "仅检查测量/控制/保护/耗时, 不进入主结果"
+  },
+  "formal": {
+    "scenes": 3,
+    "temps": 2,
+    "repeats": 3,
+    "arms": 6,
+    "blocks": 18,
+    "rounds": 108,
+    "duration_s": 180
+  },
+  "balance_checks": {
+    "latin_columns": true,
+    "latin_rows": true,
+    "directed_adjacent_pairs_balanced": true,
+    "n_directed_pairs": 30,
+    "expected_pairs": 30,
+    "all_pass": true
+  },
+  "design_indices": [
+    [
+      0,
+      1,
+      5,
+      2,
+      4,
+      3
+    ],
+    [
+      1,
+      2,
+      0,
+      3,
+      5,
+      4
+    ],
+    [
+      2,
+      3,
+      1,
+      4,
+      0,
+      5
+    ],
+    [
+      3,
+      4,
+      2,
+      5,
+      1,
+      0
+    ],
+    [
+      4,
+      5,
+      3,
+      0,
+      2,
+      1
+    ],
+    [
+      5,
+      0,
+      4,
+      1,
+      3,
+      2
+    ]
+  ],
+  "blocks": [
+    {
+      "block_id": "pilot_0",
+      "kind": "pilot",
+      "scene": "read",
+      "init_temp_C": 40.0,
+      "repeat": 0,
+      "phase_offset_s": 0,
+      "duration_s": 120,
+      "order": [
+        "fg_only",
+        "fixed10",
+        "headroom",
+        "fixed20",
+        "m3",
+        "current"
+      ],
+      "rounds": [
+        {
+          "arm": "fg_only",
+          "duration_s": 120
+        },
+        {
+          "arm": "fixed10",
+          "duration_s": 120
+        },
+        {
+          "arm": "headroom",
+          "duration_s": 120
+        },
+        {
+          "arm": "fixed20",
+          "duration_s": 120
+        },
+        {
+          "arm": "m3",
+          "duration_s": 120
+        },
+        {
+          "arm": "current",
+          "duration_s": 120
+        }
+      ],
+      "enters_main_result": false
+    },
+    {
+      "block_id": "pilot_1",
+      "kind": "pilot",
+      "scene": "burst",
+      "init_temp_C": 40.6,
+      "repeat": 1,
+      "phase_offset_s": 1,
+      "duration_s": 120,
+      "order": [
+        "fixed10",
+        "fixed20",
+        "fg_only",
+        "current",
+        "headroom",
+        "m3"
+      ],
+      "rounds": [
+        {
+          "arm": "fixed10",
+          "duration_s": 120
+        },
+        {
+          "arm": "fixed20",
+          "duration_s": 120
+        },
+        {
+          "arm": "fg_only",
+          "duration_s": 120
+        },
+        {
+          "arm": "current",
+          "duration_s": 120
+        },
+        {
+          "arm": "headroom",
+          "duration_s": 120
+        },
+        {
+          "arm": "m3",
+          "duration_s": 120
+        }
+      ],
+      "enters_main_result": false
+    },
+    {
+      "block_id": "formal_read_00",
+      "kind": "formal",
+      "scene": "read",
+      "init_temp_C": 40.0,
+      "repeat": 0,
+      "phase_offset_s": 0,
+      "duration_s": 180,
+      "order": [
+        "fg_only",
+        "fixed10",
+        "headroom",
+        "fixed20",
+        "m3",
+        "current"
+      ],
+      "rounds": [
+        {
+          "arm": "fg_only",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        },
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed20",
+          "duration_s": 180
+        },
+        {
+          "arm": "m3",
+          "duration_s": 180
+        },
+        {
+          "arm": "current",
+          "duration_s": 180
+        }
+      ],
+      "enters_main_result": true
+    },
+    {
+      "block_id": "formal_read_01",
+      "kind": "formal",
+      "scene": "read",
+      "init_temp_C": 40.6,
+      "repeat": 0,
+      "phase_offset_s": 1,
+      "duration_s": 180,
+      "order": [
+        "fixed10",
+        "fixed20",
+        "fg_only",
+        "current",
+        "headroom",
+        "m3"
+      ],
+      "rounds": [
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed20",
+          "duration_s": 180
+        },
+        {
+          "arm": "fg_only",
+          "duration_s": 180
+        },
+        {
+          "arm": "current",
+          "duration_s": 180
+        },
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        },
+        {
+          "arm": "m3",
+          "duration_s": 180
+        }
+      ],
+      "enters_main_result": true
+    },
+    {
+      "block_id": "formal_read_02",
+      "kind": "formal",
+      "scene": "read",
+      "init_temp_C": 40.0,
+      "repeat": 1,
+      "phase_offset_s": 2,
+      "duration_s": 180,
+      "order": [
+        "fixed20",
+        "current",
+        "fixed10",
+        "m3",
+        "fg_only",
+        "headroom"
+      ],
+      "rounds": [
+        {
+          "arm": "fixed20",
+          "duration_s": 180
+        },
+        {
+          "arm": "current",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        },
+        {
+          "arm": "m3",
+          "duration_s": 180
+        },
+        {
+          "arm": "fg_only",
+          "duration_s": 180
+        },
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        }
+      ],
+      "enters_main_result": true
+    },
+    {
+      "block_id": "formal_read_03",
+      "kind": "formal",
+      "scene": "read",
+      "init_temp_C": 40.6,
+      "repeat": 1,
+      "phase_offset_s": 3,
+      "duration_s": 180,
+      "order": [
+        "current",
+        "m3",
+        "fixed20",
+        "headroom",
+        "fixed10",
+        "fg_only"
+      ],
+      "rounds": [
+        {
+          "arm": "current",
+          "duration_s": 180
+        },
+        {
+          "arm": "m3",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed20",
+          "duration_s": 180
+        },
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        },
+        {
+          "arm": "fg_only",
+          "duration_s": 180
+        }
+      ],
+      "enters_main_result": true
+    },
+    {
+      "block_id": "formal_read_04",
+      "kind": "formal",
+      "scene": "read",
+      "init_temp_C": 40.0,
+      "repeat": 2,
+      "phase_offset_s": 0,
+      "duration_s": 180,
+      "order": [
+        "m3",
+        "headroom",
+        "current",
+        "fg_only",
+        "fixed20",
+        "fixed10"
+      ],
+      "rounds": [
+        {
+          "arm": "m3",
+          "duration_s": 180
+        },
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        },
+        {
+          "arm": "current",
+          "duration_s": 180
+        },
+        {
+          "arm": "fg_only",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed20",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        }
+      ],
+      "enters_main_result": true
+    },
+    {
+      "block_id": "formal_read_05",
+      "kind": "formal",
+      "scene": "read",
+      "init_temp_C": 40.6,
+      "repeat": 2,
+      "phase_offset_s": 1,
+      "duration_s": 180,
+      "order": [
+        "headroom",
+        "fg_only",
+        "m3",
+        "fixed10",
+        "current",
+        "fixed20"
+      ],
+      "rounds": [
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        },
+        {
+          "arm": "fg_only",
+          "duration_s": 180
+        },
+        {
+          "arm": "m3",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        },
+        {
+          "arm": "current",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed20",
+          "duration_s": 180
+        }
+      ],
+      "enters_main_result": true
+    },
+    {
+      "block_id": "formal_burst_06",
+      "kind": "formal",
+      "scene": "burst",
+      "init_temp_C": 40.0,
+      "repeat": 0,
+      "phase_offset_s": 2,
+      "duration_s": 180,
+      "order": [
+        "fg_only",
+        "fixed10",
+        "headroom",
+        "fixed20",
+        "m3",
+        "current"
+      ],
+      "rounds": [
+        {
+          "arm": "fg_only",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        },
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed20",
+          "duration_s": 180
+        },
+        {
+          "arm": "m3",
+          "duration_s": 180
+        },
+        {
+          "arm": "current",
+          "duration_s": 180
+        }
+      ],
+      "enters_main_result": true
+    },
+    {
+      "block_id": "formal_burst_07",
+      "kind": "formal",
+      "scene": "burst",
+      "init_temp_C": 40.6,
+      "repeat": 0,
+      "phase_offset_s": 3,
+      "duration_s": 180,
+      "order": [
+        "fixed10",
+        "fixed20",
+        "fg_only",
+        "current",
+        "headroom",
+        "m3"
+      ],
+      "rounds": [
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed20",
+          "duration_s": 180
+        },
+        {
+          "arm": "fg_only",
+          "duration_s": 180
+        },
+        {
+          "arm": "current",
+          "duration_s": 180
+        },
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        },
+        {
+          "arm": "m3",
+          "duration_s": 180
+        }
+      ],
+      "enters_main_result": true
+    },
+    {
+      "block_id": "formal_burst_08",
+      "kind": "formal",
+      "scene": "burst",
+      "init_temp_C": 40.0,
+      "repeat": 1,
+      "phase_offset_s": 0,
+      "duration_s": 180,
+      "order": [
+        "fixed20",
+        "current",
+        "fixed10",
+        "m3",
+        "fg_only",
+        "headroom"
+      ],
+      "rounds": [
+        {
+          "arm": "fixed20",
+          "duration_s": 180
+        },
+        {
+          "arm": "current",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        },
+        {
+          "arm": "m3",
+          "duration_s": 180
+        },
+        {
+          "arm": "fg_only",
+          "duration_s": 180
+        },
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        }
+      ],
+      "enters_main_result": true
+    },
+    {
+      "block_id": "formal_burst_09",
+      "kind": "formal",
+      "scene": "burst",
+      "init_temp_C": 40.6,
+      "repeat": 1,
+      "phase_offset_s": 1,
+      "duration_s": 180,
+      "order": [
+        "current",
+        "m3",
+        "fixed20",
+        "headroom",
+        "fixed10",
+        "fg_only"
+      ],
+      "rounds": [
+        {
+          "arm": "current",
+          "duration_s": 180
+        },
+        {
+          "arm": "m3",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed20",
+          "duration_s": 180
+        },
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        },
+        {
+          "arm": "fg_only",
+          "duration_s": 180
+        }
+      ],
+      "enters_main_result": true
+    },
+    {
+      "block_id": "formal_burst_10",
+      "kind": "formal",
+      "scene": "burst",
+      "init_temp_C": 40.0,
+      "repeat": 2,
+      "phase_offset_s": 2,
+      "duration_s": 180,
+      "order": [
+        "m3",
+        "headroom",
+        "current",
+        "fg_only",
+        "fixed20",
+        "fixed10"
+      ],
+      "rounds": [
+        {
+          "arm": "m3",
+          "duration_s": 180
+        },
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        },
+        {
+          "arm": "current",
+          "duration_s": 180
+        },
+        {
+          "arm": "fg_only",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed20",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        }
+      ],
+      "enters_main_result": true
+    },
+    {
+      "block_id": "formal_burst_11",
+      "kind": "formal",
+      "scene": "burst",
+      "init_temp_C": 40.6,
+      "repeat": 2,
+      "phase_offset_s": 3,
+      "duration_s": 180,
+      "order": [
+        "headroom",
+        "fg_only",
+        "m3",
+        "fixed10",
+        "current",
+        "fixed20"
+      ],
+      "rounds": [
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        },
+        {
+          "arm": "fg_only",
+          "duration_s": 180
+        },
+        {
+          "arm": "m3",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        },
+        {
+          "arm": "current",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed20",
+          "duration_s": 180
+        }
+      ],
+      "enters_main_result": true
+    },
+    {
+      "block_id": "formal_cpu_ui_12",
+      "kind": "formal",
+      "scene": "cpu_ui",
+      "init_temp_C": 40.0,
+      "repeat": 0,
+      "phase_offset_s": 0,
+      "duration_s": 180,
+      "order": [
+        "fg_only",
+        "fixed10",
+        "headroom",
+        "fixed20",
+        "m3",
+        "current"
+      ],
+      "rounds": [
+        {
+          "arm": "fg_only",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        },
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed20",
+          "duration_s": 180
+        },
+        {
+          "arm": "m3",
+          "duration_s": 180
+        },
+        {
+          "arm": "current",
+          "duration_s": 180
+        }
+      ],
+      "enters_main_result": true
+    },
+    {
+      "block_id": "formal_cpu_ui_13",
+      "kind": "formal",
+      "scene": "cpu_ui",
+      "init_temp_C": 40.6,
+      "repeat": 0,
+      "phase_offset_s": 1,
+      "duration_s": 180,
+      "order": [
+        "fixed10",
+        "fixed20",
+        "fg_only",
+        "current",
+        "headroom",
+        "m3"
+      ],
+      "rounds": [
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed20",
+          "duration_s": 180
+        },
+        {
+          "arm": "fg_only",
+          "duration_s": 180
+        },
+        {
+          "arm": "current",
+          "duration_s": 180
+        },
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        },
+        {
+          "arm": "m3",
+          "duration_s": 180
+        }
+      ],
+      "enters_main_result": true
+    },
+    {
+      "block_id": "formal_cpu_ui_14",
+      "kind": "formal",
+      "scene": "cpu_ui",
+      "init_temp_C": 40.0,
+      "repeat": 1,
+      "phase_offset_s": 2,
+      "duration_s": 180,
+      "order": [
+        "fixed20",
+        "current",
+        "fixed10",
+        "m3",
+        "fg_only",
+        "headroom"
+      ],
+      "rounds": [
+        {
+          "arm": "fixed20",
+          "duration_s": 180
+        },
+        {
+          "arm": "current",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        },
+        {
+          "arm": "m3",
+          "duration_s": 180
+        },
+        {
+          "arm": "fg_only",
+          "duration_s": 180
+        },
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        }
+      ],
+      "enters_main_result": true
+    },
+    {
+      "block_id": "formal_cpu_ui_15",
+      "kind": "formal",
+      "scene": "cpu_ui",
+      "init_temp_C": 40.6,
+      "repeat": 1,
+      "phase_offset_s": 3,
+      "duration_s": 180,
+      "order": [
+        "current",
+        "m3",
+        "fixed20",
+        "headroom",
+        "fixed10",
+        "fg_only"
+      ],
+      "rounds": [
+        {
+          "arm": "current",
+          "duration_s": 180
+        },
+        {
+          "arm": "m3",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed20",
+          "duration_s": 180
+        },
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        },
+        {
+          "arm": "fg_only",
+          "duration_s": 180
+        }
+      ],
+      "enters_main_result": true
+    },
+    {
+      "block_id": "formal_cpu_ui_16",
+      "kind": "formal",
+      "scene": "cpu_ui",
+      "init_temp_C": 40.0,
+      "repeat": 2,
+      "phase_offset_s": 0,
+      "duration_s": 180,
+      "order": [
+        "m3",
+        "headroom",
+        "current",
+        "fg_only",
+        "fixed20",
+        "fixed10"
+      ],
+      "rounds": [
+        {
+          "arm": "m3",
+          "duration_s": 180
+        },
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        },
+        {
+          "arm": "current",
+          "duration_s": 180
+        },
+        {
+          "arm": "fg_only",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed20",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        }
+      ],
+      "enters_main_result": true
+    },
+    {
+      "block_id": "formal_cpu_ui_17",
+      "kind": "formal",
+      "scene": "cpu_ui",
+      "init_temp_C": 40.6,
+      "repeat": 2,
+      "phase_offset_s": 1,
+      "duration_s": 180,
+      "order": [
+        "headroom",
+        "fg_only",
+        "m3",
+        "fixed10",
+        "current",
+        "fixed20"
+      ],
+      "rounds": [
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        },
+        {
+          "arm": "fg_only",
+          "duration_s": 180
+        },
+        {
+          "arm": "m3",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        },
+        {
+          "arm": "current",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed20",
+          "duration_s": 180
+        }
+      ],
+      "enters_main_result": true
+    }
+  ],
+  "notes": [
+    "每轮结束后台停载, 前台静态 30 s 记录恢复, 观察期不算吞吐分母。",
+    "组内实际起始 quiet 极差目标 <=0.15°C; 起始 CPU7=58.72%。",
+    "前台脚本起始相位按区组平移 0/1/2/3 s, 组内各臂相同。",
+    "主试仅检查数据完整性和安全, 不看策略胜负决定是否提前结束。",
+    "固定挡是请求值, 所有臂共用独立热保护和故障停载。"
+  ]
+}

@@ -21,11 +21,13 @@ class Collector:
         self._phase_start = None
         self._phase_name = None
 
-    def start(self, interval=1):
+    def start(self, interval=1, battery=False, battery_every=2):
+        if battery_every not in (1, 2):
+            raise ValueError("电池轮询只支持每行或每两行")
         sh(f"rm -f {RUNFLAG}")
         self._proc = subprocess.Popen(
             [ADB, "-s", SERIAL,
-             "shell", f"sh {REMOTE_DIR}/sampler.sh {self.remote_csv} {interval}"],
+             "shell", f"sh {REMOTE_DIR}/sampler.sh {self.remote_csv} {interval} {int(battery)} {battery_every}"],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         # 等待首行数据落盘 (sampler 启动需遍历 thermal_zone 匹配, 设备慢时可达 20s+)
         for _ in range(80):

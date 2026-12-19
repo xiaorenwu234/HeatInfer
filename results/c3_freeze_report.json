@@ -1,0 +1,33 @@
+{
+ "tests": {
+  "test_c3_policy": {
+   "pass": true,
+   "returncode": 0,
+   "tail": "[test_c3_policy] 全部 PASS (合成测试, 不代表手机实测)"
+  }
+ },
+ "latency": {
+  "n_calls": 50,
+  "p50_ms": 6.4,
+  "p95_ms": 8.61,
+  "max_ms": 9.11,
+  "pass": true
+ },
+ "fastloop_guard": {
+  "pass": true,
+  "detail": "run_c3 PacedQnn fast_loop=False 且无快环入口"
+ },
+ "demand": {
+  "present": true,
+  "sha256": "3c21e7f5807121bda947c76e1ea007e0a5a30325ad581585708b27ae92c93595",
+  "data_hash_sha256": "cc2f1c92e4e5082bfbec524fefbfd14c42600f110c23fbb1710a098887e6178b",
+  "usable_gears": [
+   10
+  ],
+  "premise_met": true,
+  "B_prediction_pp": 6.976,
+  "pass": true
+ },
+ "all_pass": true,
+ "pending_demand_ok": false
+}
