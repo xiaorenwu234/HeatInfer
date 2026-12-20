@@ -1,0 +1,702 @@
+{
+  "version": "v2-refined",
+  "date": "2026-12-18",
+  "foreground": {
+    "package": "com.taobao.idlefish",
+    "activity": "com.taobao.idlefish/.maincontainer.activity.MainActivity",
+    "refresh_hz": 120.0,
+    "phase_rule": "read=静读+偶发滑动; cpu_ui=burst滑动+4-7核CPU负载; trans=静读settling后单次首滑(§2.2.4)"
+  },
+  "cap_levels": [
+    100.0,
+    98.26,
+    69.77,
+    63.95,
+    58.72,
+    51.74,
+    44.77
+  ],
+  "cap_entry_static": {
+    "58.72": 38.14,
+    "51.74": 41.11,
+    "44.77": 46.07
+  },
+  "thresholds": {
+    "extra_jank_max_pp": 1.0,
+    "completion_min": 0.99,
+    "min_runs": 3,
+    "min_cap_coverage": 0.2
+  },
+  "B_prediction_pp": 6.976,
+  "B_prediction_n_rows": 6770,
+  "B_prediction_low_pp": 6.976,
+  "B_prediction_decision_max_pp": 6.976,
+  "B_prediction_decision_n_windows": 1434,
+  "B_prediction_low_note": "机械逐行口径 (审计): 仅实测 cap≤51.75 行的最大乐观误差; 含进入边界单拍伪差, 不直接作 B。",
+  "B_prediction_note": "C2 冻结迟滞状态机回放独立标定 quiet 轨迹 (首点实测 cap re-sync) 的 max(预测−实测,0); C2 同口径 (§2.2.4), 非静态进入表。",
+  "demand_per_gear": {
+    "5": {
+      "R": 51.74,
+      "B": null,
+      "B_low": null,
+      "F": null,
+      "verified": false,
+      "R_read": [
+        51.74,
+        51.74
+      ],
+      "R_cpu_ui": [
+        51.74,
+        51.74
+      ],
+      "B_transition_raw": 6.98,
+      "B_low_transition_raw": null,
+      "B_transition_refined": null,
+      "B_prediction_harmful": 0.0,
+      "B_low_prediction_harmful": 0.0,
+      "n_harmful_windows": 0,
+      "n_harmful_low_windows": 0,
+      "low_transition_verified": false,
+      "transition_disabled": true,
+      "n_cal_runs": 4
+    },
+    "10": {
+      "R": 51.74,
+      "B": 0.0,
+      "B_low": 0.0,
+      "F": 51.74,
+      "verified": true,
+      "R_read": [
+        51.74,
+        51.74
+      ],
+      "R_cpu_ui": [
+        51.74,
+        51.74
+      ],
+      "B_transition_raw": 6.98,
+      "B_low_transition_raw": 0.0,
+      "B_transition_refined": 0.0,
+      "B_prediction_harmful": 0.0,
+      "B_low_prediction_harmful": 0.0,
+      "n_harmful_windows": 0,
+      "n_harmful_low_windows": 0,
+      "low_transition_verified": true,
+      "transition_disabled": false,
+      "n_cal_runs": 4
+    },
+    "20": {
+      "R": 51.74,
+      "B": null,
+      "B_low": null,
+      "F": null,
+      "verified": false,
+      "R_read": [
+        51.74,
+        51.74
+      ],
+      "R_cpu_ui": [
+        51.74,
+        51.74
+      ],
+      "B_transition_raw": 6.98,
+      "B_low_transition_raw": null,
+      "B_transition_refined": null,
+      "B_prediction_harmful": 0.0,
+      "B_low_prediction_harmful": 0.0,
+      "n_harmful_windows": 0,
+      "n_harmful_low_windows": 0,
+      "low_transition_verified": false,
+      "transition_disabled": true,
+      "n_cal_runs": 4
+    },
+    "40": {
+      "R": 58.72,
+      "B": null,
+      "B_low": null,
+      "F": null,
+      "verified": false,
+      "R_read": [
+        58.72,
+        51.74
+      ],
+      "R_cpu_ui": [
+        51.74,
+        51.74
+      ],
+      "B_transition_raw": 6.98,
+      "B_low_transition_raw": null,
+      "B_transition_refined": null,
+      "B_prediction_harmful": 6.976,
+      "B_low_prediction_harmful": 6.976,
+      "n_harmful_windows": 1117,
+      "n_harmful_low_windows": 1110,
+      "low_transition_verified": false,
+      "transition_disabled": true,
+      "n_cal_runs": 4
+    },
+    "80": {
+      "R": 58.72,
+      "B": null,
+      "B_low": null,
+      "F": null,
+      "verified": false,
+      "R_read": [
+        58.72,
+        51.74
+      ],
+      "R_cpu_ui": [
+        51.74,
+        51.74
+      ],
+      "B_transition_raw": 0.0,
+      "B_low_transition_raw": null,
+      "B_transition_refined": null,
+      "B_prediction_harmful": 6.976,
+      "B_low_prediction_harmful": 6.976,
+      "n_harmful_windows": 1117,
+      "n_harmful_low_windows": 1110,
+      "low_transition_verified": false,
+      "transition_disabled": true,
+      "n_cal_runs": 4
+    }
+  },
+  "R_detail": {
+    "read|g20|40.0": {
+      "passing": true,
+      "cap_frac_mean": {
+        "58.72": 0.752,
+        "51.74": 0.248
+      },
+      "covered_levels": [
+        51.74,
+        58.72
+      ],
+      "R": 51.74,
+      "extra_jank_pp": -0.1,
+      "n_runs": 3,
+      "completion_mean": 1.0
+    },
+    "cpu_ui|g20|40.0": {
+      "passing": true,
+      "cap_frac_mean": {
+        "51.74": 1.0
+      },
+      "covered_levels": [
+        51.74
+      ],
+      "R": 51.74,
+      "extra_jank_pp": -0.409,
+      "n_runs": 3,
+      "completion_mean": 1.0
+    },
+    "read|g10|40.0": {
+      "passing": true,
+      "cap_frac_mean": {
+        "58.72": 0.576,
+        "51.74": 0.424
+      },
+      "covered_levels": [
+        51.74,
+        58.72
+      ],
+      "R": 51.74,
+      "extra_jank_pp": -0.209,
+      "n_runs": 3,
+      "completion_mean": 1.0
+    },
+    "cpu_ui|g10|40.0": {
+      "passing": true,
+      "cap_frac_mean": {
+        "51.74": 1.0
+      },
+      "covered_levels": [
+        51.74
+      ],
+      "R": 51.74,
+      "extra_jank_pp": 0.15,
+      "n_runs": 3,
+      "completion_mean": 1.0
+    },
+    "read|g20|40.6": {
+      "passing": true,
+      "cap_frac_mean": {
+        "58.72": 0.384,
+        "51.74": 0.616
+      },
+      "covered_levels": [
+        51.74,
+        58.72
+      ],
+      "R": 51.74,
+      "extra_jank_pp": -0.195,
+      "n_runs": 3,
+      "completion_mean": 1.0
+    },
+    "cpu_ui|g20|40.6": {
+      "passing": true,
+      "cap_frac_mean": {
+        "51.74": 1.0
+      },
+      "covered_levels": [
+        51.74
+      ],
+      "R": 51.74,
+      "extra_jank_pp": 0.005,
+      "n_runs": 3,
+      "completion_mean": 1.0
+    },
+    "read|g10|40.6": {
+      "passing": true,
+      "cap_frac_mean": {
+        "58.72": 0.325,
+        "51.74": 0.675
+      },
+      "covered_levels": [
+        51.74,
+        58.72
+      ],
+      "R": 51.74,
+      "extra_jank_pp": -0.203,
+      "n_runs": 3,
+      "completion_mean": 1.0
+    },
+    "cpu_ui|g10|40.6": {
+      "passing": true,
+      "cap_frac_mean": {
+        "51.74": 1.0
+      },
+      "covered_levels": [
+        51.74
+      ],
+      "R": 51.74,
+      "extra_jank_pp": -0.047,
+      "n_runs": 3,
+      "completion_mean": 1.0
+    },
+    "read|g80|40.0": {
+      "passing": true,
+      "cap_frac_mean": {
+        "58.72": 1.0
+      },
+      "covered_levels": [
+        58.72
+      ],
+      "R": 58.72,
+      "extra_jank_pp": 0.317,
+      "n_runs": 3,
+      "completion_mean": 1.0
+    },
+    "cpu_ui|g80|40.0": {
+      "passing": true,
+      "cap_frac_mean": {
+        "58.72": 0.153,
+        "51.74": 0.847
+      },
+      "covered_levels": [
+        51.74
+      ],
+      "R": 51.74,
+      "extra_jank_pp": 0.174,
+      "n_runs": 3,
+      "completion_mean": 1.0
+    },
+    "read|g40|40.0": {
+      "passing": true,
+      "cap_frac_mean": {
+        "58.72": 0.826,
+        "51.74": 0.174
+      },
+      "covered_levels": [
+        58.72
+      ],
+      "R": 58.72,
+      "extra_jank_pp": 0.325,
+      "n_runs": 3,
+      "completion_mean": 1.0
+    },
+    "cpu_ui|g40|40.0": {
+      "passing": true,
+      "cap_frac_mean": {
+        "51.74": 1.0
+      },
+      "covered_levels": [
+        51.74
+      ],
+      "R": 51.74,
+      "extra_jank_pp": -0.002,
+      "n_runs": 3,
+      "completion_mean": 1.0
+    },
+    "read|g5|40.0": {
+      "passing": true,
+      "cap_frac_mean": {
+        "58.72": 0.509,
+        "51.74": 0.491
+      },
+      "covered_levels": [
+        51.74,
+        58.72
+      ],
+      "R": 51.74,
+      "extra_jank_pp": 0.118,
+      "n_runs": 3,
+      "completion_mean": 1.0
+    },
+    "cpu_ui|g5|40.0": {
+      "passing": true,
+      "cap_frac_mean": {
+        "51.74": 1.0
+      },
+      "covered_levels": [
+        51.74
+      ],
+      "R": 51.74,
+      "extra_jank_pp": 0.336,
+      "n_runs": 3,
+      "completion_mean": 1.0
+    },
+    "read|g80|40.6": {
+      "passing": true,
+      "cap_frac_mean": {
+        "58.72": 0.413,
+        "51.74": 0.587
+      },
+      "covered_levels": [
+        51.74,
+        58.72
+      ],
+      "R": 51.74,
+      "extra_jank_pp": 0.583,
+      "n_runs": 3,
+      "completion_mean": 1.0
+    },
+    "cpu_ui|g80|40.6": {
+      "passing": true,
+      "cap_frac_mean": {
+        "51.74": 1.0
+      },
+      "covered_levels": [
+        51.74
+      ],
+      "R": 51.74,
+      "extra_jank_pp": 0.289,
+      "n_runs": 3,
+      "completion_mean": 1.0
+    },
+    "read|g40|40.6": {
+      "passing": true,
+      "cap_frac_mean": {
+        "58.72": 0.467,
+        "51.74": 0.533
+      },
+      "covered_levels": [
+        51.74,
+        58.72
+      ],
+      "R": 51.74,
+      "extra_jank_pp": 0.611,
+      "n_runs": 3,
+      "completion_mean": 1.0
+    },
+    "cpu_ui|g40|40.6": {
+      "passing": true,
+      "cap_frac_mean": {
+        "51.74": 1.0
+      },
+      "covered_levels": [
+        51.74
+      ],
+      "R": 51.74,
+      "extra_jank_pp": 0.189,
+      "n_runs": 3,
+      "completion_mean": 1.0
+    },
+    "read|g5|40.6": {
+      "passing": true,
+      "cap_frac_mean": {
+        "58.72": 0.33,
+        "51.74": 0.67
+      },
+      "covered_levels": [
+        51.74,
+        58.72
+      ],
+      "R": 51.74,
+      "extra_jank_pp": 0.48,
+      "n_runs": 3,
+      "completion_mean": 1.0
+    },
+    "cpu_ui|g5|40.6": {
+      "passing": true,
+      "cap_frac_mean": {
+        "51.74": 1.0
+      },
+      "covered_levels": [
+        51.74
+      ],
+      "R": 51.74,
+      "extra_jank_pp": 0.472,
+      "n_runs": 3,
+      "completion_mean": 1.0
+    }
+  },
+  "cal_candidate_verdicts": {
+    "fixed20|read|40.0": {
+      "candidate": true,
+      "reasons": []
+    },
+    "fixed20|cpu_ui|40.0": {
+      "candidate": true,
+      "reasons": []
+    },
+    "fixed10|read|40.0": {
+      "candidate": true,
+      "reasons": []
+    },
+    "fixed10|cpu_ui|40.0": {
+      "candidate": true,
+      "reasons": []
+    },
+    "fixed20|read|40.6": {
+      "candidate": true,
+      "reasons": []
+    },
+    "fixed20|cpu_ui|40.6": {
+      "candidate": true,
+      "reasons": []
+    },
+    "fixed10|read|40.6": {
+      "candidate": true,
+      "reasons": []
+    },
+    "fixed10|cpu_ui|40.6": {
+      "candidate": true,
+      "reasons": []
+    },
+    "fixed80|read|40.0": {
+      "candidate": true,
+      "reasons": []
+    },
+    "fixed80|cpu_ui|40.0": {
+      "candidate": true,
+      "reasons": []
+    },
+    "fixed40|read|40.0": {
+      "candidate": true,
+      "reasons": []
+    },
+    "fixed40|cpu_ui|40.0": {
+      "candidate": true,
+      "reasons": []
+    },
+    "fixed5|read|40.0": {
+      "candidate": true,
+      "reasons": []
+    },
+    "fixed5|cpu_ui|40.0": {
+      "candidate": true,
+      "reasons": []
+    },
+    "fixed80|read|40.6": {
+      "candidate": true,
+      "reasons": []
+    },
+    "fixed80|cpu_ui|40.6": {
+      "candidate": true,
+      "reasons": []
+    },
+    "fixed40|read|40.6": {
+      "candidate": true,
+      "reasons": []
+    },
+    "fixed40|cpu_ui|40.6": {
+      "candidate": true,
+      "reasons": []
+    },
+    "fixed5|read|40.6": {
+      "candidate": true,
+      "reasons": []
+    },
+    "fixed5|cpu_ui|40.6": {
+      "candidate": true,
+      "reasons": []
+    }
+  },
+  "transition_verdicts": {
+    "fixed10|p1.0|40.0": {
+      "transition_ok": false,
+      "reasons": [
+        "额外首秒卡顿1.273pp>1.0"
+      ]
+    },
+    "fixed10|p2.0|40.0": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed10|p4.0|40.0": {
+      "transition_ok": false,
+      "reasons": [
+        "额外首秒卡顿1.046pp>1.0"
+      ]
+    },
+    "fixed20|p1.0|40.0": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed20|p2.0|40.0": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed20|p4.0|40.0": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed40|p1.0|40.0": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed40|p2.0|40.0": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed40|p4.0|40.0": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed80|p1.0|40.0": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed80|p2.0|40.0": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed80|p4.0|40.0": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed10|p1.0|40.6": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed10|p2.0|40.6": {
+      "transition_ok": false,
+      "reasons": [
+        "额外首秒卡顿1.734pp>1.0"
+      ]
+    },
+    "fixed10|p4.0|40.6": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed20|p1.0|40.6": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed20|p2.0|40.6": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed20|p4.0|40.6": {
+      "transition_ok": false,
+      "reasons": [
+        "额外首秒卡顿1.607pp>1.0"
+      ]
+    },
+    "fixed40|p1.0|40.6": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed40|p2.0|40.6": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed40|p4.0|40.6": {
+      "transition_ok": false,
+      "reasons": [
+        "额外首秒卡顿1.386pp>1.0"
+      ]
+    },
+    "fixed80|p1.0|40.6": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed80|p2.0|40.6": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed80|p4.0|40.6": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed10|p40.0|40.0": {
+      "transition_ok": false,
+      "reasons": [
+        "额外首秒卡顿1.263pp>1.0"
+      ]
+    },
+    "fixed10|p55.0|40.0": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed10|p40.0|40.6": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed10|p55.0|40.6": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed5|p1.0|40.0": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed5|p2.0|40.0": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed5|p4.0|40.0": {
+      "transition_ok": false,
+      "reasons": [
+        "额外首秒卡顿3.499pp>1.0"
+      ]
+    },
+    "fixed5|p1.0|40.6": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed5|p2.0|40.6": {
+      "transition_ok": true,
+      "reasons": []
+    },
+    "fixed5|p4.0|40.6": {
+      "transition_ok": false,
+      "reasons": [
+        "额外首秒卡顿2.967pp>1.0"
+      ]
+    }
+  },
+  "data_hash_sha256": "cc2f1c92e4e5082bfbec524fefbfd14c42600f110c23fbb1710a098887e6178b",
+  "n_input_files": 185,
+  "invalidation": [
+    "前台包名/版本/页面/刷新率/亮度/方向变更",
+    "C2 cap 档位表或 quiet 进入阈值变更",
+    "设备热保护策略或固件变更导致 cap 行为偏离标定",
+    "超出已验证 cap 范围/表现非单调/覆盖不足的组合禁用",
+    "跨应用推广须另做独立验证 (单应用只支持应用内阶段结论)"
+  ],
+  "premise_2_2_5": "须至少一个'允许降档且转场达标'组合 (R<58.72 且 verified) 才进入主假设验证。",
+  "usable_downclock_gears": [
+    10
+  ],
+  "transition_ok_gears": [
+    5,
+    10,
+    20,
+    40,
+    80
+  ],
+  "premise_met": true,
+  "B_refinement_note": "v2-refined (用户批准 2026-12-18, 对计划首版机械 B 规则的偏离论证): ① 机械逐行最大乐观误差 6.976pp 全部集中在 quiet∈[41.0,41.11] 进入边界 (设备实际进入阈≈41.0x 低于名义 41.11, 模型滞后 1–4s); 在线等价回放 (4s re-sync+30s min_cap, 1434 窗) 最大误差仍 6.976pp, 但最差观测恰落在 actual_min=51.744=R (trans2 低档转场 n=4–6 全 PASS 验证流畅)。② B 改取有害误差口径: 仅预留落在 R 以下的观测误差 (R=51.74 挡为 0, R=58.72 挡为 6.976); 运行包络 quiet≤41.5 暂停 (标定 quiet_max 44.8, pilot 43.55) 远低于 44.77 挡进入阈 46.07, 低于 R 的降档未观测, OOD/支持范围排除兜底。③ 转场预留: 早相位 (p1/p2/p4) 高 cap 失败属 NPU 启动/prefill 竞争 (cap@sw=58.72 包络上限, 升 cap 不可预留), 正式 协议首滑≥启动后 5s (read 8s/burst 5s+偏移 0–3s); 降档转场由 trans2 晚相位低 cap 独立验证。无低档转场 PASS 覆盖的挡 (g5/g20/g40/g80) 按 §2.2.4 缺样禁用; g5/g20 可补 trans 验证后扩展。机械 B=6.976 使 F≈58.72≥包络可达 cap, headroom 结构性≤m3 (pilot1 实证 burst@40.6 两臂均 tps=0), 主假设不可检验, 故批准本细化。"
+}

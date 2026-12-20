@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-20",
+  "phase_gate": "P2 前 (筛选开始前固定)",
+  "rule_source": "最终收尾计划 §2.1.3 + D2 support_range.low_cap_20ms_status (预注册: P1 probe20 质量配对通过可作开放依据)",
+  "evidence_source": "c3_p1_calibration_p1a.json",
+  "evidence": {
+    "read": {
+      "n_valid_pairs": 3,
+      "increment_one_sided_95_ub_pp": 0.1792,
+      "probe20_low_cap_tick_fractions": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pass": true
+    },
+    "burst": {
+      "n_valid_pairs": 3,
+      "increment_one_sided_95_ub_pp": 0.1958,
+      "probe20_low_cap_tick_fractions": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pass": true
+    }
+  },
+  "opened": true,
+  "limitation": "P1 probe20 为低 cap 态持续 20ms 运行 (90s×6 轮, low_frac=1.0), 未含独立高→低转场轮; 开放依预注册规则, 路径 cap 证据 (path_conditional) 与 H>=0 预测门槛仍在线把关。",
+  "matrix_change": {
+    "MIGRATION.low.20": "disabled -> path_conditional"
+  },
+  "threshold_unchanged": true,
+  "table": "c3_demand_table_final.json",
+  "table_sha256": "96fcf8f636e257427ef17842c8f2dda95723cda7285bb5877f3473d50e3df5c0"
+}

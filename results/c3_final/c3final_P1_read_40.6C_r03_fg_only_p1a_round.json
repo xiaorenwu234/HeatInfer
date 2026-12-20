@@ -1,0 +1,215 @@
+{
+  "tag": "c3final_P1_read_40.6C_r03_fg_only_p1a",
+  "arm": "fg_only",
+  "phase": "P1",
+  "scene": "read",
+  "repeat": 3,
+  "init_temp_target": 40.6,
+  "start_quiet": 40.699,
+  "preprocess_exit_uptime": 57667.3,
+  "preprocess_exit_quiet": 41.083,
+  "preprocess_exit_cap": 51.744,
+  "duration_s": 90,
+  "foreground": "com.taobao.idlefish",
+  "refresh_hz": 120.0,
+  "focus": "mCurrentFocus=Window{e345054 u0 com.taobao.idlefish/com.taobao.idlefish.maincontainer.activity.MainActivity type=1 }",
+  "control_start_uptime": 57669.09,
+  "control_end_uptime": 57761.43,
+  "cleanup_wait_s": 0.0,
+  "sampler_csv": "/home/xht/HeatInfer/data/c3final_P1_read_40.6C_r03_fg_only_p1a.csv",
+  "fg_csv": "/home/xht/HeatInfer/data/c3final_P1_read_40.6C_r03_fg_only_p1a_fg.csv",
+  "actions_csv": "/home/xht/HeatInfer/data/c3final_P1_read_40.6C_r03_fg_only_p1a_actions.csv",
+  "phases": [
+    {
+      "name": "condition",
+      "start": 57563.03,
+      "end": 57643.46
+    },
+    {
+      "name": "preprocess",
+      "start": 57654.24,
+      "end": 57668.67
+    },
+    {
+      "name": "control",
+      "start": 57669.23,
+      "end": 57761.53
+    },
+    {
+      "name": "recovery",
+      "start": 57761.65,
+      "end": 57792.41
+    }
+  ],
+  "npu": null,
+  "abort_reason": null,
+  "gear_segments": [
+    {
+      "start": 57669.09,
+      "end": 57669.09,
+      "gear": -1
+    },
+    {
+      "start": 57669.09,
+      "end": 57672.04,
+      "gear": -1
+    },
+    {
+      "start": 57672.04,
+      "end": 57676.84,
+      "gear": -1
+    },
+    {
+      "start": 57676.84,
+      "end": 57680.16,
+      "gear": -1
+    },
+    {
+      "start": 57680.16,
+      "end": 57683.38,
+      "gear": -1
+    },
+    {
+      "start": 57683.38,
+      "end": 57688.08,
+      "gear": -1
+    },
+    {
+      "start": 57688.08,
+      "end": 57691.41,
+      "gear": -1
+    },
+    {
+      "start": 57691.41,
+      "end": 57696.37,
+      "gear": -1
+    },
+    {
+      "start": 57696.37,
+      "end": 57699.68,
+      "gear": -1
+    },
+    {
+      "start": 57699.68,
+      "end": 57704.39,
+      "gear": -1
+    },
+    {
+      "start": 57704.39,
+      "end": 57707.75,
+      "gear": -1
+    },
+    {
+      "start": 57707.75,
+      "end": 57712.61,
+      "gear": -1
+    },
+    {
+      "start": 57712.61,
+      "end": 57715.88,
+      "gear": -1
+    },
+    {
+      "start": 57715.88,
+      "end": 57720.84,
+      "gear": -1
+    },
+    {
+      "start": 57720.84,
+      "end": 57724.06,
+      "gear": -1
+    },
+    {
+      "start": 57724.06,
+      "end": 57727.33,
+      "gear": -1
+    },
+    {
+      "start": 57727.33,
+      "end": 57732.19,
+      "gear": -1
+    },
+    {
+      "start": 57732.19,
+      "end": 57735.4,
+      "gear": -1
+    },
+    {
+      "start": 57735.4,
+      "end": 57740.45,
+      "gear": -1
+    },
+    {
+      "start": 57740.45,
+      "end": 57743.73,
+      "gear": -1
+    },
+    {
+      "start": 57743.73,
+      "end": 57748.61,
+      "gear": -1
+    },
+    {
+      "start": 57748.61,
+      "end": 57751.75,
+      "gear": -1
+    },
+    {
+      "start": 57751.75,
+      "end": 57756.67,
+      "gear": -1
+    },
+    {
+      "start": 57756.67,
+      "end": 57761.31,
+      "gear": -1
+    }
+  ],
+  "publish_journal": [
+    {
+      "seq": 0,
+      "publish_uptime": 57669.09,
+      "request_ms": -1,
+      "kind": "fg_only_stop"
+    }
+  ],
+  "low_cap_tick_fraction": 1.0,
+  "n_low_ticks": 22,
+  "n_ticks": 22,
+  "timing": {
+    "tick_interval_median_s": 4.005
+  },
+  "metrics": {
+    "frames": 6760,
+    "janky": 38,
+    "jank_pct": 0.562,
+    "swipes_completed": 5,
+    "first_swipe_uptime": 57677.2,
+    "first_swipe_offset_s": 7.97,
+    "first_window_s": 2.37,
+    "first_window_n": 2,
+    "first_second_jank_pct": 0.939,
+    "action_timing_err_median_s": 0.13,
+    "action_timing_err_p95_s": 0.148,
+    "cap_pct_min": 51.74,
+    "cap_pct_max": 51.74,
+    "cap_pct_mean": 51.74,
+    "quiet_max_C": 41.786,
+    "quiet_start_C": 41.227,
+    "completed_tokens": 0,
+    "effective_tps": 0.0,
+    "running_seconds": 0.0,
+    "running_tps": null
+  },
+  "decode_integrity": {
+    "completed_tokens": 0,
+    "effective_tps": 0.0,
+    "aligned": false,
+    "degraded": true,
+    "tail_error_tokens_bound": 0,
+    "tail_error_tps_bound": 0.0,
+    "claim_allowed": false,
+    "prefill_excluded_s": null,
+    "reason": "completed_segment_metric_with_tail_bound"
+  }
+}

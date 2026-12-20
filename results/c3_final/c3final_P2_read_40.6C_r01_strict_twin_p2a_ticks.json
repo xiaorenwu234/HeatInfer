@@ -1,0 +1,4437 @@
+[
+  {
+    "t": 65013.42,
+    "tick_uptime": 65015.13,
+    "rel_t": 2.52,
+    "quiet": 40.838,
+    "cap": 58.721,
+    "fg_pc": 0.391,
+    "fg_pg": 0.257,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 40.838,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.7099999999991269,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.3952569169960474,
+      "valid_frames": 253
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.7099999999991269,
+    "history": {
+      "slope30": -0.0047,
+      "pmean30": 0.1834,
+      "heat60": 5.502,
+      "z60": 0.0071,
+      "t_since_stop": 61.0
+    },
+    "state": [
+      52.2,
+      46.5,
+      40.851
+    ],
+    "power_elapsed_s": 2.52,
+    "rls_theta2_before": 5.9159,
+    "request_ms": 10,
+    "reason": "accelerate_direct",
+    "feasible": [
+      10,
+      20,
+      40,
+      80
+    ],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 58.720930232558146,
+        "H": -0.0009302325581472815,
+        "min_cap": 58.72,
+        "feasible": true,
+        "reason": "ok"
+      },
+      "20": {
+        "F": 58.720930232558146,
+        "H": -0.0009302325581472815,
+        "min_cap": 58.72,
+        "feasible": true,
+        "reason": "ok"
+      },
+      "40": {
+        "F": 58.720930232558146,
+        "H": -0.0009302325581472815,
+        "min_cap": 58.72,
+        "feasible": true,
+        "reason": "ok"
+      },
+      "80": {
+        "F": 58.720930232558146,
+        "H": -0.0009302325581472815,
+        "min_cap": 58.72,
+        "feasible": true,
+        "reason": "ok"
+      }
+    },
+    "fallback": false,
+    "accelerated": true,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 6.14,
+    "comm_ms": 294.46,
+    "rls_theta2": 5.9159
+  },
+  {
+    "t": 65018.15,
+    "tick_uptime": 65019.12,
+    "rel_t": 7.25,
+    "quiet": 40.838,
+    "cap": 58.721,
+    "fg_pc": 0.471,
+    "fg_pg": 0.203,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 40.838,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 0.9700000000011642,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.0,
+      "valid_frames": 178
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 0.9700000000011642,
+    "history": {
+      "slope30": -0.004,
+      "pmean30": 0.9871,
+      "heat60": 29.6131,
+      "z60": 0.0372,
+      "t_since_stop": 63.0
+    },
+    "state": [
+      54.9,
+      48.8,
+      40.838
+    ],
+    "power_elapsed_s": 7.25,
+    "rls_theta2_before": 5.9159,
+    "request_ms": -1,
+    "reason": "no_feasible_gear",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 58.720930232558146,
+        "H": -6.980930232558144,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "min_cap_below_F"
+      },
+      "20": {
+        "F": 58.720930232558146,
+        "H": -6.980930232558144,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "min_cap_below_F"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "path_enters_unverified_low"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "path_enters_unverified_low"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": {
+      "triggered": true,
+      "per_gear": {
+        "10": {
+          "F": 58.720930232558146,
+          "H": -6.980930232558144,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "min_cap_below_F"
+        },
+        "20": {
+          "F": null,
+          "H": null,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "old_gear_faster_than_candidate"
+        }
+      },
+      "feasible": [],
+      "short_run_s": 8.0,
+      "short_pause_s": 4.0,
+      "dur_eff_s": 8.7,
+      "horizon_s": 12.7,
+      "overshoot_ub_s": 0.5,
+      "gear_delay_ub_s": 0.2,
+      "reason": "b_no_feasible_short_gear"
+    },
+    "compute_ms": 6.38,
+    "comm_ms": 313.44,
+    "rls_theta2": 5.9159
+  },
+  {
+    "t": 65021.42,
+    "tick_uptime": 65023.13,
+    "rel_t": 10.52,
+    "quiet": 40.863,
+    "cap": 58.721,
+    "fg_pc": 0.669,
+    "fg_pg": 0.756,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 40.863,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.7099999999991269,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 1.2987012987012987,
+      "valid_frames": 77
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.7099999999991269,
+    "history": {
+      "slope30": -0.0038,
+      "pmean30": 0.9871,
+      "heat60": 29.6131,
+      "z60": 0.0354,
+      "t_since_stop": 2.0
+    },
+    "state": [
+      60.3,
+      52.7,
+      40.844
+    ],
+    "power_elapsed_s": 10.52,
+    "rls_theta2_before": 5.9159,
+    "request_ms": -1,
+    "reason": "no_feasible_gear",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 58.720930232558146,
+        "H": -6.980930232558144,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "min_cap_below_F"
+      },
+      "20": {
+        "F": 58.720930232558146,
+        "H": -6.980930232558144,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "min_cap_below_F"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "path_enters_unverified_low"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "path_enters_unverified_low"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": {
+      "triggered": true,
+      "per_gear": {
+        "10": {
+          "F": 58.720930232558146,
+          "H": -6.980930232558144,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "min_cap_below_F"
+        },
+        "20": {
+          "F": 58.720930232558146,
+          "H": -6.980930232558144,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "min_cap_below_F"
+        }
+      },
+      "feasible": [],
+      "short_run_s": 8.0,
+      "short_pause_s": 4.0,
+      "dur_eff_s": 8.7,
+      "horizon_s": 12.7,
+      "overshoot_ub_s": 0.5,
+      "gear_delay_ub_s": 0.2,
+      "reason": "b_no_feasible_short_gear"
+    },
+    "compute_ms": 5.85,
+    "comm_ms": 243.16,
+    "rls_theta2": 5.9159
+  },
+  {
+    "t": 65025.97,
+    "tick_uptime": 65027.12,
+    "rel_t": 15.07,
+    "quiet": 40.939,
+    "cap": 58.721,
+    "fg_pc": 0.502,
+    "fg_pg": 0.483,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 40.939,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.1500000000014552,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.0,
+      "valid_frames": 254
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.1500000000014552,
+    "history": {
+      "slope30": -0.0008,
+      "pmean30": 0.9871,
+      "heat60": 29.6131,
+      "z60": 0.0331,
+      "t_since_stop": 6.0
+    },
+    "state": [
+      52.2,
+      48.4,
+      40.914
+    ],
+    "power_elapsed_s": 15.07,
+    "rls_theta2_before": 5.9159,
+    "request_ms": -1,
+    "reason": "no_feasible_gear",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 58.720930232558146,
+        "H": -6.980930232558144,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "min_cap_below_F"
+      },
+      "20": {
+        "F": 58.720930232558146,
+        "H": -6.980930232558144,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "min_cap_below_F"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "path_enters_unverified_low"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "path_enters_unverified_low"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": {
+      "triggered": true,
+      "per_gear": {
+        "10": {
+          "F": 58.720930232558146,
+          "H": -6.980930232558144,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "min_cap_below_F"
+        },
+        "20": {
+          "F": 58.720930232558146,
+          "H": -6.980930232558144,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "min_cap_below_F"
+        }
+      },
+      "feasible": [],
+      "short_run_s": 8.0,
+      "short_pause_s": 4.0,
+      "dur_eff_s": 8.7,
+      "horizon_s": 12.7,
+      "overshoot_ub_s": 0.5,
+      "gear_delay_ub_s": 0.2,
+      "reason": "b_no_feasible_short_gear"
+    },
+    "compute_ms": 6.24,
+    "comm_ms": 255.07,
+    "rls_theta2": 5.9159
+  },
+  {
+    "t": 65029.11,
+    "tick_uptime": 65031.12,
+    "rel_t": 18.21,
+    "quiet": 40.971,
+    "cap": 58.721,
+    "fg_pc": 0.434,
+    "fg_pg": 0.366,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 40.971,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 2.0100000000020373,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.0,
+      "valid_frames": 171
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 2.0100000000020373,
+    "history": {
+      "slope30": 0.0013,
+      "pmean30": 0.9871,
+      "heat60": 29.6131,
+      "z60": 0.031,
+      "t_since_stop": 10.0
+    },
+    "state": [
+      51.4,
+      47.7,
+      40.945
+    ],
+    "power_elapsed_s": 18.21,
+    "rls_theta2_before": 5.9159,
+    "request_ms": -1,
+    "reason": "no_feasible_gear",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 58.720930232558146,
+        "H": -6.980930232558144,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "min_cap_below_F"
+      },
+      "20": {
+        "F": 58.720930232558146,
+        "H": -6.980930232558144,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "min_cap_below_F"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "path_enters_unverified_low"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "path_enters_unverified_low"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": {
+      "triggered": true,
+      "per_gear": {
+        "10": {
+          "F": 58.720930232558146,
+          "H": -6.980930232558144,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "min_cap_below_F"
+        },
+        "20": {
+          "F": 58.720930232558146,
+          "H": -6.980930232558144,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "min_cap_below_F"
+        }
+      },
+      "feasible": [],
+      "short_run_s": 8.0,
+      "short_pause_s": 4.0,
+      "dur_eff_s": 8.7,
+      "horizon_s": 12.7,
+      "overshoot_ub_s": 0.5,
+      "gear_delay_ub_s": 0.2,
+      "reason": "b_no_feasible_short_gear"
+    },
+    "compute_ms": 6.48,
+    "comm_ms": 261.64,
+    "rls_theta2": 5.9159
+  },
+  {
+    "t": 65033.98,
+    "tick_uptime": 65035.14,
+    "rel_t": 23.08,
+    "quiet": 41.01,
+    "cap": 58.721,
+    "fg_pc": 0.376,
+    "fg_pg": 0.237,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.01,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.1599999999962165,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.6060606060606061,
+      "valid_frames": 165
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.1599999999962165,
+    "history": {
+      "slope30": 0.0041,
+      "pmean30": 0.9871,
+      "heat60": 29.6131,
+      "z60": 0.029,
+      "t_since_stop": 14.0
+    },
+    "state": [
+      50.2,
+      46.9,
+      41.004
+    ],
+    "power_elapsed_s": 23.08,
+    "rls_theta2_before": 5.9202,
+    "request_ms": -1,
+    "reason": "no_feasible_gear",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 58.720930232558146,
+        "H": -6.980930232558144,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "min_cap_below_F"
+      },
+      "20": {
+        "F": 58.720930232558146,
+        "H": -6.980930232558144,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "min_cap_below_F"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "path_enters_unverified_low"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "path_enters_unverified_low"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": {
+      "triggered": true,
+      "per_gear": {
+        "10": {
+          "F": 58.720930232558146,
+          "H": -6.980930232558144,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "min_cap_below_F"
+        },
+        "20": {
+          "F": 58.720930232558146,
+          "H": -6.980930232558144,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "min_cap_below_F"
+        }
+      },
+      "feasible": [],
+      "short_run_s": 8.0,
+      "short_pause_s": 4.0,
+      "dur_eff_s": 8.7,
+      "horizon_s": 12.7,
+      "overshoot_ub_s": 0.5,
+      "gear_delay_ub_s": 0.2,
+      "reason": "b_no_feasible_short_gear"
+    },
+    "compute_ms": 6.08,
+    "comm_ms": 225.06,
+    "rls_theta2": 5.9202
+  },
+  {
+    "t": 65037.04,
+    "tick_uptime": 65039.09,
+    "rel_t": 26.14,
+    "quiet": 41.024,
+    "cap": 58.721,
+    "fg_pc": 0.387,
+    "fg_pg": 0.288,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.024,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 2.0499999999956344,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.39215686274509803,
+      "valid_frames": 255
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 2.0499999999956344,
+    "history": {
+      "slope30": 0.0047,
+      "pmean30": 0.9871,
+      "heat60": 29.6131,
+      "z60": 0.0271,
+      "t_since_stop": 18.0
+    },
+    "state": [
+      53.3,
+      46.9,
+      41.01
+    ],
+    "power_elapsed_s": 26.14,
+    "rls_theta2_before": 5.9202,
+    "request_ms": -1,
+    "reason": "no_feasible_gear",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 58.720930232558146,
+        "H": -6.980930232558144,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "min_cap_below_F"
+      },
+      "20": {
+        "F": 58.720930232558146,
+        "H": -6.980930232558144,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "min_cap_below_F"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "path_enters_unverified_low"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "path_enters_unverified_low"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": {
+      "triggered": true,
+      "per_gear": {
+        "10": {
+          "F": 58.720930232558146,
+          "H": -6.980930232558144,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "min_cap_below_F"
+        },
+        "20": {
+          "F": 58.720930232558146,
+          "H": -6.980930232558144,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "min_cap_below_F"
+        }
+      },
+      "feasible": [],
+      "short_run_s": 8.0,
+      "short_pause_s": 4.0,
+      "dur_eff_s": 8.7,
+      "horizon_s": 12.7,
+      "overshoot_ub_s": 0.5,
+      "gear_delay_ub_s": 0.2,
+      "reason": "b_no_feasible_short_gear"
+    },
+    "compute_ms": 7.02,
+    "comm_ms": 297.14,
+    "rls_theta2": 5.9202
+  },
+  {
+    "t": 65041.87,
+    "tick_uptime": 65043.14,
+    "rel_t": 30.97,
+    "quiet": 41.043,
+    "cap": 51.744,
+    "fg_pc": 0.439,
+    "fg_pg": 0.832,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.043,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.2699999999967986,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.0,
+      "valid_frames": 85
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.2699999999967986,
+    "history": {
+      "slope30": 0.0062,
+      "pmean30": 0.926,
+      "heat60": 29.6131,
+      "z60": 0.0254,
+      "t_since_stop": 22.0
+    },
+    "state": [
+      53.7,
+      48.4,
+      41.037
+    ],
+    "power_elapsed_s": 30.97,
+    "rls_theta2_before": 5.9202,
+    "request_ms": 10,
+    "reason": "recover_fastest_feasible",
+    "feasible": [
+      10,
+      20
+    ],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": true,
+        "reason": "ok"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": true,
+        "reason": "ok"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": true,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 4.81,
+    "comm_ms": 287.43,
+    "rls_theta2": 5.9202
+  },
+  {
+    "t": 65046.64,
+    "tick_uptime": 65047.13,
+    "rel_t": 35.74,
+    "quiet": 41.024,
+    "cap": 51.744,
+    "fg_pc": 0.478,
+    "fg_pg": 0.57,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.024,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 0.48999999999796273,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.0,
+      "valid_frames": 166
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 0.48999999999796273,
+    "history": {
+      "slope30": 0.0066,
+      "pmean30": 1.1252,
+      "heat60": 53.7243,
+      "z60": 0.054,
+      "t_since_stop": 27.0
+    },
+    "state": [
+      54.1,
+      48.0,
+      41.03
+    ],
+    "power_elapsed_s": 35.74,
+    "rls_theta2_before": 5.9202,
+    "request_ms": 10,
+    "reason": "hold",
+    "feasible": [
+      10,
+      20
+    ],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": true,
+        "reason": "ok"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": true,
+        "reason": "ok"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 4.38,
+    "comm_ms": 236.85,
+    "rls_theta2": 5.9202
+  },
+  {
+    "t": 65049.92,
+    "tick_uptime": 65051.11,
+    "rel_t": 39.02,
+    "quiet": 41.03,
+    "cap": 51.744,
+    "fg_pc": 0.474,
+    "fg_pg": 0.469,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.03,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.1900000000023283,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.398406374501992,
+      "valid_frames": 251
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.1900000000023283,
+    "history": {
+      "slope30": 0.0066,
+      "pmean30": 1.2859,
+      "heat60": 68.1909,
+      "z60": 0.07,
+      "t_since_stop": 30.0
+    },
+    "state": [
+      55.3,
+      50.8,
+      41.037
+    ],
+    "power_elapsed_s": 39.02,
+    "rls_theta2_before": 5.9202,
+    "request_ms": 10,
+    "reason": "hold",
+    "feasible": [
+      10,
+      20
+    ],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": true,
+        "reason": "ok"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": true,
+        "reason": "ok"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 4.66,
+    "comm_ms": 258.32,
+    "rls_theta2": 5.9202
+  },
+  {
+    "t": 65053.09,
+    "tick_uptime": 65055.12,
+    "rel_t": 42.19,
+    "quiet": 41.057,
+    "cap": 51.744,
+    "fg_pc": 0.494,
+    "fg_pg": 0.414,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.057,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 2.030000000006112,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.0,
+      "valid_frames": 169
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 2.030000000006112,
+    "history": {
+      "slope30": 0.0051,
+      "pmean30": 1.9289,
+      "heat60": 87.4798,
+      "z60": 0.0903,
+      "t_since_stop": 34.0
+    },
+    "state": [
+      56.8,
+      51.9,
+      41.043
+    ],
+    "power_elapsed_s": 42.19,
+    "rls_theta2_before": 5.9202,
+    "request_ms": 10,
+    "reason": "hold",
+    "feasible": [
+      10,
+      20
+    ],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": true,
+        "reason": "ok"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": true,
+        "reason": "ok"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 5.91,
+    "comm_ms": 270.72,
+    "rls_theta2": 5.9202
+  },
+  {
+    "t": 65057.88,
+    "tick_uptime": 65059.15,
+    "rel_t": 46.98,
+    "quiet": 41.142,
+    "cap": 51.744,
+    "fg_pc": 0.506,
+    "fg_pg": 0.291,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.142,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.2700000000040745,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.0,
+      "valid_frames": 186
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.2700000000040745,
+    "history": {
+      "slope30": 0.0059,
+      "pmean30": 2.5719,
+      "heat60": 106.7687,
+      "z60": 0.1092,
+      "t_since_stop": 38.0
+    },
+    "state": [
+      57.2,
+      53.5,
+      41.116
+    ],
+    "power_elapsed_s": 46.98,
+    "rls_theta2_before": 5.9179,
+    "request_ms": 10,
+    "reason": "hold",
+    "feasible": [
+      10,
+      20
+    ],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": true,
+        "reason": "ok"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": true,
+        "reason": "ok"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 5.07,
+    "comm_ms": 243.64,
+    "rls_theta2": 5.9179
+  },
+  {
+    "t": 65061.06,
+    "tick_uptime": 65063.14,
+    "rel_t": 50.16,
+    "quiet": 41.221,
+    "cap": 51.744,
+    "fg_pc": 0.669,
+    "fg_pg": 0.699,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.221,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 2.0800000000017462,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 1.6129032258064515,
+      "valid_frames": 62
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 2.0800000000017462,
+    "history": {
+      "slope30": 0.007,
+      "pmean30": 3.2148,
+      "heat60": 126.0577,
+      "z60": 0.1268,
+      "t_since_stop": 42.0
+    },
+    "state": [
+      63.5,
+      54.6,
+      41.188
+    ],
+    "power_elapsed_s": 50.16,
+    "rls_theta2_before": 5.9179,
+    "request_ms": -1,
+    "reason": "no_feasible_gear",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": {
+      "triggered": true,
+      "per_gear": {
+        "10": {
+          "F": 51.74418604651163,
+          "H": -0.004186046511627239,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "predicted_touch_redline"
+        },
+        "20": {
+          "F": null,
+          "H": null,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "old_gear_faster_than_candidate"
+        }
+      },
+      "feasible": [],
+      "short_run_s": 8.0,
+      "short_pause_s": 4.0,
+      "dur_eff_s": 8.7,
+      "horizon_s": 12.7,
+      "overshoot_ub_s": 0.5,
+      "gear_delay_ub_s": 0.2,
+      "reason": "b_no_feasible_short_gear"
+    },
+    "compute_ms": 9.25,
+    "comm_ms": 263.38,
+    "rls_theta2": 5.9179
+  },
+  {
+    "t": 65066.01,
+    "tick_uptime": 65067.15,
+    "rel_t": 55.11,
+    "quiet": 41.351,
+    "cap": 51.744,
+    "fg_pc": 0.502,
+    "fg_pg": 0.434,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.351,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.139999999999418,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.0,
+      "valid_frames": 177
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.139999999999418,
+    "history": {
+      "slope30": 0.0103,
+      "pmean30": 3.2148,
+      "heat60": 126.0577,
+      "z60": 0.1167,
+      "t_since_stop": 4.0
+    },
+    "state": [
+      58.8,
+      53.5,
+      41.319
+    ],
+    "power_elapsed_s": 55.11,
+    "rls_theta2_before": 5.9179,
+    "request_ms": -1,
+    "reason": "no_feasible_gear",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": {
+      "triggered": true,
+      "per_gear": {
+        "10": {
+          "F": 51.74418604651163,
+          "H": -0.004186046511627239,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "predicted_touch_redline"
+        },
+        "20": {
+          "F": 51.74418604651163,
+          "H": -0.004186046511627239,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "predicted_touch_redline"
+        }
+      },
+      "feasible": [],
+      "short_run_s": 8.0,
+      "short_pause_s": 4.0,
+      "dur_eff_s": 8.7,
+      "horizon_s": 12.7,
+      "overshoot_ub_s": 0.5,
+      "gear_delay_ub_s": 0.2,
+      "reason": "b_no_feasible_short_gear"
+    },
+    "compute_ms": 6.29,
+    "comm_ms": 257.91,
+    "rls_theta2": 5.9179
+  },
+  {
+    "t": 65069.15,
+    "tick_uptime": 65071.13,
+    "rel_t": 58.25,
+    "quiet": 41.436,
+    "cap": 51.744,
+    "fg_pc": 0.432,
+    "fg_pg": 0.347,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.436,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.9799999999959255,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.0,
+      "valid_frames": 206
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.9799999999959255,
+    "history": {
+      "slope30": 0.0118,
+      "pmean30": 3.2148,
+      "heat60": 126.0577,
+      "z60": 0.111,
+      "t_since_stop": 7.0
+    },
+    "state": [
+      54.9,
+      50.8,
+      41.397
+    ],
+    "power_elapsed_s": 58.25,
+    "rls_theta2_before": 5.9179,
+    "request_ms": -1,
+    "reason": "no_feasible_gear",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": {
+      "triggered": true,
+      "per_gear": {
+        "10": {
+          "F": 51.74418604651163,
+          "H": -0.004186046511627239,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "predicted_touch_redline"
+        },
+        "20": {
+          "F": 51.74418604651163,
+          "H": -0.004186046511627239,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "predicted_touch_redline"
+        }
+      },
+      "feasible": [],
+      "short_run_s": 8.0,
+      "short_pause_s": 4.0,
+      "dur_eff_s": 8.7,
+      "horizon_s": 12.7,
+      "overshoot_ub_s": 0.5,
+      "gear_delay_ub_s": 0.2,
+      "reason": "b_no_feasible_short_gear"
+    },
+    "compute_ms": 10.61,
+    "comm_ms": 299.91,
+    "rls_theta2": 5.9179
+  },
+  {
+    "t": 65073.92,
+    "tick_uptime": 65075.15,
+    "rel_t": 63.02,
+    "quiet": 41.547,
+    "cap": 51.744,
+    "fg_pc": 0.367,
+    "fg_pg": 0.308,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.5,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.2300000000032014,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 1.342281879194631,
+      "valid_frames": 298
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.2300000000032014,
+    "history": {
+      "slope30": 0.0157,
+      "pmean30": 2.8933,
+      "heat60": 120.5557,
+      "z60": 0.1039,
+      "t_since_stop": 11.0
+    },
+    "state": [
+      52.6,
+      49.2,
+      41.514
+    ],
+    "power_elapsed_s": 63.02,
+    "rls_theta2_before": 5.9179,
+    "request_ms": -1,
+    "reason": "quiet_redline",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 6.33,
+    "comm_ms": 282.32,
+    "rls_theta2": 5.9179
+  },
+  {
+    "t": 65078.73,
+    "tick_uptime": 65079.18,
+    "rel_t": 67.83,
+    "quiet": 41.566,
+    "cap": 51.744,
+    "fg_pc": 0.346,
+    "fg_pg": 0.338,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.5,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 0.4499999999970896,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.31746031746031744,
+      "valid_frames": 315
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 0.4499999999970896,
+    "history": {
+      "slope30": 0.0179,
+      "pmean30": 2.0896,
+      "heat60": 96.4445,
+      "z60": 0.091,
+      "t_since_stop": 16.0
+    },
+    "state": [
+      52.2,
+      48.0,
+      41.56
+    ],
+    "power_elapsed_s": 67.83,
+    "rls_theta2_before": 5.9273,
+    "request_ms": -1,
+    "reason": "quiet_redline",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 7.12,
+    "comm_ms": 317.77,
+    "rls_theta2": 5.9273
+  },
+  {
+    "t": 65082.02,
+    "tick_uptime": 65083.17,
+    "rel_t": 71.12,
+    "quiet": 41.586,
+    "cap": 51.744,
+    "fg_pc": 0.575,
+    "fg_pg": 0.779,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.5,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.1500000000014552,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 1.0526315789473684,
+      "valid_frames": 95
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.1500000000014552,
+    "history": {
+      "slope30": 0.0179,
+      "pmean30": 1.4467,
+      "heat60": 96.4445,
+      "z60": 0.0766,
+      "t_since_stop": 20.0
+    },
+    "state": [
+      56.1,
+      50.4,
+      41.579
+    ],
+    "power_elapsed_s": 71.12,
+    "rls_theta2_before": 5.9273,
+    "request_ms": -1,
+    "reason": "quiet_redline",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 5.51,
+    "comm_ms": 264.38,
+    "rls_theta2": 5.9273
+  },
+  {
+    "t": 65086.65,
+    "tick_uptime": 65087.14,
+    "rel_t": 75.75,
+    "quiet": 41.592,
+    "cap": 51.744,
+    "fg_pc": 0.484,
+    "fg_pg": 0.47,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.5,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 0.48999999999796273,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.32786885245901637,
+      "valid_frames": 305
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 0.48999999999796273,
+    "history": {
+      "slope30": 0.017,
+      "pmean30": 0.8037,
+      "heat60": 96.4445,
+      "z60": 0.0716,
+      "t_since_stop": 24.0
+    },
+    "state": [
+      54.1,
+      49.2,
+      41.592
+    ],
+    "power_elapsed_s": 75.75,
+    "rls_theta2_before": 5.9365,
+    "request_ms": -1,
+    "reason": "quiet_redline",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 7.47,
+    "comm_ms": 267.12,
+    "rls_theta2": 5.9365
+  },
+  {
+    "t": 65089.71,
+    "tick_uptime": 65091.17,
+    "rel_t": 78.81,
+    "quiet": 41.586,
+    "cap": 51.744,
+    "fg_pc": 0.458,
+    "fg_pg": 0.381,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.5,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.4599999999991269,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 1.1111111111111112,
+      "valid_frames": 180
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.4599999999991269,
+    "history": {
+      "slope30": 0.0148,
+      "pmean30": 0.3215,
+      "heat60": 96.4445,
+      "z60": 0.0682,
+      "t_since_stop": 27.0
+    },
+    "state": [
+      53.3,
+      48.4,
+      41.586
+    ],
+    "power_elapsed_s": 78.81,
+    "rls_theta2_before": 5.9365,
+    "request_ms": -1,
+    "reason": "quiet_redline",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 7.49,
+    "comm_ms": 278.01,
+    "rls_theta2": 5.9365
+  },
+  {
+    "t": 65094.46,
+    "tick_uptime": 65095.15,
+    "rel_t": 83.56,
+    "quiet": 41.541,
+    "cap": 51.744,
+    "fg_pc": 0.37,
+    "fg_pg": 0.349,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.5,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 0.6900000000023283,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.904977375565611,
+      "valid_frames": 221
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 0.6900000000023283,
+    "history": {
+      "slope30": 0.0095,
+      "pmean30": 0.0,
+      "heat60": 96.4445,
+      "z60": 0.0627,
+      "t_since_stop": 32.0
+    },
+    "state": [
+      51.0,
+      47.7,
+      41.566
+    ],
+    "power_elapsed_s": 83.56,
+    "rls_theta2_before": 5.9392,
+    "request_ms": -1,
+    "reason": "quiet_redline",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 5.28,
+    "comm_ms": 247.18,
+    "rls_theta2": 5.9392
+  },
+  {
+    "t": 65097.78,
+    "tick_uptime": 65099.15,
+    "rel_t": 86.88,
+    "quiet": 41.541,
+    "cap": 51.744,
+    "fg_pc": 0.347,
+    "fg_pg": 0.273,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.5,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.3700000000026193,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.4975124378109453,
+      "valid_frames": 201
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.3700000000026193,
+    "history": {
+      "slope30": 0.0065,
+      "pmean30": 0.0,
+      "heat60": 96.4445,
+      "z60": 0.0596,
+      "t_since_stop": 35.0
+    },
+    "state": [
+      52.9,
+      47.3,
+      41.547
+    ],
+    "power_elapsed_s": 86.88,
+    "rls_theta2_before": 5.9392,
+    "request_ms": -1,
+    "reason": "quiet_redline",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 6.52,
+    "comm_ms": 277.85,
+    "rls_theta2": 5.9392
+  },
+  {
+    "t": 65102.63,
+    "tick_uptime": 65103.14,
+    "rel_t": 91.73,
+    "quiet": 41.534,
+    "cap": 51.744,
+    "fg_pc": 0.49,
+    "fg_pg": 0.706,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.5,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 0.5100000000020373,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.5681818181818182,
+      "valid_frames": 176
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 0.5100000000020373,
+    "history": {
+      "slope30": 0.0015,
+      "pmean30": 0.0,
+      "heat60": 91.6223,
+      "z60": 0.0549,
+      "t_since_stop": 40.0
+    },
+    "state": [
+      52.9,
+      49.6,
+      41.527
+    ],
+    "power_elapsed_s": 91.73,
+    "rls_theta2_before": 5.9488,
+    "request_ms": -1,
+    "reason": "quiet_redline",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 7.17,
+    "comm_ms": 319.32,
+    "rls_theta2": 5.9488
+  },
+  {
+    "t": 65105.82,
+    "tick_uptime": 65107.16,
+    "rel_t": 94.92,
+    "quiet": 41.534,
+    "cap": 51.744,
+    "fg_pc": 0.404,
+    "fg_pg": 0.539,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.5,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.3400000000037835,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.8583690987124464,
+      "valid_frames": 233
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.3400000000037835,
+    "history": {
+      "slope30": -0.0007,
+      "pmean30": 0.0,
+      "heat60": 77.1556,
+      "z60": 0.0477,
+      "t_since_stop": 43.0
+    },
+    "state": [
+      52.2,
+      48.0,
+      41.527
+    ],
+    "power_elapsed_s": 94.92,
+    "rls_theta2_before": 5.9488,
+    "request_ms": -1,
+    "reason": "quiet_redline",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 6.05,
+    "comm_ms": 278.24,
+    "rls_theta2": 5.9488
+  },
+  {
+    "t": 65110.63,
+    "tick_uptime": 65111.11,
+    "rel_t": 99.73,
+    "quiet": 41.489,
+    "cap": 51.744,
+    "fg_pc": 0.332,
+    "fg_pg": 0.354,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.489,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 0.4800000000032014,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.5434782608695652,
+      "valid_frames": 184
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 0.4800000000032014,
+    "history": {
+      "slope30": -0.0017,
+      "pmean30": 0.0,
+      "heat60": 53.0445,
+      "z60": 0.0375,
+      "t_since_stop": 48.0
+    },
+    "state": [
+      52.2,
+      47.3,
+      41.514
+    ],
+    "power_elapsed_s": 99.73,
+    "rls_theta2_before": 5.9552,
+    "request_ms": -1,
+    "reason": "no_feasible_gear",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": {
+      "triggered": true,
+      "per_gear": {
+        "10": {
+          "F": 51.74418604651163,
+          "H": -0.004186046511627239,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "predicted_touch_redline"
+        },
+        "20": {
+          "F": 51.74418604651163,
+          "H": -0.004186046511627239,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "predicted_touch_redline"
+        }
+      },
+      "feasible": [],
+      "short_run_s": 8.0,
+      "short_pause_s": 4.0,
+      "dur_eff_s": 8.7,
+      "horizon_s": 12.7,
+      "overshoot_ub_s": 0.5,
+      "gear_delay_ub_s": 0.2,
+      "reason": "b_no_feasible_short_gear"
+    },
+    "compute_ms": 9.18,
+    "comm_ms": 255.78,
+    "rls_theta2": 5.9552
+  },
+  {
+    "t": 65113.93,
+    "tick_uptime": 65115.12,
+    "rel_t": 103.03,
+    "quiet": 41.489,
+    "cap": 51.744,
+    "fg_pc": 0.329,
+    "fg_pg": 0.362,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.489,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.1900000000023283,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.2985074626865672,
+      "valid_frames": 335
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.1900000000023283,
+    "history": {
+      "slope30": -0.0035,
+      "pmean30": 0.0,
+      "heat60": 38.5778,
+      "z60": 0.0247,
+      "t_since_stop": 51.0
+    },
+    "state": [
+      51.4,
+      47.3,
+      41.482
+    ],
+    "power_elapsed_s": 103.03,
+    "rls_theta2_before": 5.9552,
+    "request_ms": -1,
+    "reason": "no_feasible_gear",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": {
+      "triggered": true,
+      "per_gear": {
+        "10": {
+          "F": 51.74418604651163,
+          "H": -0.004186046511627239,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "predicted_touch_redline"
+        },
+        "20": {
+          "F": 51.74418604651163,
+          "H": -0.004186046511627239,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "predicted_touch_redline"
+        }
+      },
+      "feasible": [],
+      "short_run_s": 8.0,
+      "short_pause_s": 4.0,
+      "dur_eff_s": 8.7,
+      "horizon_s": 12.7,
+      "overshoot_ub_s": 0.5,
+      "gear_delay_ub_s": 0.2,
+      "reason": "b_no_feasible_short_gear"
+    },
+    "compute_ms": 8.61,
+    "comm_ms": 269.55,
+    "rls_theta2": 5.9552
+  },
+  {
+    "t": 65118.61,
+    "tick_uptime": 65119.11,
+    "rel_t": 107.71,
+    "quiet": 41.443,
+    "cap": 51.744,
+    "fg_pc": 0.311,
+    "fg_pg": 0.375,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.443,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 0.5,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.0,
+      "valid_frames": 231
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 0.5,
+    "history": {
+      "slope30": -0.0041,
+      "pmean30": 0.0,
+      "heat60": 14.4667,
+      "z60": 0.0163,
+      "t_since_stop": 56.0
+    },
+    "state": [
+      50.6,
+      46.9,
+      41.469
+    ],
+    "power_elapsed_s": 107.71,
+    "rls_theta2_before": 5.9619,
+    "request_ms": -1,
+    "reason": "no_feasible_gear",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": {
+      "triggered": true,
+      "per_gear": {
+        "10": {
+          "F": 51.74418604651163,
+          "H": -0.004186046511627239,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "predicted_touch_redline"
+        },
+        "20": {
+          "F": 51.74418604651163,
+          "H": -0.004186046511627239,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "predicted_touch_redline"
+        }
+      },
+      "feasible": [],
+      "short_run_s": 8.0,
+      "short_pause_s": 4.0,
+      "dur_eff_s": 8.7,
+      "horizon_s": 12.7,
+      "overshoot_ub_s": 0.5,
+      "gear_delay_ub_s": 0.2,
+      "reason": "b_no_feasible_short_gear"
+    },
+    "compute_ms": 7.48,
+    "comm_ms": 301.48,
+    "rls_theta2": 5.9619
+  },
+  {
+    "t": 65121.76,
+    "tick_uptime": 65123.15,
+    "rel_t": 110.86,
+    "quiet": 41.423,
+    "cap": 51.744,
+    "fg_pc": 0.43,
+    "fg_pg": 0.856,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": false,
+      "quiet": 41.423,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.389999999999418,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "jank_over_cap",
+      "jank_pct": 5.555555555555555,
+      "valid_frames": 36
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.389999999999418,
+    "history": {
+      "slope30": -0.0045,
+      "pmean30": 0.0,
+      "heat60": 0.0,
+      "z60": 0.0046,
+      "t_since_stop": 59.0
+    },
+    "state": [
+      53.7,
+      48.4,
+      41.45
+    ],
+    "power_elapsed_s": 110.86,
+    "rls_theta2_before": 5.9619,
+    "request_ms": -1,
+    "reason": "quality_check_failed",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 6.59,
+    "comm_ms": 229.26,
+    "rls_theta2": 5.9619
+  },
+  {
+    "t": 65126.58,
+    "tick_uptime": 65127.13,
+    "rel_t": 115.68,
+    "quiet": 41.417,
+    "cap": 51.744,
+    "fg_pc": 0.385,
+    "fg_pg": 0.543,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": false,
+      "quiet": 41.417,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 0.5499999999956344,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.0,
+      "valid_frames": 319
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 0.5499999999956344,
+    "history": {
+      "slope30": -0.0039,
+      "pmean30": 0.0,
+      "heat60": 0.0,
+      "z60": 0.0,
+      "t_since_stop": 63.0
+    },
+    "state": [
+      51.4,
+      47.3,
+      41.423
+    ],
+    "power_elapsed_s": 115.68,
+    "rls_theta2_before": 5.9695,
+    "request_ms": -1,
+    "reason": "quality_check_failed",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 5.96,
+    "comm_ms": 303.24,
+    "rls_theta2": 5.9695
+  },
+  {
+    "t": 65129.9,
+    "tick_uptime": 65131.11,
+    "rel_t": 119.0,
+    "quiet": 41.411,
+    "cap": 51.744,
+    "fg_pc": 0.367,
+    "fg_pg": 0.417,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.411,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.2099999999991269,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.0,
+      "valid_frames": 215
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.2099999999991269,
+    "history": {
+      "slope30": -0.0039,
+      "pmean30": 0.0,
+      "heat60": 0.0,
+      "z60": 0.0,
+      "t_since_stop": 61.0
+    },
+    "state": [
+      51.8,
+      47.3,
+      41.423
+    ],
+    "power_elapsed_s": 119.0,
+    "rls_theta2_before": 5.9695,
+    "request_ms": -1,
+    "reason": "no_feasible_gear",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": {
+      "triggered": true,
+      "per_gear": {
+        "10": {
+          "F": 51.74418604651163,
+          "H": -0.004186046511627239,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "predicted_touch_redline"
+        },
+        "20": {
+          "F": 51.74418604651163,
+          "H": -0.004186046511627239,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "predicted_touch_redline"
+        }
+      },
+      "feasible": [],
+      "short_run_s": 8.0,
+      "short_pause_s": 4.0,
+      "dur_eff_s": 8.7,
+      "horizon_s": 12.7,
+      "overshoot_ub_s": 0.5,
+      "gear_delay_ub_s": 0.2,
+      "reason": "b_no_feasible_short_gear"
+    },
+    "compute_ms": 7.84,
+    "comm_ms": 275.22,
+    "rls_theta2": 5.9695
+  },
+  {
+    "t": 65134.66,
+    "tick_uptime": 65135.1,
+    "rel_t": 123.76,
+    "quiet": 41.391,
+    "cap": 51.744,
+    "fg_pc": 0.338,
+    "fg_pg": 0.309,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.391,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 0.43999999999505235,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.5102040816326531,
+      "valid_frames": 196
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 0.43999999999505235,
+    "history": {
+      "slope30": -0.0046,
+      "pmean30": 0.0,
+      "heat60": 0.0,
+      "z60": 0.0,
+      "t_since_stop": 63.0
+    },
+    "state": [
+      50.6,
+      46.9,
+      41.397
+    ],
+    "power_elapsed_s": 123.76,
+    "rls_theta2_before": 5.9779,
+    "request_ms": -1,
+    "reason": "no_feasible_gear",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": {
+      "triggered": true,
+      "per_gear": {
+        "10": {
+          "F": 51.74418604651163,
+          "H": -0.004186046511627239,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "predicted_touch_redline"
+        },
+        "20": {
+          "F": 51.74418604651163,
+          "H": -0.004186046511627239,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "predicted_touch_redline"
+        }
+      },
+      "feasible": [],
+      "short_run_s": 8.0,
+      "short_pause_s": 4.0,
+      "dur_eff_s": 8.7,
+      "horizon_s": 12.7,
+      "overshoot_ub_s": 0.5,
+      "gear_delay_ub_s": 0.2,
+      "reason": "b_no_feasible_short_gear"
+    },
+    "compute_ms": 8.6,
+    "comm_ms": 288.69,
+    "rls_theta2": 5.9779
+  },
+  {
+    "t": 65137.82,
+    "tick_uptime": 65139.11,
+    "rel_t": 126.92,
+    "quiet": 41.391,
+    "cap": 51.744,
+    "fg_pc": 0.34,
+    "fg_pg": 0.28,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.391,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.2900000000008731,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.3389830508474576,
+      "valid_frames": 295
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.2900000000008731,
+    "history": {
+      "slope30": -0.0048,
+      "pmean30": 0.0,
+      "heat60": 0.0,
+      "z60": 0.0,
+      "t_since_stop": 61.0
+    },
+    "state": [
+      50.6,
+      47.3,
+      41.391
+    ],
+    "power_elapsed_s": 126.92,
+    "rls_theta2_before": 5.9779,
+    "request_ms": -1,
+    "reason": "no_feasible_gear",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": {
+      "triggered": true,
+      "per_gear": {
+        "10": {
+          "F": 51.74418604651163,
+          "H": -0.004186046511627239,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "predicted_touch_redline"
+        },
+        "20": {
+          "F": 51.74418604651163,
+          "H": -0.004186046511627239,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "predicted_touch_redline"
+        }
+      },
+      "feasible": [],
+      "short_run_s": 8.0,
+      "short_pause_s": 4.0,
+      "dur_eff_s": 8.7,
+      "horizon_s": 12.7,
+      "overshoot_ub_s": 0.5,
+      "gear_delay_ub_s": 0.2,
+      "reason": "b_no_feasible_short_gear"
+    },
+    "compute_ms": 6.55,
+    "comm_ms": 251.05,
+    "rls_theta2": 5.9779
+  },
+  {
+    "t": 65141.15,
+    "tick_uptime": 65143.12,
+    "rel_t": 130.25,
+    "quiet": 41.371,
+    "cap": 51.744,
+    "fg_pc": 0.505,
+    "fg_pg": 0.681,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": false,
+      "quiet": 41.371,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.9700000000011642,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "jank_over_cap",
+      "jank_pct": 3.6363636363636362,
+      "valid_frames": 55
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.9700000000011642,
+    "history": {
+      "slope30": -0.0033,
+      "pmean30": 0.0,
+      "heat60": 0.0,
+      "z60": 0.0,
+      "t_since_stop": 62.0
+    },
+    "state": [
+      55.3,
+      48.4,
+      41.391
+    ],
+    "power_elapsed_s": 130.25,
+    "rls_theta2_before": 5.987,
+    "request_ms": -1,
+    "reason": "quality_check_failed",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 6.2,
+    "comm_ms": 276.33,
+    "rls_theta2": 5.987
+  },
+  {
+    "t": 65146.05,
+    "tick_uptime": 65147.14,
+    "rel_t": 135.15,
+    "quiet": 41.378,
+    "cap": 51.744,
+    "fg_pc": 0.4,
+    "fg_pg": 0.51,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": false,
+      "quiet": 41.378,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.0899999999965075,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.5208333333333333,
+      "valid_frames": 192
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.0899999999965075,
+    "history": {
+      "slope30": -0.0035,
+      "pmean30": 0.0,
+      "heat60": 0.0,
+      "z60": 0.0,
+      "t_since_stop": 62.0
+    },
+    "state": [
+      52.9,
+      47.7,
+      41.365
+    ],
+    "power_elapsed_s": 135.15,
+    "rls_theta2_before": 5.9935,
+    "request_ms": -1,
+    "reason": "quality_check_failed",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 5.61,
+    "comm_ms": 257.68,
+    "rls_theta2": 5.9935
+  },
+  {
+    "t": 65149.22,
+    "tick_uptime": 65151.13,
+    "rel_t": 138.32,
+    "quiet": 41.365,
+    "cap": 51.744,
+    "fg_pc": 0.363,
+    "fg_pg": 0.431,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.365,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.9099999999962165,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.0,
+      "valid_frames": 215
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.9099999999962165,
+    "history": {
+      "slope30": -0.0026,
+      "pmean30": 0.0,
+      "heat60": 0.0,
+      "z60": 0.0,
+      "t_since_stop": 62.0
+    },
+    "state": [
+      51.8,
+      47.3,
+      41.365
+    ],
+    "power_elapsed_s": 138.32,
+    "rls_theta2_before": 5.9935,
+    "request_ms": -1,
+    "reason": "no_feasible_gear",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": {
+      "triggered": true,
+      "per_gear": {
+        "10": {
+          "F": 51.74418604651163,
+          "H": -0.004186046511627239,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "predicted_touch_redline"
+        },
+        "20": {
+          "F": 51.74418604651163,
+          "H": -0.004186046511627239,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "predicted_touch_redline"
+        }
+      },
+      "feasible": [],
+      "short_run_s": 8.0,
+      "short_pause_s": 4.0,
+      "dur_eff_s": 8.7,
+      "horizon_s": 12.7,
+      "overshoot_ub_s": 0.5,
+      "gear_delay_ub_s": 0.2,
+      "reason": "b_no_feasible_short_gear"
+    },
+    "compute_ms": 7.74,
+    "comm_ms": 298.17,
+    "rls_theta2": 5.9935
+  },
+  {
+    "t": 65154.09,
+    "tick_uptime": 65155.12,
+    "rel_t": 143.19,
+    "quiet": 41.339,
+    "cap": 51.744,
+    "fg_pc": 0.309,
+    "fg_pg": 0.366,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.339,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.0300000000061118,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.33112582781456956,
+      "valid_frames": 302
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.0300000000061118,
+    "history": {
+      "slope30": -0.0024,
+      "pmean30": 0.0,
+      "heat60": 0.0,
+      "z60": 0.0,
+      "t_since_stop": 62.0
+    },
+    "state": [
+      50.6,
+      46.9,
+      41.358
+    ],
+    "power_elapsed_s": 143.19,
+    "rls_theta2_before": 5.9935,
+    "request_ms": 20,
+    "reason": "recover_fastest_feasible",
+    "feasible": [
+      20
+    ],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": true,
+        "reason": "ok"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": true,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 5.84,
+    "comm_ms": 271.77,
+    "rls_theta2": 5.9935
+  },
+  {
+    "t": 65157.35,
+    "tick_uptime": 65159.11,
+    "rel_t": 146.45,
+    "quiet": 41.345,
+    "cap": 51.744,
+    "fg_pc": 0.363,
+    "fg_pg": 0.318,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.345,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.7600000000020373,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.5434782608695652,
+      "valid_frames": 184
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.7600000000020373,
+    "history": {
+      "slope30": -0.0024,
+      "pmean30": 0.3995,
+      "heat60": 11.9836,
+      "z60": 0.0155,
+      "t_since_stop": 62.0
+    },
+    "state": [
+      51.8,
+      46.9,
+      41.345
+    ],
+    "power_elapsed_s": 146.45,
+    "rls_theta2_before": 5.9935,
+    "request_ms": 10,
+    "reason": "accelerate_direct",
+    "feasible": [
+      10,
+      20
+    ],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": true,
+        "reason": "ok"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": true,
+        "reason": "ok"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": true,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 4.04,
+    "comm_ms": 298.16,
+    "rls_theta2": 5.9935
+  },
+  {
+    "t": 65162.25,
+    "tick_uptime": 65163.12,
+    "rel_t": 151.35,
+    "quiet": 41.371,
+    "cap": 51.744,
+    "fg_pc": 0.613,
+    "fg_pg": 0.545,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.371,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 0.8700000000026193,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 1.4084507042253522,
+      "valid_frames": 71
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 0.8700000000026193,
+    "history": {
+      "slope30": -0.0011,
+      "pmean30": 1.2032,
+      "heat60": 36.0947,
+      "z60": 0.0449,
+      "t_since_stop": 62.0
+    },
+    "state": [
+      60.0,
+      51.9,
+      41.365
+    ],
+    "power_elapsed_s": 151.35,
+    "rls_theta2_before": 5.9935,
+    "request_ms": -1,
+    "reason": "no_feasible_gear",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": {
+      "triggered": true,
+      "per_gear": {
+        "10": {
+          "F": 51.74418604651163,
+          "H": -0.004186046511627239,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "predicted_touch_redline"
+        },
+        "20": {
+          "F": null,
+          "H": null,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "old_gear_faster_than_candidate"
+        }
+      },
+      "feasible": [],
+      "short_run_s": 8.0,
+      "short_pause_s": 4.0,
+      "dur_eff_s": 8.7,
+      "horizon_s": 12.7,
+      "overshoot_ub_s": 0.5,
+      "gear_delay_ub_s": 0.2,
+      "reason": "b_no_feasible_short_gear"
+    },
+    "compute_ms": 8.18,
+    "comm_ms": 294.73,
+    "rls_theta2": 5.9935
+  },
+  {
+    "t": 65165.46,
+    "tick_uptime": 65167.15,
+    "rel_t": 154.56,
+    "quiet": 41.417,
+    "cap": 51.744,
+    "fg_pc": 0.498,
+    "fg_pg": 0.414,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.417,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.6900000000023283,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.0,
+      "valid_frames": 317
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.6900000000023283,
+    "history": {
+      "slope30": 0.0004,
+      "pmean30": 1.2032,
+      "heat60": 36.0947,
+      "z60": 0.0427,
+      "t_since_stop": 2.0
+    },
+    "state": [
+      57.6,
+      53.1,
+      41.404
+    ],
+    "power_elapsed_s": 154.56,
+    "rls_theta2_before": 5.9935,
+    "request_ms": -1,
+    "reason": "no_feasible_gear",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": {
+      "triggered": true,
+      "per_gear": {
+        "10": {
+          "F": 51.74418604651163,
+          "H": -0.004186046511627239,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "predicted_touch_redline"
+        },
+        "20": {
+          "F": 51.74418604651163,
+          "H": -0.004186046511627239,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "predicted_touch_redline"
+        }
+      },
+      "feasible": [],
+      "short_run_s": 8.0,
+      "short_pause_s": 4.0,
+      "dur_eff_s": 8.7,
+      "horizon_s": 12.7,
+      "overshoot_ub_s": 0.5,
+      "gear_delay_ub_s": 0.2,
+      "reason": "b_no_feasible_short_gear"
+    },
+    "compute_ms": 8.37,
+    "comm_ms": 254.25,
+    "rls_theta2": 5.9935
+  },
+  {
+    "t": 65170.26,
+    "tick_uptime": 65171.16,
+    "rel_t": 159.36,
+    "quiet": 41.469,
+    "cap": 51.744,
+    "fg_pc": 0.394,
+    "fg_pg": 0.32,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.469,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 0.9000000000014552,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 1.0050251256281406,
+      "valid_frames": 199
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 0.9000000000014552,
+    "history": {
+      "slope30": 0.002,
+      "pmean30": 1.2032,
+      "heat60": 36.0947,
+      "z60": 0.0393,
+      "t_since_stop": 7.0
+    },
+    "state": [
+      52.2,
+      48.8,
+      41.45
+    ],
+    "power_elapsed_s": 159.36,
+    "rls_theta2_before": 5.9935,
+    "request_ms": -1,
+    "reason": "no_feasible_gear",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": {
+      "triggered": true,
+      "per_gear": {
+        "10": {
+          "F": 51.74418604651163,
+          "H": -0.004186046511627239,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "predicted_touch_redline"
+        },
+        "20": {
+          "F": 51.74418604651163,
+          "H": -0.004186046511627239,
+          "min_cap": 51.74,
+          "feasible": false,
+          "reason": "predicted_touch_redline"
+        }
+      },
+      "feasible": [],
+      "short_run_s": 8.0,
+      "short_pause_s": 4.0,
+      "dur_eff_s": 8.7,
+      "horizon_s": 12.7,
+      "overshoot_ub_s": 0.5,
+      "gear_delay_ub_s": 0.2,
+      "reason": "b_no_feasible_short_gear"
+    },
+    "compute_ms": 9.18,
+    "comm_ms": 302.89,
+    "rls_theta2": 5.9935
+  },
+  {
+    "t": 65173.43,
+    "tick_uptime": 65175.15,
+    "rel_t": 162.53,
+    "quiet": 41.514,
+    "cap": 51.744,
+    "fg_pc": 0.355,
+    "fg_pg": 0.311,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.5,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.7200000000011642,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.0,
+      "valid_frames": 243
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.7200000000011642,
+    "history": {
+      "slope30": 0.0041,
+      "pmean30": 1.2032,
+      "heat60": 36.0947,
+      "z60": 0.0374,
+      "t_since_stop": 10.0
+    },
+    "state": [
+      53.3,
+      48.0,
+      41.495
+    ],
+    "power_elapsed_s": 162.53,
+    "rls_theta2_before": 5.9935,
+    "request_ms": -1,
+    "reason": "quiet_redline",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 7.48,
+    "comm_ms": 252.02,
+    "rls_theta2": 5.9935
+  },
+  {
+    "t": 65178.35,
+    "tick_uptime": 65179.15,
+    "rel_t": 167.45,
+    "quiet": 41.521,
+    "cap": 51.744,
+    "fg_pc": 0.326,
+    "fg_pg": 0.264,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.5,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 0.8000000000029104,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.6024096385542169,
+      "valid_frames": 332
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 0.8000000000029104,
+    "history": {
+      "slope30": 0.0052,
+      "pmean30": 1.2032,
+      "heat60": 36.0947,
+      "z60": 0.0344,
+      "t_since_stop": 15.0
+    },
+    "state": [
+      52.2,
+      47.7,
+      41.521
+    ],
+    "power_elapsed_s": 167.45,
+    "rls_theta2_before": 5.9991,
+    "request_ms": -1,
+    "reason": "quiet_redline",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 6.7,
+    "comm_ms": 278.36,
+    "rls_theta2": 5.9991
+  },
+  {
+    "t": 65181.54,
+    "tick_uptime": 65183.15,
+    "rel_t": 170.64,
+    "quiet": 41.534,
+    "cap": 51.744,
+    "fg_pc": 0.442,
+    "fg_pg": 0.707,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.5,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 1.610000000000582,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.7299270072992701,
+      "valid_frames": 137
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 1.610000000000582,
+    "history": {
+      "slope30": 0.0054,
+      "pmean30": 1.2032,
+      "heat60": 36.0947,
+      "z60": 0.0327,
+      "t_since_stop": 18.0
+    },
+    "state": [
+      52.9,
+      48.8,
+      41.521
+    ],
+    "power_elapsed_s": 170.64,
+    "rls_theta2_before": 5.9991,
+    "request_ms": -1,
+    "reason": "quiet_redline",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 7.16,
+    "comm_ms": 258.56,
+    "rls_theta2": 5.9991
+  },
+  {
+    "t": 65186.31,
+    "tick_uptime": 65187.17,
+    "rel_t": 175.41,
+    "quiet": 41.521,
+    "cap": 51.744,
+    "fg_pc": 0.377,
+    "fg_pg": 0.52,
+    "floor_W": 0.058,
+    "guards": {
+      "foreground_known": true,
+      "switch_confirmed": true,
+      "frame_ok": true,
+      "quality_ok": true,
+      "quiet": 41.5,
+      "refresh_hz": 120.00001,
+      "focus_ok": true,
+      "fg_pkg": "com.taobao.idlefish",
+      "sample_age_s": 0.8600000000005821,
+      "sample_fresh_reason": "ok",
+      "quality_reason": "ok",
+      "jank_pct": 0.0,
+      "valid_frames": 239
+    },
+    "arm": "strict_twin",
+    "sample_age_s": 0.8600000000005821,
+    "history": {
+      "slope30": 0.0056,
+      "pmean30": 0.9369,
+      "heat60": 36.0947,
+      "z60": 0.0301,
+      "t_since_stop": 23.0
+    },
+    "state": [
+      51.8,
+      47.7,
+      41.514
+    ],
+    "power_elapsed_s": 175.41,
+    "rls_theta2_before": 6.0065,
+    "request_ms": -1,
+    "reason": "quiet_redline",
+    "feasible": [],
+    "per_gear": {
+      "5": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "10": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "20": {
+        "F": 51.74418604651163,
+        "H": -0.004186046511627239,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "predicted_touch_redline,quiet_redline"
+      },
+      "40": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      },
+      "80": {
+        "F": null,
+        "H": null,
+        "min_cap": 51.74,
+        "feasible": false,
+        "reason": "migration_disabled"
+      }
+    },
+    "fallback": false,
+    "accelerated": false,
+    "ood": false,
+    "b_used": false,
+    "b": null,
+    "compute_ms": 6.93,
+    "comm_ms": 289.61,
+    "rls_theta2": 6.0065
+  }
+]

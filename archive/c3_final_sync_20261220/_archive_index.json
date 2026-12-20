@@ -1,0 +1,23 @@
+{
+  "archived_at": "2026-12-20 16:53:00",
+  "sync_source": "/home/xht/HeatInfer (main repo, C3 final P2, freeze p2f5)",
+  "purpose": "PROTECT 共享运行时冻结形态快照 + 被替换 fg 脚本旧版 (不参与 sys.path)",
+  "files": {
+    "scheduler.py": {
+      "sha256": "bd1b4184dc11fe9b027e11e1e3aa2d29c8bfa442aaae0ce097ff9f6a0bd9b412",
+      "matches_p2f5": true,
+      "note": "主仓 p2f5 冻结形态; Core 活体保持精简版 (PROTECT)"
+    },
+    "power_model.py": {
+      "sha256": "807199d61239034fd80600e73b32f101f01c58325fa65abb4b95003aa956de06",
+      "matches_p2f5": true,
+      "note": "主仓 p2f5 冻结形态; Core 活体保持精简版 (PROTECT)"
+    },
+    "c3_fg_script.sh.pre_final_core": {
+      "sha256": "908d0949903aabffa04b4531c0c688741f55934cba684cf305953951fba92b74",
+      "note": "覆盖前 Core 旧版快照; 活体已升级 final 版 (DUR 边界修复)"
+    }
+  },
+  "protect_discipline": "C3v3 入 Core 决策 (commit 75bca7b): scheduler/power_model/online_rls 保持 Core 精简版, 禁止主仓版反向覆盖",
+  "functional_equivalence": "PacedQnn 类体逐字节一致; power_model 差异仅电池分支 (battery=False 不触达); final 链零引用 BodyRC/BatteryPower"
+}

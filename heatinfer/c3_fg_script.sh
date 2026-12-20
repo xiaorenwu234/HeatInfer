@@ -86,6 +86,10 @@ wait_until() {
 
 while read -r rel type arg; do
   [ -z "$rel" ] && continue
+  # 超出请求时长 DUR 的事件不执行 (read/burst 末块 b+48 可能 overshoot DUR,
+  # 否则 fg 脚本跑到 START+DUR 之外, 主机 wait 超时且动作完成率虚高)。
+  over=$(awk -v r="$rel" -v d="$DUR" 'BEGIN{print (r>=d)?1:0}')
+  [ "$over" = 1 ] && continue
   abs=$(awk -v s="$START" -v o="$OFFSET" -v r="$rel" 'BEGIN{printf "%.3f", s+o+r}')
   wait_until "$abs"
   now=$(cut -d' ' -f1 /proc/uptime)

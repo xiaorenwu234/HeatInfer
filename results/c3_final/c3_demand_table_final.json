@@ -1,0 +1,175 @@
+{
+  "version": "final-v1",
+  "date": "2026-12-20",
+  "parent": "c3_demand_table_v2.json",
+  "description": "C3 final: 低 cap 20ms 按预注册规则开放 (P1 probe20 质量配对 3/3×2 场景, low_frac=1.0); B_low=0.0 零预留与 gear10 低档同口径",
+  "premise_met": true,
+  "usable_gears": [
+    10,
+    20,
+    40,
+    80
+  ],
+  "demand_per_gear": {
+    "5": {
+      "R": 51.74,
+      "B": null,
+      "B_low": null,
+      "F": null,
+      "verified": false,
+      "R_read": [
+        51.74,
+        51.74
+      ],
+      "R_cpu_ui": [
+        51.74,
+        51.74
+      ],
+      "B_transition_raw": 6.98,
+      "B_low_transition_raw": null,
+      "B_transition_refined": null,
+      "B_prediction_harmful": 0.0,
+      "B_low_prediction_harmful": 0.0,
+      "n_harmful_windows": 0,
+      "n_harmful_low_windows": 0,
+      "low_transition_verified": false,
+      "transition_disabled": true,
+      "n_cal_runs": 4
+    },
+    "10": {
+      "R": 51.74,
+      "B": 0.0,
+      "B_low": 0.0,
+      "F": 51.74,
+      "verified": true,
+      "R_read": [
+        51.74,
+        51.74
+      ],
+      "R_cpu_ui": [
+        51.74,
+        51.74
+      ],
+      "B_transition_raw": 6.98,
+      "B_low_transition_raw": 0.0,
+      "B_transition_refined": 0.0,
+      "B_prediction_harmful": 0.0,
+      "B_low_prediction_harmful": 0.0,
+      "n_harmful_windows": 0,
+      "n_harmful_low_windows": 0,
+      "low_transition_verified": true,
+      "transition_disabled": false,
+      "n_cal_runs": 4
+    },
+    "20": {
+      "R": 51.74,
+      "B": 0.0,
+      "B_low": 0.0,
+      "F": 51.74,
+      "verified": true,
+      "R_read": [
+        51.74,
+        51.74
+      ],
+      "R_cpu_ui": [
+        51.74,
+        51.74
+      ],
+      "B_transition_raw": 6.98,
+      "B_low_transition_raw": null,
+      "B_transition_refined": null,
+      "B_prediction_harmful": 0.0,
+      "B_low_prediction_harmful": 0.0,
+      "n_harmful_windows": 0,
+      "n_harmful_low_windows": 0,
+      "low_transition_verified": true,
+      "transition_disabled": false,
+      "n_cal_runs": 4,
+      "transition_data": {
+        "source": "c3trans_v3trans_summary.json",
+        "cap_state": 58.72,
+        "n_runs": 3,
+        "max_jank_pct": 0.348,
+        "criterion": "extra_jank <= 1pp",
+        "pass": true
+      },
+      "low_transition_data": {
+        "source": "c3_p1_calibration_p1a.json",
+        "cap_state": 51.74,
+        "n_rounds": 6,
+        "criterion": "P1 预注册: 增量卡顿<=1pp 质量配对>=3/场景 且 low_frac>=0.8",
+        "pass": true,
+        "limitation": "P1 probe20 为低 cap 态持续 20ms 运行 (90s×6 轮, low_frac=1.0), 未含独立高→低转场轮; 开放依预注册规则, 路径 cap 证据 (path_conditional) 与 H>=0 预测门槛仍在线把关。"
+      }
+    },
+    "40": {
+      "R": 58.72,
+      "B": 0.0,
+      "B_low": null,
+      "F": null,
+      "verified": true,
+      "R_read": [
+        58.72,
+        51.74
+      ],
+      "R_cpu_ui": [
+        51.74,
+        51.74
+      ],
+      "B_transition_raw": 6.98,
+      "B_low_transition_raw": null,
+      "B_transition_refined": null,
+      "B_prediction_harmful": 6.976,
+      "B_low_prediction_harmful": 6.976,
+      "n_harmful_windows": 1117,
+      "n_harmful_low_windows": 1110,
+      "low_transition_verified": false,
+      "transition_disabled": false,
+      "n_cal_runs": 4,
+      "transition_data": {
+        "source": "c3trans_v3trans_summary.json",
+        "cap_state": 58.72,
+        "n_runs": 3,
+        "max_jank_pct": 0.232,
+        "criterion": "extra_jank <= 1pp",
+        "pass": true
+      }
+    },
+    "80": {
+      "R": 58.72,
+      "B": 0.0,
+      "B_low": null,
+      "F": null,
+      "verified": true,
+      "R_read": [
+        58.72,
+        51.74
+      ],
+      "R_cpu_ui": [
+        51.74,
+        51.74
+      ],
+      "B_transition_raw": 0.0,
+      "B_low_transition_raw": null,
+      "B_transition_refined": null,
+      "B_prediction_harmful": 6.976,
+      "B_low_prediction_harmful": 6.976,
+      "n_harmful_windows": 1117,
+      "n_harmful_low_windows": 1110,
+      "low_transition_verified": false,
+      "transition_disabled": false,
+      "n_cal_runs": 4,
+      "transition_data": {
+        "source": "c3trans_v3trans_summary.json",
+        "cap_state": 58.72,
+        "n_runs": 3,
+        "max_jank_pct": 0.294,
+        "criterion": "extra_jank <= 1pp",
+        "pass": true
+      }
+    }
+  },
+  "B_prediction_pp": 6.976,
+  "data_hash_sha256": "7aa554243d6620c1f54f3912cdd47339f1930510aedcc4dbeea6f538d8eed64d",
+  "note": "低 cap 20ms 已开放 (P2 起生效); 40/80 低档与 5ms 维持禁用; v2 原表保留供历史回放"
+}

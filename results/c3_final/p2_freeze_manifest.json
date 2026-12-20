@@ -1,0 +1,31 @@
+{
+  "stamp": "p2f5",
+  "candidate": "A+B",
+  "frozen_at": "2026-12-20 14:23:59",
+  "sha256": {
+    "heatinfer/c3_profile.py": "eb7f51cfdf335cd343e72e4c99a122880a8aaf17732ec69164f3e5ec1d0b2c21",
+    "heatinfer/c3_final_policy.py": "504d509cce6dc8652865b34c3a0b2459a14fe557d768028c6f93dffe38749157",
+    "heatinfer/c3_final_guards.py": "21464b35867d3837a60ee73be524cb97fcd6e7a02071bf397a65dc769a437d4b",
+    "heatinfer/run_c3_final.py": "5c07c3b95f28477456162ca2fef0959508f08a6bf8221da015f4be6ea2ffbe27",
+    "heatinfer/c3_policy.py": "35c5c59b36e70b58f102f2a24c5e1e4d8b8183432648873c85ace4a3152542e6",
+    "heatinfer/c3_state.py": "32140a527a53cf16b2119d5c2b3ac0ffd939cf88ee5bb16b0a47209966bebd47",
+    "heatinfer/c3_calibrate_fg.py": "c2fe9d1f2ce0afb28c6769d95b0df7a752fd5c96f2cd0280a52b8847068c4321",
+    "heatinfer/run_c3.py": "c24979ae585c6fb789b2ab2529b93340aff3e740fdaa57a9c40b5c5ab4453fc2",
+    "heatinfer/freeze_c2.py": "bd3b3bfbba4578db610e759cdc8c75743d9a122685859bd74f8b87d8011ffb13",
+    "heatinfer/perf_headroom.py": "849c88143c4abd30809d4650bbeaa433a31e1bde5445a93172f2be3d119a77fd",
+    "heatinfer/perf_residual.py": "2df3276045cef750f19b4f667ea524ee65deea62ab2aecb0fc151c5324bb1421",
+    "heatinfer/fit_c2_residual.py": "649949b71724a80c9f7b3c1160372d935d701a976a7edf337e86922afa036d23",
+    "heatinfer/scheduler.py": "bd1b4184dc11fe9b027e11e1e3aa2d29c8bfa442aaae0ce097ff9f6a0bd9b412",
+    "heatinfer/device.py": "1554adf02dba47bb8dd4754c2569342204d096c87f26e5819a2675df4395367d",
+    "heatinfer/collector.py": "bc707e7b6482b20d4920b8d1e8b8bda785e9165a249011ff1e47ad1a16a39fda",
+    "heatinfer/power_model.py": "807199d61239034fd80600e73b32f101f01c58325fa65abb4b95003aa956de06",
+    "heatinfer/c3_low20_open.py": "266430b47574a1a5bc869933b165a4b66fda54e2611e9744f356416f93ef23d0",
+    "results/c3_final/c3_demand_table_final.json": "96fcf8f636e257427ef17842c8f2dda95723cda7285bb5877f3473d50e3df5c0",
+    "results/c3_final/b_timing_verification.json": "42faef64325bf04d9635c94a8b39b2dcf1f93f90e40e1b624ec279324714af8f",
+    "results/c3_final/c3_p1_calibration_p1a.json": "5d43d75faa370a0387af394e5d3e5b8a1d856c6eb9dd021be525152b09e6c6f7",
+    "results/c3_final/c3_p1_quality_rules.json": "8210a8419cd26b9b529e447d90960ee21eb78ba3ef6d3645a517d8964aeee9be",
+    "results/c3_final/low20_opening_decision.json": "1314a83878c6247ba14e0cb125e3a1640698b544578e57aaabb4964d1c748e64",
+    "results/c3_final/ab_offline_comparison.json": "f4f3c58f4be3ea398db9eee6b9b50f152ef4b9015da13c9c4ceac7ac9ce2b6d3"
+  },
+  "refreeze_reason": "B早停竞态修复补全: 早停b_state.update保留上下文键(防核验KeyError); 退出/轮尾检查以gear键存在为前提(重启后pause无B上下文,进程崩溃仍按early_exit); 轮尾边界覆盖早停后到期"
+}

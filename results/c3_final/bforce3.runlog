@@ -1,0 +1,9 @@
+[phase] condition @ uptime 61852.9
+[phase] control @ uptime 61930.4
+[bforce] 强制 B #1 (机制验证, 非候选行为)
+[bforce] 强制 B #2 (机制验证, 非候选行为)
+[bforce] 强制 B #3 (机制验证, 非候选行为)
+[phase] recovery @ uptime 62024.8
+[collector] saved /home/xht/HeatInfer/data/c3final_P2_read_40.0C_r01_headroom_final_bforce3.csv, phases=[{'name': 'condition', 'start': 61852.89, 'end': 61858.71}, {'name': 'control', 'start': 61930.44, 'end': 62024.73}, {'name': 'recovery', 'start': 62024.84, 'end': 62045.9}]
+[c3_final] c3final_P2_read_40.0C_r01_headroom_final_bforce3 arm=headroom_final phase=P2 quiet0=39.92 jank=0.496 tps=15.208 ticks=22 abort=None
+[bforce] 完成 forced=3 stamp=bforce3

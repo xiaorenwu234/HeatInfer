@@ -1,0 +1,168 @@
+{
+ "pattern": "c3run_v3pilot_*_headroom_ticks.json",
+ "n_rounds": 8,
+ "old_replay": {
+  "matches": 339,
+  "total": 339,
+  "match_rate": 1.0,
+  "all_339": true,
+  "low_cap_20ms_requests": 30,
+  "mismatches": []
+ },
+ "new_authorization": {
+  "low_cap_requests": 62,
+  "blocked_count": 30,
+  "blocked_gears": {
+   "20": 30
+  },
+  "allowed_gears": {
+   "10": 32
+  },
+  "blocks_all_historical_low20": true,
+  "allowed_only_authorized_low": true,
+  "zero_unauthorized_passed": true,
+  "blocked_detail": [
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11222.51,
+    "cap": 51.744,
+    "request_ms": 20,
+    "reason": "migration_disabled"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11230.66,
+    "cap": 51.744,
+    "request_ms": 20,
+    "reason": "migration_disabled"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11256.9,
+    "cap": 51.744,
+    "request_ms": 20,
+    "reason": "migration_disabled"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11263.38,
+    "cap": 51.744,
+    "request_ms": 20,
+    "reason": "migration_disabled"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11276.27,
+    "cap": 51.744,
+    "request_ms": 20,
+    "reason": "migration_disabled"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11284.18,
+    "cap": 51.744,
+    "request_ms": 20,
+    "reason": "migration_disabled"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11303.59,
+    "cap": 51.744,
+    "request_ms": 20,
+    "reason": "migration_disabled"
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12219.97,
+    "cap": 51.744,
+    "request_ms": 20,
+    "reason": "migration_disabled"
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12257.42,
+    "cap": 51.744,
+    "request_ms": 20,
+    "reason": "migration_disabled"
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12294.84,
+    "cap": 51.744,
+    "request_ms": 20,
+    "reason": "migration_disabled"
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12307.46,
+    "cap": 51.744,
+    "request_ms": 20,
+    "reason": "migration_disabled"
+   },
+   {
+    "file": "c3run_v3pilot_07_headroom_ticks.json",
+    "t": 13545.8,
+    "cap": 51.744,
+    "request_ms": 20,
+    "reason": "migration_disabled"
+   },
+   {
+    "file": "c3run_v3pilot_07_headroom_ticks.json",
+    "t": 13570.1,
+    "cap": 51.744,
+    "request_ms": 20,
+    "reason": "migration_disabled"
+   },
+   {
+    "file": "c3run_v3pilot_07_headroom_ticks.json",
+    "t": 13604.32,
+    "cap": 51.744,
+    "request_ms": 20,
+    "reason": "migration_disabled"
+   },
+   {
+    "file": "c3run_v3pilot_07_headroom_ticks.json",
+    "t": 13639.7,
+    "cap": 51.744,
+    "request_ms": 20,
+    "reason": "migration_disabled"
+   },
+   {
+    "file": "c3run_v3pilot_11_headroom_ticks.json",
+    "t": 14946.12,
+    "cap": 51.744,
+    "request_ms": 20,
+    "reason": "migration_disabled"
+   },
+   {
+    "file": "c3run_v3pilot_11_headroom_ticks.json",
+    "t": 14993.19,
+    "cap": 51.744,
+    "request_ms": 20,
+    "reason": "migration_disabled"
+   },
+   {
+    "file": "c3run_v3pilot_11_headroom_ticks.json",
+    "t": 15009.41,
+    "cap": 51.744,
+    "request_ms": 20,
+    "reason": "migration_disabled"
+   },
+   {
+    "file": "c3run_v3pilot_11_headroom_ticks.json",
+    "t": 15014.31,
+    "cap": 51.744,
+    "request_ms": 20,
+    "reason": "migration_disabled"
+   },
+   {
+    "file": "c3run_v3pilot_11_headroom_ticks.json",
+    "t": 15036.88,
+    "cap": 51.744,
+    "request_ms": 20,
+    "reason": "migration_disabled"
+   }
+  ]
+ },
+ "note": "旧需求复现历史决策 (339/339, 含 30 次低cap 20ms); 新授权门拦截全部未授权低档 (20ms 低档禁用), 仅放行已授权 gear10 低档"
+}

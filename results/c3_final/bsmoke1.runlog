@@ -1,0 +1,32 @@
+[phase] condition @ uptime 59941.7
+[phase] control @ uptime 60061.7
+Traceback (most recent call last):
+  File "/home/xht/HeatInfer/heatinfer/run_c3_final.py", line 719, in <module>
+    main()
+    ~~~~^^
+  File "/home/xht/HeatInfer/heatinfer/run_c3_final.py", line 708, in main
+    run_round_final(args.arm, args.phase, args.temp, args.scene,
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    args.duration, args.offset, tag, profile,
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    frozen=args.frozen, recovery_s=args.recovery,
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    repeat=args.repeat, demand_path=args.demand,
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    b_enabled_override=False if args.disable_b else None)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xht/HeatInfer/heatinfer/run_c3_final.py", line 516, in run_round_final
+    npu.publish(action if action != -1 else -1)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xht/HeatInfer/heatinfer/scheduler.py", line 531, in publish
+    shell(self.device, f"deadline=$(awk '{{printf \"%.0f\", $1*1000+12000}}' /proc/uptime); "
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          f"printf '%d %s\\n' {sleep_ms} \"$deadline\" > {target}.tmp && mv {target}.tmp {target}", timeout=4)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xht/HeatInfer/heatinfer/scheduler.py", line 516, in shell
+    run.check_returncode()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/xht/miniconda3/lib/python3.14/subprocess.py", line 509, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+                             self.stderr)
+subprocess.CalledProcessError: Command '['/mnt/c/Android/platform-tools/adb.exe', '-s', '10ADB3295N000B3', 'shell', 'deadline=$(awk \'{printf "%.0f", $1*1000+12000}\' /proc/uptime); printf \'%d %s\\n\' -1 "$deadline" > /data/local/tmp/heatinfer_pace_c3final_P2_read_40.6C_r01_headroom_final_bsmoke1.ctl.tmp && mv /data/local/tmp/heatinfer_pace_c3final_P2_read_40.6C_r01_headroom_final_bsmoke1.ctl.tmp /data/local/tmp/heatinfer_pace_c3final_P2_read_40.6C_r01_headroom_final_bsmoke1.ctl']' returned non-zero exit status 1.

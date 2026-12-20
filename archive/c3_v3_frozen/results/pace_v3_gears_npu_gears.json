@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "model": "Qwen-2-0.5B-PowerServe-QNN29-8G3",
+  "gears": [
+    {
+      "sleep_ms": 0,
+      "equivalent_W": 12.577927770003,
+      "n": 16
+    },
+    {
+      "sleep_ms": 5,
+      "equivalent_W": 7.780631846034268,
+      "n": 16
+    },
+    {
+      "sleep_ms": 10,
+      "equivalent_W": 4.822226180513251,
+      "n": 15
+    },
+    {
+      "sleep_ms": 20,
+      "equivalent_W": 3.9945337565387087,
+      "n": 16
+    },
+    {
+      "sleep_ms": 40,
+      "equivalent_W": 3.455005611882098,
+      "n": 16
+    },
+    {
+      "sleep_ms": 80,
+      "equivalent_W": 1.833998776848066,
+      "n": 16
+    }
+  ],
+  "calibration_traces": [
+    "pace_v2_cal0_114954",
+    "pace_v2_cal5_124115",
+    "pace_v2_cal10_155748",
+    "pace_v2_cal20_161012",
+    "pace_v2_cal40_165702",
+    "pace_v2_cal80_171136"
+  ],
+  "source_gains": [
+    0.628823576648484,
+    1.4282,
+    0.4972,
+    10.050316555137744
+  ],
+  "cpu_gain_note": "cact-weighted, fitted on pace_cact_cpu_192045 (1.5549->1.4282)",
+  "joint_cpu_fit": {
+    "cpu_gain": 3.410131801266151,
+    "gears_W": {
+      "0": 6.542359240130182,
+      "5": 6.622510437570611,
+      "10": 3.7447155098929468,
+      "20": 3.1760128009856827,
+      "40": 2.7047561694676148,
+      "80": 1.2845487622342386
+    },
+    "calibration_rmse_C": 0.06817751915181969,
+    "monotone_gears": false,
+    "note": "diagnostic only; published gears keep the fixed three-source CPU gain"
+  },
+  "calibration_rmse_C": 0.08487791336947409
+}

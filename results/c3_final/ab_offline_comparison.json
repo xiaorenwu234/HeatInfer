@@ -1,0 +1,1574 @@
+{
+ "pattern": "c3run_v3pilot_*_headroom_ticks.json",
+ "n_ticks": 339,
+ "approximate": true,
+ "approximate_note": "旧 tick 仅含部分 M3 特征, per_gear 反推 per_candidate 为近似; 不给未执行动作计真实收益 (§3)。",
+ "candidate_A": {
+  "n_changes_vs_v3": 47,
+  "change_rate": 0.1386,
+  "A_reasons": {
+   "accelerate_direct": 8,
+   "hold": 100,
+   "no_feasible_gear": 187,
+   "recover_fastest_feasible": 17,
+   "quiet_redline": 27
+  },
+  "gear_shifts": {
+   "40->10": 8,
+   "20->10": 19,
+   "20->-1": 20
+  },
+  "changes_detail": [
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11158.35,
+    "v3": 40,
+    "A": 10,
+    "A_reason": "accelerate_direct",
+    "cap": 58.721,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11162.96,
+    "v3": 20,
+    "A": 10,
+    "A_reason": "hold",
+    "cap": 58.721,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11222.51,
+    "v3": 20,
+    "A": -1,
+    "A_reason": "no_feasible_gear",
+    "cap": 51.744,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11230.66,
+    "v3": 20,
+    "A": 10,
+    "A_reason": "recover_fastest_feasible",
+    "cap": 51.744,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11256.9,
+    "v3": 20,
+    "A": -1,
+    "A_reason": "no_feasible_gear",
+    "cap": 51.744,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11263.38,
+    "v3": 20,
+    "A": -1,
+    "A_reason": "no_feasible_gear",
+    "cap": 51.744,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11276.27,
+    "v3": 20,
+    "A": -1,
+    "A_reason": "no_feasible_gear",
+    "cap": 51.744,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11284.18,
+    "v3": 20,
+    "A": -1,
+    "A_reason": "no_feasible_gear",
+    "cap": 51.744,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11303.59,
+    "v3": 20,
+    "A": -1,
+    "A_reason": "no_feasible_gear",
+    "cap": 51.744,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12152.23,
+    "v3": 40,
+    "A": 10,
+    "A_reason": "accelerate_direct",
+    "cap": 58.721,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12155.38,
+    "v3": 20,
+    "A": 10,
+    "A_reason": "hold",
+    "cap": 58.721,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12219.97,
+    "v3": 20,
+    "A": -1,
+    "A_reason": "no_feasible_gear",
+    "cap": 51.744,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12257.42,
+    "v3": 20,
+    "A": 10,
+    "A_reason": "recover_fastest_feasible",
+    "cap": 51.744,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12294.84,
+    "v3": 20,
+    "A": 10,
+    "A_reason": "recover_fastest_feasible",
+    "cap": 51.744,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12307.46,
+    "v3": 20,
+    "A": -1,
+    "A_reason": "no_feasible_gear",
+    "cap": 51.744,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_07_headroom_ticks.json",
+    "t": 13497.41,
+    "v3": 40,
+    "A": 10,
+    "A_reason": "accelerate_direct",
+    "cap": 58.721,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_07_headroom_ticks.json",
+    "t": 13502.02,
+    "v3": 20,
+    "A": 10,
+    "A_reason": "hold",
+    "cap": 58.721,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_07_headroom_ticks.json",
+    "t": 13545.8,
+    "v3": 20,
+    "A": -1,
+    "A_reason": "no_feasible_gear",
+    "cap": 51.744,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_07_headroom_ticks.json",
+    "t": 13570.1,
+    "v3": 20,
+    "A": 10,
+    "A_reason": "recover_fastest_feasible",
+    "cap": 51.744,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_07_headroom_ticks.json",
+    "t": 13604.32,
+    "v3": 20,
+    "A": 10,
+    "A_reason": "recover_fastest_feasible",
+    "cap": 51.744,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_07_headroom_ticks.json",
+    "t": 13639.7,
+    "v3": 20,
+    "A": -1,
+    "A_reason": "no_feasible_gear",
+    "cap": 51.744,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_11_headroom_ticks.json",
+    "t": 14871.91,
+    "v3": 40,
+    "A": 10,
+    "A_reason": "accelerate_direct",
+    "cap": 58.721,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_11_headroom_ticks.json",
+    "t": 14876.64,
+    "v3": 20,
+    "A": 10,
+    "A_reason": "hold",
+    "cap": 58.721,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_11_headroom_ticks.json",
+    "t": 14946.12,
+    "v3": 20,
+    "A": 10,
+    "A_reason": "recover_fastest_feasible",
+    "cap": 51.744,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_11_headroom_ticks.json",
+    "t": 14993.19,
+    "v3": 20,
+    "A": 10,
+    "A_reason": "recover_fastest_feasible",
+    "cap": 51.744,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_11_headroom_ticks.json",
+    "t": 15009.41,
+    "v3": 20,
+    "A": -1,
+    "A_reason": "no_feasible_gear",
+    "cap": 51.744,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_11_headroom_ticks.json",
+    "t": 15014.31,
+    "v3": 20,
+    "A": -1,
+    "A_reason": "no_feasible_gear",
+    "cap": 51.744,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_11_headroom_ticks.json",
+    "t": 15036.88,
+    "v3": 20,
+    "A": 10,
+    "A_reason": "recover_fastest_feasible",
+    "cap": 51.744,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_12_headroom_ticks.json",
+    "t": 15218.41,
+    "v3": 40,
+    "A": 10,
+    "A_reason": "accelerate_direct",
+    "cap": 58.721,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_12_headroom_ticks.json",
+    "t": 15223.39,
+    "v3": 20,
+    "A": 10,
+    "A_reason": "hold",
+    "cap": 58.721,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_12_headroom_ticks.json",
+    "t": 15355.49,
+    "v3": 20,
+    "A": 10,
+    "A_reason": "recover_fastest_feasible",
+    "cap": 51.744,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_12_headroom_ticks.json",
+    "t": 15392.89,
+    "v3": 20,
+    "A": -1,
+    "A_reason": "no_feasible_gear",
+    "cap": 51.744,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_15_headroom_ticks.json",
+    "t": 16220.15,
+    "v3": 40,
+    "A": 10,
+    "A_reason": "accelerate_direct",
+    "cap": 58.721,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_15_headroom_ticks.json",
+    "t": 16225.21,
+    "v3": 20,
+    "A": 10,
+    "A_reason": "hold",
+    "cap": 58.721,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_15_headroom_ticks.json",
+    "t": 16255.35,
+    "v3": 20,
+    "A": -1,
+    "A_reason": "no_feasible_gear",
+    "cap": 58.721,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_15_headroom_ticks.json",
+    "t": 16320.51,
+    "v3": 20,
+    "A": -1,
+    "A_reason": "no_feasible_gear",
+    "cap": 51.744,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_15_headroom_ticks.json",
+    "t": 16383.09,
+    "v3": 20,
+    "A": -1,
+    "A_reason": "no_feasible_gear",
+    "cap": 51.744,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_19_headroom_ticks.json",
+    "t": 17565.84,
+    "v3": 40,
+    "A": 10,
+    "A_reason": "accelerate_direct",
+    "cap": 58.721,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_19_headroom_ticks.json",
+    "t": 17570.42,
+    "v3": 20,
+    "A": 10,
+    "A_reason": "hold",
+    "cap": 58.721,
+    "approximate": true
+   },
+   {
+    "file": "c3run_v3pilot_19_headroom_ticks.json",
+    "t": 17647.82,
+    "v3": 20,
+    "A": -1,
+    "A_reason": "no_feasible_gear",
+    "cap": 51.744,
+    "approximate": true
+   }
+  ]
+ },
+ "candidate_B": {
+  "n_triggers": 187,
+  "trigger_rate": 0.5516,
+  "trigger_reasons": {
+   "A_has_feasible_gear": 125,
+   "A_no_feasible_not_touched": 187,
+   "guard_pause:quiet_redline": 27
+  },
+  "short_run_s": 8.0,
+  "short_pause_s": 4.0,
+  "real_benefit_counted": false,
+  "triggers_detail": [
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11209.51,
+    "cap": 51.744,
+    "quiet": 41.188,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11214.4,
+    "cap": 51.744,
+    "quiet": 41.3,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11217.58,
+    "cap": 51.744,
+    "quiet": 41.358,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11222.51,
+    "cap": 51.744,
+    "quiet": 41.397,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11225.84,
+    "cap": 51.744,
+    "quiet": 41.391,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11241.26,
+    "cap": 51.744,
+    "quiet": 41.293,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11244.52,
+    "cap": 51.744,
+    "quiet": 41.312,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11249.23,
+    "cap": 51.744,
+    "quiet": 41.325,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11252.33,
+    "cap": 51.744,
+    "quiet": 41.351,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11256.9,
+    "cap": 51.744,
+    "quiet": 41.358,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11263.38,
+    "cap": 51.744,
+    "quiet": 41.312,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11268.28,
+    "cap": 51.744,
+    "quiet": 41.293,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11272.99,
+    "cap": 51.744,
+    "quiet": 41.306,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11276.27,
+    "cap": 51.744,
+    "quiet": 41.312,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11284.18,
+    "cap": 51.744,
+    "quiet": 41.325,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11289.04,
+    "cap": 51.744,
+    "quiet": 41.325,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11292.33,
+    "cap": 51.744,
+    "quiet": 41.325,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11295.52,
+    "cap": 51.744,
+    "quiet": 41.365,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11300.35,
+    "cap": 51.744,
+    "quiet": 41.397,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11303.59,
+    "cap": 51.744,
+    "quiet": 41.391,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11319.72,
+    "cap": 51.744,
+    "quiet": 41.312,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11322.92,
+    "cap": 51.744,
+    "quiet": 41.339,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11327.75,
+    "cap": 51.744,
+    "quiet": 41.397,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_00_headroom_ticks.json",
+    "t": 11330.94,
+    "cap": 51.744,
+    "quiet": 41.436,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12199.15,
+    "cap": 51.744,
+    "quiet": 41.188,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12203.84,
+    "cap": 51.744,
+    "quiet": 41.312,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12208.64,
+    "cap": 51.744,
+    "quiet": 41.43,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12211.77,
+    "cap": 51.744,
+    "quiet": 41.456,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12215.17,
+    "cap": 51.744,
+    "quiet": 41.469,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12219.97,
+    "cap": 51.744,
+    "quiet": 41.456,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12231.49,
+    "cap": 51.744,
+    "quiet": 41.358,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12236.26,
+    "cap": 51.744,
+    "quiet": 41.378,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12241.14,
+    "cap": 51.744,
+    "quiet": 41.423,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12244.48,
+    "cap": 51.744,
+    "quiet": 41.43,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12249.47,
+    "cap": 51.744,
+    "quiet": 41.436,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12252.72,
+    "cap": 51.744,
+    "quiet": 41.404,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12273.54,
+    "cap": 51.744,
+    "quiet": 41.28,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12276.77,
+    "cap": 51.744,
+    "quiet": 41.312,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12280.16,
+    "cap": 51.744,
+    "quiet": 41.358,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   },
+   {
+    "file": "c3run_v3pilot_03_headroom_ticks.json",
+    "t": 12285.02,
+    "cap": 51.744,
+    "quiet": 41.404,
+    "triggered": true,
+    "reason": "A_no_feasible_not_touched",
+    "candidate_gears": [
+     {
+      "gear": 10,
+      "authorized": true,
+      "auth_reason": "ok"
+     },
+     {
+      "gear": 20,
+      "authorized": false,
+      "auth_reason": "migration_disabled"
+     }
+    ],
+    "authorized_short_gears": [
+     10
+    ],
+    "short_run_s": 8.0,
+    "short_pause_s": 4.0,
+    "approximate": true,
+    "real_benefit_counted": false,
+    "note": "短动作可行性与峰温须真机时序证明; 旧 tick 缺完整温度路径, 仅授权层近似"
+   }
+  ],
+  "enabled": true,
+  "timing_verification": {
+   "forced_expiry_all_rc75_log_verified": true,
+   "overshoot_max_s": 0.22,
+   "overshoot_bound_s": 1.0,
+   "overshoot_bounded": true,
+   "gear_delay_max_s": 0.059,
+   "gear_delay_bound_s": 1.5,
+   "gear_delay_bounded": true,
+   "compute_within_budget": true
+  },
+  "conservative_prefix_overshoot_s": 0.22,
+  "enable_condition": "须 c3_final_b_timing 真机时序证明 (按 uptime 强制到期+过期日志+旧挡延迟有界+不超计算预算); 未证明前禁用 B 回退 A (§3B)。"
+ },
+ "support_range": {
+  "migration_matrix": {
+   "high": {
+    "5": "disabled",
+    "10": "allowed",
+    "20": "path_conditional",
+    "40": "allowed",
+    "80": "allowed"
+   },
+   "low": {
+    "5": "disabled",
+    "10": "allowed",
+    "20": "disabled",
+    "40": "disabled",
+    "80": "disabled"
+   }
+  },
+  "authorized_gears_by_cap_tier": {
+   "high": [
+    10,
+    20,
+    40,
+    80
+   ],
+   "low": [
+    10
+   ]
+  },
+  "low_cap_20ms_status": "新标定合格前禁用 (§2.1.3); P1 probe20 质量配对通过可作开放依据, 开放须更新需求表 B_low/low_verified (P2 前)",
+  "p1_absolute_fluency_target_pp": {
+   "read": 0.6104,
+   "burst": 2.0921
+  },
+  "p1_valid_pairs": {
+   "read": 3,
+   "burst": 3
+  }
+ },
+ "decision": {
+  "selected_candidate": "A+B",
+  "rationale": "B 真机时序证明全部门槛满足 (强制到期 rc=75+过期日志可核验+停载过冲有界+旧挡延迟有界+附加模型不超预算), 按 §3B 升级为 A+B; 短动作 8s 运行/4s 暂停, 保守前缀过冲取实测上界。离线 B 触发刻画仅近似, 不计未执行动作真实收益。 唯一候选在筛选 (P2) 前固定, 不在同批挑最高分版本。",
+  "b_timing_source": "/home/xht/HeatInfer/results/c3_final/b_timing_verification.json"
+ }
+}

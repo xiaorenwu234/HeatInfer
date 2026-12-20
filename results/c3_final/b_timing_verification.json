@@ -1,0 +1,195 @@
+{
+ "stamp": "bt2",
+ "lease_s": 8.0,
+ "short_run_s": 8.0,
+ "short_pause_s": 4.0,
+ "forced_expiry": [
+  {
+   "gear": 10,
+   "lease_s": 8.0,
+   "tag": "btiming_bt2_g10_t1",
+   "running_confirmed": true,
+   "deadline_s": 58874.8,
+   "lease_ended_log": true,
+   "exit_uptime": 58875.0,
+   "rc": 75,
+   "overshoot_s": 0.2,
+   "pace_events": [
+    [
+     "58862587",
+     "10"
+    ],
+    [
+     "58869679",
+     "10"
+    ]
+   ]
+  },
+  {
+   "gear": 10,
+   "lease_s": 8.0,
+   "tag": "btiming_bt2_g10_t2",
+   "running_confirmed": true,
+   "deadline_s": 58893.99,
+   "lease_ended_log": true,
+   "exit_uptime": 58894.19,
+   "rc": 75,
+   "overshoot_s": 0.2,
+   "pace_events": [
+    [
+     "58881496",
+     "10"
+    ],
+    [
+     "58888580",
+     "10"
+    ]
+   ]
+  },
+  {
+   "gear": 10,
+   "lease_s": 8.0,
+   "tag": "btiming_bt2_g10_t3",
+   "running_confirmed": true,
+   "deadline_s": 58912.98,
+   "lease_ended_log": true,
+   "exit_uptime": 58913.19,
+   "rc": 75,
+   "overshoot_s": 0.21,
+   "pace_events": [
+    [
+     "58900741",
+     "10"
+    ],
+    [
+     "58907874",
+     "10"
+    ]
+   ]
+  },
+  {
+   "gear": 20,
+   "lease_s": 8.0,
+   "tag": "btiming_bt2_g20_t1",
+   "running_confirmed": true,
+   "deadline_s": 58932.15,
+   "lease_ended_log": true,
+   "exit_uptime": 58932.36,
+   "rc": 75,
+   "overshoot_s": 0.21,
+   "pace_events": [
+    [
+     "58919921",
+     "20"
+    ],
+    [
+     "58929773",
+     "20"
+    ]
+   ]
+  },
+  {
+   "gear": 20,
+   "lease_s": 8.0,
+   "tag": "btiming_bt2_g20_t2",
+   "running_confirmed": true,
+   "deadline_s": 58951.16,
+   "lease_ended_log": true,
+   "exit_uptime": 58951.38,
+   "rc": 75,
+   "overshoot_s": 0.22,
+   "pace_events": [
+    [
+     "58938974",
+     "20"
+    ],
+    [
+     "58948864",
+     "20"
+    ]
+   ]
+  },
+  {
+   "gear": 20,
+   "lease_s": 8.0,
+   "tag": "btiming_bt2_g20_t3",
+   "running_confirmed": true,
+   "deadline_s": 58970.22,
+   "lease_ended_log": true,
+   "exit_uptime": 58970.44,
+   "rc": 75,
+   "overshoot_s": 0.22,
+   "pace_events": [
+    [
+     "58957941",
+     "20"
+    ],
+    [
+     "58967755",
+     "20"
+    ]
+   ]
+  }
+ ],
+ "gear_change_delay": [
+  {
+   "tag": "btiming_bt2_gd1",
+   "from": 10,
+   "to": 20,
+   "write_uptime": 58980.23,
+   "change_event_uptime": 58980.264,
+   "gear_delay_s": 0.034,
+   "pace_events": [
+    [
+     58977.063,
+     10
+    ],
+    [
+     58980.264,
+     20
+    ]
+   ]
+  },
+  {
+   "tag": "btiming_bt2_gd2",
+   "from": 10,
+   "to": 20,
+   "write_uptime": 58995.4,
+   "change_event_uptime": 58995.459,
+   "gear_delay_s": 0.059,
+   "pace_events": [
+    [
+     58992.225,
+     10
+    ],
+    [
+     58995.459,
+     20
+    ]
+   ]
+  }
+ ],
+ "compute_budget": {
+  "n": 200,
+  "p95_ms": 0.0246,
+  "max_ms": 2.972,
+  "budget_ms": 100.0,
+  "within_budget": true
+ },
+ "gates": {
+  "forced_expiry_all_rc75_log_verified": true,
+  "overshoot_max_s": 0.22,
+  "overshoot_bound_s": 1.0,
+  "overshoot_bounded": true,
+  "gear_delay_max_s": 0.059,
+  "gear_delay_bound_s": 1.5,
+  "gear_delay_bounded": true,
+  "compute_within_budget": true
+ },
+ "decision": {
+  "b_enabled": true,
+  "selected_candidate": "A+B",
+  "rationale": "全部 §3B 时序门槛满足, B 可启用 (8s 运行/4s 暂停, 停载延迟上界 0.22s)",
+  "conservative_prefix_overshoot_s": 0.22
+ }
+}

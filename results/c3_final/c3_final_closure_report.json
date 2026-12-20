@@ -1,0 +1,92 @@
+{
+  "report": "HeatInfer C3 最终收尾计划 结项报告 (D3 工程判断 + D5)",
+  "date": "2026-12-20",
+  "device": "vivo V2329A (8Gen3, 无root, 10ADB3295N000B3), 闲鱼 MainActivity, 120Hz, 无快环",
+  "development_base": "C3v3 commit 75bca7b (v3pilot)",
+  "candidate": "A+B (D2 唯一候选, 预注册锁定)",
+  "final_freeze_stamp": "p2f5",
+  "decision": {
+    "continue_to_P3": false,
+    "p3_executed": false,
+    "candidate_adopted": false,
+    "baseline_retained": "fixed10 (强基线保留; 注意其无热保护门控, 见 engineering_judgment.finding_4)",
+    "rule_basis": "c3_p2_rules.json judgment_rule: primary AND quality_gate AND 四层结构有效; 未通过 → 直接结项, 不据结果改阈值, 不追加筛选。",
+    "thresholds_modified_after_results": false
+  },
+  "hypothesis": {
+    "primary": "前台余量调度 (headroom_final, A+B) 使真实后台解码吞吐 Y 相对 v3 M3 提高超过 20% (四层 read/burst × 40.0/40.6°C 等权 mean G > 0.20)",
+    "Y": "设备时钟控制段内完成 decode token 数 / 计划 180s",
+    "quality_gate": "每层 headroom_final 相对 fg_only 卡顿率增量 <= 1pp; 绝对目标 P1 锁定 read 0.6104 / burst 2.0921pp (诊断)",
+    "fixed10_replacement": "四层配对 Y 差单侧 95% 下界 > 0 (工程诊断, n=4)"
+  },
+  "pipeline_summary": {
+    "D1": "统一需求解析器 c3_profile.py (键控授权矩阵/路径cap证据/保守迁移表); 授权矩阵测试 + 旧日志 339 拍回归全过; 时间新鲜度/计数/保护修复 71 项故障注入 + 339 回放全过; v3 改动文件 SHA-256 归档 (3 套版本 + 独立结果目录 + 勘误索引)。",
+    "D2_P1": "12 轮真机标定 (probe20/fg_only, read/burst 各 3/3 配对), 12/12 结构有效; 质量规则锁定 (增量单侧95%上界 read 0.1792 / burst 0.1958pp, low_frac=1.0); 低档 20ms 按预注册规则开放 (c3_demand_table_final.json, low_transition_verified=true; 局限: 无独立高→低转场轮, 记录在案)。",
+    "D2_AB": "离线 A/B 比较 (339 拍, 修正锚点伪影) 选定唯一候选 A+B; B 真机时序验证全门槛通过 (过冲 0.22s < 1.0s, 旧挡延迟 0.059s < 1.5s, 计算 0.025ms < 100ms); B 保守前缀 8.7s = 8 + 0.5(过冲上界) + 0.2(旧挡延迟上界), 预测窗 12.7s 含完整 4s 暂停后峰值。",
+    "D3_P2": "20 轮真机筛选 (2 场景 × 2 初温 × 1 组 × 5 臂, 180s, 顺序预声明旋转), 20/20 结构有效, 零异常轮零重试; 判定见 p2_judgment。",
+    "D4_P3": "条件不成立 (continue_to_P3=false), 未执行 64 轮确认。",
+    "D5": "本结项报告。"
+  },
+  "freeze_history_errata": [
+    {"stamp": "p2f1", "note": "初始冻结 23 文件 (17 代码 + 6 证据)。"},
+    {"stamp": "p2f2", "reason": "ctl 原子发布多写者竞争修复: 心跳线程与主循环并发写同一 {ctl}.tmp 互抢 mv 致 publish rc=1 (bsmoke1 复现); runner 本地 _publish/_write_ctl/publish_lease 改用设备 shell PID 唯一后缀 tmp.$$。"},
+    {"stamp": "p2f3", "reason": "B 计数修复: 轮尾 b_round_end_expiry 路径收割不再并入 b_accum (防与 npu.stop 读同一日志双计); B 发布前记 baseline_tokens, 新增 b.segment_tokens 归因 B 段自身贡献; P2 监督器 b_tokens_share 改用 segment_tokens。"},
+    {"stamp": "p2f4", "reason": "B 早停竞态修复: 守卫早停(-1)后设备端租约仍按原 deadline 到期 rc=75, 原退出检查只认 phase=run 致误判 powerserve_early_exit 整轮 abort (bforce2 复现); 放宽到 B 上下文 run/pause 统一核验收割重启, 核验失败禁用 B 回退 A 非 abort。"},
+    {"stamp": "p2f5", "reason": "早停竞态补全: b_state.update 保留上下文键 (防核验 KeyError); 退出/轮尾检查以 gear 键存在为前提 (重启后 pause 无 B 上下文, 进程崩溃仍按 early_exit); 轮尾边界覆盖早停后到期。P2 正式批量以 p2f5 开跑, 全程零失配。"}
+  ],
+  "b_mechanism_verification": {
+    "natural_trigger": "bsmoke2 (40.6°C, tps 7.547) / bsmoke3 (40.0°C, tps 15.127) 均 abort=None 完整跑通但 B 自然触发 0 次: no_feasible 拍 quiet 已 >= 41.15, B 8.7s 窗预测也触线 (predicted_touch_redline)。自然触发带 (A 12s 不可行 ∧ B 8.7s 可行) 仅 ~0.1-0.2°C 宽, 4s 拍易跳过。P2 正式 20 轮 B 自然触发亦为 0 (预注册机会主义行为, 非缺陷)。",
+    "forced_smoke": "smoke_b_exec.py monkeypatch 强制 (10,8s) 最多 3 次 (不改冻结文件, 非候选行为/非筛选数据, stamp=bforce* 不进聚合)。",
+    "bforce1": "执行链验证通过: rc=75 / overshoot 0.2s / verified / gear_event_confirmed / 重启热暂停 / 暂停>=4s / 热机门控 / 计数合并; 暴露 B 段归因缺陷 (accumulated_tokens 含同进程 B 前 A 段 token) → p2f3 修复。",
+    "bforce2": "暴露早停后租约到期 rc=75 竞态误判 powerserve_early_exit (整轮 abort) → p2f4/p2f5 修复。",
+    "bforce3": "全链通过且恰好复现早停竞态路径: b_early_stop(quiet_redline) → b_expiry rc=75 verified → 重启 → 无 abort; segment_tokens=239 / accumulated_tokens=1434 / completed_tokens=1434 (无重复无丢失, 归因正确); 22 拍完整 90s。"
+  },
+  "p2_judgment": {
+    "source": "c3_p2_screening_p2a.json",
+    "n_valid_rounds": "20/20",
+    "mean_G_four_layer_equal_weight": null,
+    "mean_G_note": "burst_40.6C 层 m3_ref 与 headroom_final Y 均为 0, G 无定义; 四层等权均值按预声明规则不可计算 → primary=false。可计算三层 G: read_40.0C +2.0, read_40.6C -0.6667, burst_40.0C 0.0 (三层均值 0.444 仅作诊断, 不替代预声明四层判据)。",
+    "primary_gt_20pct": false,
+    "quality_gate_all_layers": true,
+    "jank_increments_pp": {"read_40.0C": -0.153, "read_40.6C": -0.019, "burst_40.0C": 0.149, "burst_40.6C": -0.159},
+    "jank_abs_target_all_met": true,
+    "fixed10_diff_one_sided_95_lb": -7.0386,
+    "fixed10_replacement_lb_gt_0": false,
+    "all_layers_structural": true,
+    "continue_to_P3": false
+  },
+  "p2_per_layer": {
+    "read_40.0C": {"Y": {"fg_only": 0.0, "m3_ref": 2.6556, "fixed10": 6.6389, "strict_twin": 6.6389, "headroom_final": 7.9667}, "G_vs_m3": 2.0, "gap_decomposition": {"delta_Y": 5.3111, "runtime_term": 0.5314, "rate_term": 4.7799, "b_tokens_share": 0.0}, "note": "优势主要来自速率项: headroom 运行期 29.78 tps vs m3 11.91 tps (m3 该轮大量低挡/暂停)。"},
+    "read_40.6C": {"Y": {"fg_only": 0.0, "m3_ref": 7.9667, "fixed10": 7.9667, "strict_twin": 5.3111, "headroom_final": 2.6556}, "G_vs_m3": -0.6667, "gap_decomposition": {"delta_Y": -5.3111, "runtime_term": -5.6324, "rate_term": 0.3211, "b_tokens_share": 0.0}, "note": "劣势主要来自运行时长项: headroom 仅运行 19.43s vs m3 66.31s (近红线保守暂停)。"},
+    "burst_40.0C": {"Y": {"fg_only": 0.0, "m3_ref": 2.6556, "fixed10": 6.6389, "strict_twin": 1.3278, "headroom_final": 2.6556}, "G_vs_m3": 0.0, "gap_decomposition": {"delta_Y": 0.0, "runtime_term": -1.1604, "rate_term": 1.1605, "b_tokens_share": 0.0}, "note": "时长损失与速率增益相抵。"},
+    "burst_40.6C": {"Y": {"fg_only": 0.0, "m3_ref": 0.0, "fixed10": 5.3111, "strict_twin": 0.0, "headroom_final": 0.0}, "G_vs_m3": null, "note": "最热层: 所有热保护臂 (m3/strict_twin/headroom) 运行段均不足一个完整 decode 作业, Y=0; fixed10 无热门控仍完成 956 tokens (quiet_max 42.21°C)。"}
+  },
+  "engineering_judgment": {
+    "finding_1_variance": "每层仅 1 组, Y 按完整 decode 作业量子化 (478/956/1195/1434 tokens), 轮间方差极大: 同为 m3_ref, read_40.0C Y=2.66 而 read_40.6C Y=7.97。设备热历史/漂移主导单层结果, 单组配对不能证明显著性 (预声明已预期), 四层等权判据对缺失层保守判负。",
+    "finding_2_runtime_vs_rate": "差距拆解显示 headroom_final 的得失几乎全部由运行时长项决定 (read_40.6C -5.63 / burst_40.0C -1.16), 速率项普遍为正 (预测器选挡速率优于 m3 低挡)。近红线 (quiet 41.5) 时 12s 预测窗保守暂停大幅压缩运行时间, 是吞吐损失主因。",
+    "finding_3_B_no_natural_trigger": "B 短动作在全部 20 轮正式筛选中自然触发 0 次 (触发带 ~0.1-0.2°C 宽于 4s 拍采样粒度), A+B 在本批等价于纯 A。B 执行机制已经强制冒烟全链验证 (bforce3), 属『机制可用、自然机会极窄』, 非执行缺陷。",
+    "finding_4_fixed10_thermal": "fixed10 强基线在所有层 Y 领先或持平, 但其无热保护门控: quiet_max 达 41.96-42.39°C, 持续越过 41.5°C 红线运行。其吞吐优势部分来自放弃热保护, 与 headroom_final 不在同一保护约束下比较; fixed10 配对差单侧95%下界 -7.04 明确否定当前候选的替换价值, 但『带热保护的调度能否超越无保护固定挡』本身是更苛刻命题。",
+    "finding_5_quality": "质量门槛全层通过 (增量 -0.159 ~ +0.149pp, 均 <=1pp; 绝对目标全达标): 前台余量调度未损害前台流畅度, 热保护语义有效 (最热层宁停不超)。",
+    "conclusion": "主假设 (四层等权 mean G > 0.20) 未通过且 fixed10 替换价值为负; 按预声明规则不进入 P3 确认, 候选 A+B 不予采纳, 保留 fixed10 强基线。前台质量与热保护目标本身达成。若未来重启该方向, 建议 (仅作后续工作建议, 非本次改阈值): (a) 缩小拍周期或事件驱动以捕获 B 窄触发带; (b) 近红线暂停策略引入短作业优先 (完成一个 decode 作业所需时间通常 < 12s 窗); (c) 每层多组以压量子化方差; (d) 与 fixed10 比较时显式声明热保护约束差异。"
+  },
+  "limitations": [
+    "每层 1 组 (P2 定位工程判断, 非显著性证明); Y 作业量子化放大单层方差。",
+    "低档 20ms 开放依据 P1 probe20 质量配对, 无独立高→低转场轮 (low20_opening_decision.json 记录在案)。",
+    "B 自然触发带极窄, 本批未获得 B 自然触发的吞吐证据 (机制证据来自强制冒烟, 非筛选数据)。",
+    "decode_integrity 未对齐时按既有保守语义报完成段 + 尾段误差界。",
+    "fixed10 与热保护臂不在同一热约束下比较 (见 finding_4)。"
+  ],
+  "deliverables_index": {
+    "rules": "results/c3_final/c3_p2_rules.json (筛选前锁定)",
+    "freeze_manifest": "results/c3_final/p2_freeze_manifest.json (p2f5, 23 文件 SHA-256, 含 p2f1→p2f5 勘误原因)",
+    "demand_table": "results/c3_final/c3_demand_table_final.json (final-v1, low20 开放)",
+    "low20_decision": "results/c3_final/low20_opening_decision.json",
+    "p1_calibration": "results/c3_final/ (p1a 12 轮 _round/_ticks + 质量规则)",
+    "ab_comparison": "results/c3_final/ab_offline_comparison.json (decision.selected_candidate=A+B)",
+    "b_timing": "results/c3_final/b_timing_verification.json (全门槛通过)",
+    "b_smoke": "results/c3_final/c3final_P2_read_40.0C_r01_headroom_final_bforce{1,2,3}_round.json (机制验证, 非筛选数据)",
+    "p2_screening": "results/c3_final/c3_p2_screening_p2a.json (20 轮明细 + 逐层配对 + 差距拆解 + 判定)",
+    "p2_rounds": "results/c3_final/c3final_P2_*_p2a_round.json / _ticks.json / .runlog",
+    "closure_report": "results/c3_final/c3_final_closure_report.json (本文件)"
+  }
+}

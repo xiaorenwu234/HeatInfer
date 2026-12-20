@@ -1,0 +1,78 @@
+{
+  "plan_ref": "HeatInfer C3 最终收尾计划 §4 P1",
+  "locked_before_candidates": true,
+  "lock_stamp": "2026-12-20",
+  "note": "质量规则在看候选结果之前锁定 (先写规则再看候选结果)。绝对流畅度目标以 fg_only 独立前台对照标定后锁定, 不根据正式候选结果回改阈值。缺测维持禁用, 不重复补跑直到通过。",
+  "schedule": {
+    "scenes": [
+      "read",
+      "burst"
+    ],
+    "repeats": 3,
+    "arms": [
+      "fg_only",
+      "probe20"
+    ],
+    "init_temp_C": 40.6,
+    "duration_s": 90,
+    "total_rounds": 12,
+    "preprocess": "10ms NPU + 前台滚动自然进入 51.74% 低档 (quiet 跨 41.11); quiet>=41.5 或超时放弃, 不制造低档"
+  },
+  "valid_round": {
+    "abort_reason_null": true,
+    "no_powerserve_early_exit": true,
+    "action_completion_min": 0.99,
+    "action_timing_err_p95_max_s": 1.5,
+    "probe20_low_cap_tick_fraction_min": 0.8,
+    "probe20_low_cap_at_action_required": true,
+    "preprocess_exit_cap_tier": "low",
+    "preprocess_exit_quiet_max_C": 41.5
+  },
+  "valid_pair": {
+    "min_pairs_per_scene": 3,
+    "both_arms_valid": true,
+    "same_scene_repeat": true,
+    "both_preprocess_exit_low": true,
+    "both_arms_structurally_valid": true,
+    "quality_pass_required": true
+  },
+  "absolute_fluency_target": {
+    "metric": "jank_pct",
+    "source": "fg_only 独立前台对照 (无后台) 的 P1 实测基线, 分场景",
+    "lock_rule": "分场景取 fg_only 结构有效轮 jank_pct 的 mean+3*std 作为绝对流畅度上限 (§4 P1 独占数据锁定); 先写规则, 数值待 P1 跑完锁定; 不与 1.0pp 取小 (1.0pp 是增量门槛, 语义不同)。",
+    "status": "locked",
+    "per_scene": {
+      "read": {
+        "fg_only_n": 3,
+        "fg_only_mean_pp": 0.5307,
+        "fg_only_std_pp": 0.0266,
+        "locked_value_pp": 0.6104,
+        "status": "locked"
+      },
+      "burst": {
+        "fg_only_n": 3,
+        "fg_only_mean_pp": 1.583,
+        "fg_only_std_pp": 0.1697,
+        "locked_value_pp": 2.0921,
+        "status": "locked"
+      }
+    }
+  },
+  "retry_policy": {
+    "max_retries_per_round": 2,
+    "requeue_to_tail": true,
+    "ref": "§3.3 失败轮排到队尾, 不就地反复补跑"
+  },
+  "quality_gate": {
+    "jank_increment_max_pp": 1.0,
+    "increment_one_sided_95_ub_max_pp": 1.0,
+    "probe20_absolute_le_scene_target": true,
+    "note": "1.0pp 是 probe20-fg_only 增量门槛 (§4 P1/§4.3), 非逐轮绝对上限; 绝对上限分场景从 fg_only mean+3std 锁定; fg_only 基线不被绝对上限判失败。"
+  },
+  "semantic_correction": {
+    "stamp": "2026-12-20",
+    "reason": "初版误把 1.0pp 当逐轮绝对上限套到 fg_only 基线, 致 burst fg_only (天然 ~1.8pp) 误判无效。按计划原文修正为增量门槛 + 分场景绝对锁定。",
+    "threshold_unchanged": true,
+    "locked_before_candidates": true
+  }
+}

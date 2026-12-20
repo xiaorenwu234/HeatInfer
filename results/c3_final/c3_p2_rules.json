@@ -1,0 +1,46 @@
+{
+  "phase": "P2",
+  "locked_before_screening": true,
+  "locked_at": "2026-12-20",
+  "candidate": "A+B",
+  "candidate_note": "唯一候选在 D2 已固定 (ab_offline_comparison.decision.selected_candidate=A+B, b_timing_verification 全门槛通过); 不在同批挑最高分版本。低档 20ms 已按预注册规则开放 (low20_opening_decision.json)。",
+  "schedule": {
+    "scenes": ["read", "burst"],
+    "temps": [40.0, 40.6],
+    "groups": 1,
+    "arms": ["fg_only", "m3_ref", "fixed10", "strict_twin", "headroom_final"],
+    "duration_s": 180,
+    "recovery_s": 30,
+    "order_rule": "层顺序 read40.0 / read40.6 / burst40.0 / burst40.6; 层内臂序按层索引旋转 (预声明固定, 缓解设备漂移顺序混淆); 每轮 condition_to 复位初温; 顺序在排程中固定, 不据结果调整。"
+  },
+  "valid_round": {
+    "abort_null": true,
+    "no_unexpected_early_exit": true,
+    "action_completion_min": 0.99,
+    "action_timing_err_p95_max_s": 1.5,
+    "jank_measured": true,
+    "tokens_measured_for_background": true,
+    "note": "B 强制到期 rc=75 经核验 (b_round_end_expiry/verified events) 属正常完成非早退; B 核验失败回退 A 是预声明行为, 记 b_degraded 诊断不作结构失效。"
+  },
+  "primary_metric": {
+    "Y": "completed_decode_tokens / planned_duration_s (设备时钟控制段内完成 decode token 数 / 计划 180s, §1)",
+    "G": "mean(Y_headroom_final) / mean(Y_m3_ref) - 1, 四层 (read/burst × 40.0/40.6) 等权",
+    "diagnostic": "effective_tps (控制段墙钟口径) 与 running_tps/running_seconds 用于差距拆解"
+  },
+  "judgment_rule": {
+    "primary": "四层等权 mean G > 0.20 (主假设: 真实后台解码吞吐比 v3 M3 提高超过 20%)",
+    "quality_gate": "每层 headroom_final 相对 fg_only 卡顿率增量 <= 1pp; 绝对流畅度目标 (P1 锁定 read 0.6104 / burst 2.0921pp) 作 §4.3 诊断记录",
+    "fixed10_replacement": "四层配对 Y 差 (headroom-final - fixed10) 单侧 95% 下界 > 0 (工程替换价值; n=4 仅作工程诊断)",
+    "strict_twin": "降档贡献探索性比较 (仅筛选证据, 不进 P3)",
+    "continue_to_P3": "primary AND quality_gate AND 四层均结构有效",
+    "note": "P2 一次性开发筛选, 每层 1 组不能证明显著性; 只提供继续投入与否的工程判断; 不根据正式结果改阈值。未通过 → 直接写结项报告 (D3)。"
+  },
+  "retry_policy": {
+    "max_retries_per_round": 2,
+    "policy": "异常轮排到队尾 (§3.3), 不就地反复补跑; 结构无效轮不重跑 (缺测维持, 不补跑到通过)"
+  },
+  "gap_decomposition": {
+    "formula": "ΔY = (run_h·tps_h - run_m·tps_m)/180 = tps_m·Δrun/180 + run_h·Δtps/180",
+    "fields": "running_seconds (运行段合计), running_tps (运行期解码速率), B 段贡献 (b.segment_tokens = 到期收割 - 发布前基线, 排除同进程 B 前 A 段 token; b.accumulated_tokens 仅作计数完整性诊断), 挡位分布 (gear_segments)"
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "tag": "c3final_P1_burst_40.6C_r03_fg_only_p1a",
+  "arm": "fg_only",
+  "phase": "P1",
+  "scene": "burst",
+  "repeat": 3,
+  "init_temp_target": 40.6,
+  "start_quiet": 40.636,
+  "preprocess_exit_uptime": 58185.02,
+  "preprocess_exit_quiet": 41.096,
+  "preprocess_exit_cap": 51.744,
+  "duration_s": 90,
+  "foreground": "com.taobao.idlefish",
+  "refresh_hz": 120.0,
+  "focus": "mCurrentFocus=Window{2eee78e u0 com.taobao.idlefish/com.taobao.idlefish.maincontainer.activity.MainActivity type=1 }",
+  "control_start_uptime": 58186.39,
+  "control_end_uptime": 58278.8,
+  "cleanup_wait_s": 0.0,
+  "sampler_csv": "/home/xht/HeatInfer/data/c3final_P1_burst_40.6C_r03_fg_only_p1a.csv",
+  "fg_csv": "/home/xht/HeatInfer/data/c3final_P1_burst_40.6C_r03_fg_only_p1a_fg.csv",
+  "actions_csv": "/home/xht/HeatInfer/data/c3final_P1_burst_40.6C_r03_fg_only_p1a_actions.csv",
+  "phases": [
+    {
+      "name": "condition",
+      "start": 58104.37,
+      "end": 58155.72
+    },
+    {
+      "name": "preprocess",
+      "start": 58166.62,
+      "end": 58185.98
+    },
+    {
+      "name": "control",
+      "start": 58186.5,
+      "end": 58278.94
+    },
+    {
+      "name": "recovery",
+      "start": 58279.07,
+      "end": 58309.34
+    }
+  ],
+  "npu": null,
+  "abort_reason": null,
+  "gear_segments": [
+    {
+      "start": 58186.39,
+      "end": 58186.39,
+      "gear": -1
+    },
+    {
+      "start": 58186.39,
+      "end": 58189.86,
+      "gear": -1
+    },
+    {
+      "start": 58189.86,
+      "end": 58193.12,
+      "gear": -1
+    },
+    {
+      "start": 58193.12,
+      "end": 58197.89,
+      "gear": -1
+    },
+    {
+      "start": 58197.89,
+      "end": 58201.07,
+      "gear": -1
+    },
+    {
+      "start": 58201.07,
+      "end": 58206.1,
+      "gear": -1
+    },
+    {
+      "start": 58206.1,
+      "end": 58209.31,
+      "gear": -1
+    },
+    {
+      "start": 58209.31,
+      "end": 58214.15,
+      "gear": -1
+    },
+    {
+      "start": 58214.15,
+      "end": 58217.46,
+      "gear": -1
+    },
+    {
+      "start": 58217.46,
+      "end": 58220.71,
+      "gear": -1
+    },
+    {
+      "start": 58220.71,
+      "end": 58225.7,
+      "gear": -1
+    },
+    {
+      "start": 58225.7,
+      "end": 58228.9,
+      "gear": -1
+    },
+    {
+      "start": 58228.9,
+      "end": 58233.62,
+      "gear": -1
+    },
+    {
+      "start": 58233.62,
+      "end": 58236.82,
+      "gear": -1
+    },
+    {
+      "start": 58236.82,
+      "end": 58241.53,
+      "gear": -1
+    },
+    {
+      "start": 58241.53,
+      "end": 58244.72,
+      "gear": -1
+    },
+    {
+      "start": 58244.72,
+      "end": 58249.55,
+      "gear": -1
+    },
+    {
+      "start": 58249.55,
+      "end": 58252.95,
+      "gear": -1
+    },
+    {
+      "start": 58252.95,
+      "end": 58257.72,
+      "gear": -1
+    },
+    {
+      "start": 58257.72,
+      "end": 58260.87,
+      "gear": -1
+    },
+    {
+      "start": 58260.87,
+      "end": 58265.92,
+      "gear": -1
+    },
+    {
+      "start": 58265.92,
+      "end": 58269.24,
+      "gear": -1
+    },
+    {
+      "start": 58269.24,
+      "end": 58272.5,
+      "gear": -1
+    },
+    {
+      "start": 58272.5,
+      "end": 58278.66,
+      "gear": -1
+    }
+  ],
+  "publish_journal": [
+    {
+      "seq": 0,
+      "publish_uptime": 58186.39,
+      "request_ms": -1,
+      "kind": "fg_only_stop"
+    }
+  ],
+  "low_cap_tick_fraction": 1.0,
+  "n_low_ticks": 22,
+  "n_ticks": 22,
+  "timing": {
+    "tick_interval_median_s": 4.01
+  },
+  "metrics": {
+    "frames": 5474,
+    "janky": 80,
+    "jank_pct": 1.461,
+    "swipes_completed": 45,
+    "first_swipe_uptime": 58191.49,
+    "first_swipe_offset_s": 4.99,
+    "first_window_s": 1.26,
+    "first_window_n": 1,
+    "first_second_jank_pct": 0.0,
+    "action_timing_err_median_s": 0.13,
+    "action_timing_err_p95_s": 0.16,
+    "cap_pct_min": 51.74,
+    "cap_pct_max": 51.74,
+    "cap_pct_mean": 51.74,
+    "quiet_max_C": 42.113,
+    "quiet_start_C": 41.188,
+    "completed_tokens": 0,
+    "effective_tps": 0.0,
+    "running_seconds": 0.0,
+    "running_tps": null
+  },
+  "decode_integrity": {
+    "completed_tokens": 0,
+    "effective_tps": 0.0,
+    "aligned": false,
+    "degraded": true,
+    "tail_error_tokens_bound": 0,
+    "tail_error_tps_bound": 0.0,
+    "claim_allowed": false,
+    "prefill_excluded_s": null,
+    "reason": "completed_segment_metric_with_tail_bound"
+  }
+}
