@@ -1,0 +1,493 @@
+{
+  "description": "C3v3 Phase 5.2 首交互窗离线重算审计",
+  "stamp": "v3pilot",
+  "n_rounds": 24,
+  "dry_run": false,
+  "first_interaction_valid_before": 3,
+  "first_interaction_valid_after": 24,
+  "n_burst_rounds": 12,
+  "unexpected_field_changes": [],
+  "per_round": [
+    {
+      "tag": "c3run_v3pilot_00_headroom",
+      "arm": "headroom",
+      "scene": "read",
+      "changed_fields": {
+        "first_second_jank_pct": {
+          "old": null,
+          "new": 2.439
+        },
+        "first_window_n": {
+          "old": null,
+          "new": 2
+        },
+        "first_window_s": {
+          "old": null,
+          "new": 2.53
+        }
+      },
+      "unexpected_changes": []
+    },
+    {
+      "tag": "c3run_v3pilot_01_m3",
+      "arm": "m3",
+      "scene": "read",
+      "changed_fields": {
+        "first_second_jank_pct": {
+          "old": null,
+          "new": 1.19
+        },
+        "first_window_n": {
+          "old": null,
+          "new": 1
+        },
+        "first_window_s": {
+          "old": null,
+          "new": 1.2
+        }
+      },
+      "unexpected_changes": []
+    },
+    {
+      "tag": "c3run_v3pilot_02_fixed10",
+      "arm": "fixed10",
+      "scene": "read",
+      "changed_fields": {
+        "first_second_jank_pct": {
+          "old": null,
+          "new": 3.571
+        },
+        "first_window_n": {
+          "old": null,
+          "new": 1
+        },
+        "first_window_s": {
+          "old": null,
+          "new": 1.23
+        }
+      },
+      "unexpected_changes": []
+    },
+    {
+      "tag": "c3run_v3pilot_03_headroom",
+      "arm": "headroom",
+      "scene": "read",
+      "changed_fields": {
+        "first_second_jank_pct": {
+          "old": null,
+          "new": 4.0
+        },
+        "first_window_n": {
+          "old": null,
+          "new": 2
+        },
+        "first_window_s": {
+          "old": null,
+          "new": 2.54
+        }
+      },
+      "unexpected_changes": []
+    },
+    {
+      "tag": "c3run_v3pilot_04_fixed10",
+      "arm": "fixed10",
+      "scene": "read",
+      "changed_fields": {
+        "first_second_jank_pct": {
+          "old": null,
+          "new": 0.98
+        },
+        "first_window_n": {
+          "old": null,
+          "new": 2
+        },
+        "first_window_s": {
+          "old": null,
+          "new": 2.46
+        }
+      },
+      "unexpected_changes": []
+    },
+    {
+      "tag": "c3run_v3pilot_05_m3",
+      "arm": "m3",
+      "scene": "read",
+      "changed_fields": {
+        "first_second_jank_pct": {
+          "old": 0.99,
+          "new": 1.25
+        },
+        "first_window_n": {
+          "old": null,
+          "new": 2
+        },
+        "first_window_s": {
+          "old": null,
+          "new": 2.56
+        }
+      },
+      "unexpected_changes": []
+    },
+    {
+      "tag": "c3run_v3pilot_06_m3",
+      "arm": "m3",
+      "scene": "read",
+      "changed_fields": {
+        "first_second_jank_pct": {
+          "old": 1.111,
+          "new": 1.325
+        },
+        "first_window_n": {
+          "old": null,
+          "new": 2
+        },
+        "first_window_s": {
+          "old": null,
+          "new": 2.46
+        }
+      },
+      "unexpected_changes": []
+    },
+    {
+      "tag": "c3run_v3pilot_07_headroom",
+      "arm": "headroom",
+      "scene": "read",
+      "changed_fields": {
+        "first_second_jank_pct": {
+          "old": null,
+          "new": 2.632
+        },
+        "first_window_n": {
+          "old": null,
+          "new": 2
+        },
+        "first_window_s": {
+          "old": null,
+          "new": 2.4
+        }
+      },
+      "unexpected_changes": []
+    },
+    {
+      "tag": "c3run_v3pilot_08_fixed10",
+      "arm": "fixed10",
+      "scene": "read",
+      "changed_fields": {
+        "first_second_jank_pct": {
+          "old": null,
+          "new": 0.806
+        },
+        "first_window_n": {
+          "old": null,
+          "new": 2
+        },
+        "first_window_s": {
+          "old": null,
+          "new": 2.55
+        }
+      },
+      "unexpected_changes": []
+    },
+    {
+      "tag": "c3run_v3pilot_09_m3",
+      "arm": "m3",
+      "scene": "read",
+      "changed_fields": {
+        "first_second_jank_pct": {
+          "old": null,
+          "new": 2.174
+        },
+        "first_window_n": {
+          "old": null,
+          "new": 1
+        },
+        "first_window_s": {
+          "old": null,
+          "new": 1.2
+        }
+      },
+      "unexpected_changes": []
+    },
+    {
+      "tag": "c3run_v3pilot_10_fixed10",
+      "arm": "fixed10",
+      "scene": "read",
+      "changed_fields": {
+        "first_second_jank_pct": {
+          "old": null,
+          "new": 5.405
+        },
+        "first_window_n": {
+          "old": null,
+          "new": 1
+        },
+        "first_window_s": {
+          "old": null,
+          "new": 1.17
+        }
+      },
+      "unexpected_changes": []
+    },
+    {
+      "tag": "c3run_v3pilot_11_headroom",
+      "arm": "headroom",
+      "scene": "read",
+      "changed_fields": {
+        "first_second_jank_pct": {
+          "old": null,
+          "new": 0.775
+        },
+        "first_window_n": {
+          "old": null,
+          "new": 2
+        },
+        "first_window_s": {
+          "old": null,
+          "new": 2.39
+        }
+      },
+      "unexpected_changes": []
+    },
+    {
+      "tag": "c3run_v3pilot_12_headroom",
+      "arm": "headroom",
+      "scene": "burst",
+      "changed_fields": {
+        "first_second_jank_pct": {
+          "old": null,
+          "new": 1.923
+        },
+        "first_window_n": {
+          "old": null,
+          "new": 2
+        },
+        "first_window_s": {
+          "old": null,
+          "new": 2.45
+        }
+      },
+      "unexpected_changes": []
+    },
+    {
+      "tag": "c3run_v3pilot_13_m3",
+      "arm": "m3",
+      "scene": "burst",
+      "changed_fields": {
+        "first_second_jank_pct": {
+          "old": 1.695,
+          "new": 0.493
+        },
+        "first_window_n": {
+          "old": null,
+          "new": 2
+        },
+        "first_window_s": {
+          "old": null,
+          "new": 2.41
+        }
+      },
+      "unexpected_changes": []
+    },
+    {
+      "tag": "c3run_v3pilot_14_fixed10",
+      "arm": "fixed10",
+      "scene": "burst",
+      "changed_fields": {
+        "first_second_jank_pct": {
+          "old": null,
+          "new": 3.261
+        },
+        "first_window_n": {
+          "old": null,
+          "new": 1
+        },
+        "first_window_s": {
+          "old": null,
+          "new": 1.23
+        }
+      },
+      "unexpected_changes": []
+    },
+    {
+      "tag": "c3run_v3pilot_15_headroom",
+      "arm": "headroom",
+      "scene": "burst",
+      "changed_fields": {
+        "first_second_jank_pct": {
+          "old": null,
+          "new": 1.485
+        },
+        "first_window_n": {
+          "old": null,
+          "new": 2
+        },
+        "first_window_s": {
+          "old": null,
+          "new": 2.41
+        }
+      },
+      "unexpected_changes": []
+    },
+    {
+      "tag": "c3run_v3pilot_16_fixed10",
+      "arm": "fixed10",
+      "scene": "burst",
+      "changed_fields": {
+        "first_second_jank_pct": {
+          "old": null,
+          "new": 2.083
+        },
+        "first_window_n": {
+          "old": null,
+          "new": 1
+        },
+        "first_window_s": {
+          "old": null,
+          "new": 1.21
+        }
+      },
+      "unexpected_changes": []
+    },
+    {
+      "tag": "c3run_v3pilot_17_m3",
+      "arm": "m3",
+      "scene": "burst",
+      "changed_fields": {
+        "first_second_jank_pct": {
+          "old": null,
+          "new": 2.586
+        },
+        "first_window_n": {
+          "old": null,
+          "new": 2
+        },
+        "first_window_s": {
+          "old": null,
+          "new": 2.45
+        }
+      },
+      "unexpected_changes": []
+    },
+    {
+      "tag": "c3run_v3pilot_18_m3",
+      "arm": "m3",
+      "scene": "burst",
+      "changed_fields": {
+        "first_second_jank_pct": {
+          "old": null,
+          "new": 4.124
+        },
+        "first_window_n": {
+          "old": null,
+          "new": 1
+        },
+        "first_window_s": {
+          "old": null,
+          "new": 1.2
+        }
+      },
+      "unexpected_changes": []
+    },
+    {
+      "tag": "c3run_v3pilot_19_headroom",
+      "arm": "headroom",
+      "scene": "burst",
+      "changed_fields": {
+        "first_second_jank_pct": {
+          "old": null,
+          "new": 2.239
+        },
+        "first_window_n": {
+          "old": null,
+          "new": 2
+        },
+        "first_window_s": {
+          "old": null,
+          "new": 2.43
+        }
+      },
+      "unexpected_changes": []
+    },
+    {
+      "tag": "c3run_v3pilot_20_fixed10",
+      "arm": "fixed10",
+      "scene": "burst",
+      "changed_fields": {
+        "first_second_jank_pct": {
+          "old": null,
+          "new": 2.83
+        },
+        "first_window_n": {
+          "old": null,
+          "new": 2
+        },
+        "first_window_s": {
+          "old": null,
+          "new": 2.41
+        }
+      },
+      "unexpected_changes": []
+    },
+    {
+      "tag": "c3run_v3pilot_21_m3",
+      "arm": "m3",
+      "scene": "burst",
+      "changed_fields": {
+        "first_second_jank_pct": {
+          "old": null,
+          "new": 1.818
+        },
+        "first_window_n": {
+          "old": null,
+          "new": 2
+        },
+        "first_window_s": {
+          "old": null,
+          "new": 2.46
+        }
+      },
+      "unexpected_changes": []
+    },
+    {
+      "tag": "c3run_v3pilot_22_fixed10",
+      "arm": "fixed10",
+      "scene": "burst",
+      "changed_fields": {
+        "first_second_jank_pct": {
+          "old": null,
+          "new": 2.098
+        },
+        "first_window_n": {
+          "old": null,
+          "new": 2
+        },
+        "first_window_s": {
+          "old": null,
+          "new": 2.51
+        }
+      },
+      "unexpected_changes": []
+    },
+    {
+      "tag": "c3run_v3pilot_23_headroom",
+      "arm": "headroom",
+      "scene": "burst",
+      "changed_fields": {
+        "first_second_jank_pct": {
+          "old": null,
+          "new": 2.069
+        },
+        "first_window_n": {
+          "old": null,
+          "new": 2
+        },
+        "first_window_s": {
+          "old": null,
+          "new": 2.5
+        }
+      },
+      "unexpected_changes": []
+    }
+  ],
+  "note": "原始 sampler/fg/actions CSV 与 phases 未修改; 仅派生 metrics 重算。"
+}

@@ -4,7 +4,9 @@
 手机 10ADB3295N000B3（vivo V2329A / 骁龙 8 Gen3 / 无 root）· PowerServe/QNN · 模型与挡位表沿用 C2。
 
 > 本文件为活文档：随执行推进更新，第四步完成后作为正式结项依据。
-> 当前阶段：**离线原型已就绪，尚未上机**。所有门槛为试验预设，非已得结论。
+> 当前阶段：**formal1 正式对照已结项（主假设 FAIL，负结果）；C3v3 针对性改进已完成
+> 六阶段并跑完 24 轮小规模配对验证（主假设仍 FAIL，但增益由负转正）**。详见文末
+> 「C3v3 针对性改进」节。所有门槛为试验预设，非已得结论。
 
 ## 主问题
 
@@ -21,9 +23,10 @@ C3 只设一个每 4 s 运行的单周期调度器；所有策略关闭快环，
 |---|---|---|
 | 已有原型（§5） | **完成** | `heatinfer/c3_policy.py`、`heatinfer/test_c3_policy.py`（全 PASS）、`heatinfer/gen_c3_protocol.py`、`experiments/c3_protocol_v2.json` |
 | 第一步 打通采集 | **完成** | sampler.sh 补 CPU7 cap/hw（批量读）+ `c3_fg_probe.sh`（焦点/刷新率/gfxinfo）+ `c3_step1_verify.py`；60s 核对 PASS |
-| 第二步 前台标定 | 进行中 | 前台已定 **闲鱼 MainActivity 信息流 + 120Hz**；单轮引擎 smoke 验证通过；§2.2 首批 18 轮 + 候选 + 独立转场验证；需求表 R/B |
-| 第三步 接线预试 | 待办 | `c3_state.py`/`run_c3.py`/`eval_c3.py`；关旧自动滑动；12 轮预试 + 冻结哈希 |
-| 第四步 正式对照 | 待办 | 18 正式区组（108 轮）+ §4.3 统计判定 + 逐轮表/配对差/代表轨迹 |
+| 第二步 前台标定 | **完成** | 前台已定 **闲鱼 MainActivity 信息流 + 120Hz**；单轮引擎 smoke 验证通过；§2.2 首批 18 轮 + 候选 + 独立转场验证；需求表 R/B（`c3_demand_table_v1.json`，usable=[10]） |
+| 第三步 接线预试 | **完成** | `c3_state.py`/`run_c3.py`/`eval_c3.py`；关旧自动滑动；12 轮预试 + 冻结哈希（`c3_freeze_manifest.json`，15 代码零失配） |
+| 第四步 正式对照 | **完成（负结果）** | formal1 实采 77 轮 / 13 区组（12 完整 read+burst 72 轮 + cpu_ui_12 部分 5/6 臂）；§4.3 判定主假设 FAIL、前台质量 PASS、模型 P95 121ms FAIL；`c3_report_formal1.md` |
+| C3v3 针对性改进 | **完成** | 六阶段全做完（统计修正 / 慢挡转场 / 热保护统一 + 重冻结 / 预测窗研究 / 测量精度 / 24 轮配对验证）；`c3_freeze_manifest_v3.json`、`c3v3_pilot_summary.json` |
 
 ## 已构建离线资产
 
@@ -462,3 +465,241 @@ fixed80/fixed40/fixed5 × 40.0/40.6°C × 3 区组 read_cpu_ui 120s（§2.2.2 �
   在前台流畅约束下未带来显著后台吞吐增益（负结果，主假设不成立）；前台质量门槛
   通过（未恶化流畅）；机制为 cap 转档阈值+predicted_touch_redline 致大部分控制期
   暂停。cpu_ui 场景因冻结脚本 input swipe 在 NPU+负载下挂死未能完整，单列限制。
+- 2026-12-20：**C3v3 针对性改进六阶段全完成**。Phase 1 修正 paired_bootstrap 零吞吐
+  分层排除（ratio-of-grand-means），formal1 完整 12 区组由 +8.01%（6 区组）修正为
+  **−18.25% CI[−36.08%,+13.26%]**；Phase 4 量化 30s 窗虚报（613 次 no_feasible_gear
+  中 594 次实际未触线 = 96.9%），短窗回放运行率 25.6%→46.6%，**HORIZON_S 30→12**；
+  Phase 2 慢挡转场 9/9 PASS（max_jank ≤0.348pp），demand v2 usable=[10,20,40,80]
+  （B_low 因 exit=41.0°C 高于窗口仍未验证）；Phase 3 固定臂统一 41.5°C 暂停
+  （fixed_thermal_pause）+ 重冻结 **c3_freeze_manifest_v3.json ALL PASS**；Phase 5
+  新增 running_tps/running_seconds，首交互窗真因为探针实际间隔≈1.2s，改为两侧
+  样本差分后离线重算使有效率 **3/24→24/24**（其余指标逐位一致）；Phase 6 跑完
+  **24/24 轮零失败**（read×4 + burst×4 @40.0°C，headroom/m3/fixed10）。**v3 判定**：
+  前台质量 PASS（上界95=0.232pp）、实时全 PASS（模型 P95 96.26ms，formal1 的 121ms
+  FAIL 已修复）、**主假设仍 FAIL**（汇总 +7.15% CI[+1.78%,+13.26%]，read +4.13%、
+  burst +13.63%）、工程比较 vs fixed10 NO（−3.011 tok/s）。机制：headroom 暂停率
+  91.95%→57.25%、tps 1.803→11.813；fixed10 加热保护后 tps 28.377→14.824、峰值
+  45.371→42.039°C；三臂暂停率趋同（54–57%）说明 1.5°C 热预算是共同物理约束，
+  剩余差距来自 headroom 32.4% 运行拍落在慢挡。**结论：负结果保留，但证明 formal1
+  的大幅负增益主要是统计缺陷+过保守窗+挡位退化+基准热约束不对等造成的假象**。
+  详见下节「C3v3 针对性改进」与 results/c3v3_pilot_summary.json。formal1 原始数据/
+  eval/CSV 与 C2 冻结参数全程未动。
+  
+---
+
+## C3v3 针对性改进（v3 迭代，六阶段全完成）
+
+动机：formal1 负结果保留，但复核发现三个设计/统计缺陷使该负结果不足以否定
+「性能余量」方向：① 零吞吐分层排除使 +8.01% 仅基于 6/12 完整区组；② headroom
+退化为 {10ms, pause} 二动作控制器（118/121 次运行用了不可用挡位）；③ 固定臂无
+41.5°C 暂停（峰值 44.46°C），不是同等热约束基准。C2 冻结参数/接口全程未动。
+
+### Phase 1 离线统计修正（P0）
+
+- `eval_c3.py paired_bootstrap` 主统计改为 **ratio-of-grand-means**：先层内平均各臂
+  tps，再汇总各臂层均值的总均值求比值减一；绝对差（mean of per-block diffs）保留
+  为辅助统计且全部层参与。层内某臂均值=0 时该层只报绝对差，**不再排除整层**。
+- 重分析 formal1（不重采数据）：完整 12 区组比值减一 **−18.25% CI[−36.08%, +13.26%]**
+  （4 层），绝对差 −0.436 tok/s CI[−1.080, +0.227]（不变）。旧版 +8.01% 仅 6 低温
+  区组、高温层全丢，正结果被人为放大。汇总 13 区组口径 −28.15% CI[−43.01%, −4.65%]。
+- 产物：`c3_formal1_corrected_eval.json`、`c3_formal1_audit.json`（`audit_c3_formal1.py`
+  可复现逐层均值表/全 12 区组 bootstrap/决策分布）；`c3_report_formal1.md` 完整区组
+  敏感性节与讨论节已同步修正口径。**formal1 原始数据/eval json/CSV 未修改**。
+
+### Phase 2 慢挡转场验证（P0，设备）
+
+- 新建 `c3_transition_v3.py`，trans 场景（静读 settling 后首滑，swipe_t=2s），
+  gears 20/40/80 各 3 次独立转场，**9/9 轮零失败**：gear20 max_jank=0.348pp、
+  gear40=0.232pp、gear80=0.294pp，均 ≤1pp 且 completion 达标。
+- **迟滞限制（按计划 §2.3 预案处理）**：`perf_headroom_params.json` 中 quiet 传感器
+  cap=51.74% 的 entry=41.11°C、**exit=41.0°C**，高于实验窗口 40.0–40.6°C，故无法在
+  该窗口维持 cap=51.74%。接受 **cap=58.72% 态**验证，结果填入 B（高 cap 转场预留），
+  **B_low 仍为 None**（低 cap 态未验证）并在需求表 note 中明确记录。
+- 产物：`c3trans_v3trans_*_round.json`（9 轮）、`c3trans_v3trans_summary.json`、
+  **`c3_demand_table_v2.json`**：usable_gears=[10,20,40,80]，g20 R=51.74/B=0.0、
+  g40/g80 R=58.72/B=0.0，verified=True；g5 仍 verified=False（入热最大，未验证）。
+  headroom 由二动作恢复为 **4 挡 + 暂停**。
+
+### Phase 3 统一热保护 + 重冻结（P0）
+
+- `run_c3.py` 固定臂分支：`pause_quiet`（quiet ≥ 41.5°C）时 `action=-1,
+  reason="fixed_thermal_pause"`，与动态臂共享同一热约束；固定臂成为「同等热保护
+  下的恒定挡基准」。current 臂经核查已用 `REDLINE_C=41.5`（Scheduler 初始化），无需改。
+- `freeze_c3.py` 增 `--version`/`--protocol`，CODE_FILES 纳入 `audit_c3_formal1.py`、
+  `c3_horizon_study.py`、`c3_transition_v3.py`（18 件），DEMAND_FILE→v2，
+  v3 默认协议→`experiments/c3_protocol_v3_pilot.json`。
+- **`c3_freeze_manifest_v3.json` / `c3_freeze_report_v3.json`：ALL PASS**
+  （快环守卫 PASS、test_c3_policy PASS、predict+decide P95=76.71ms ≤100ms、
+  需求表 premise_met=True）。manifest 记录 `v3_changes` 与 horizon_s=[30,12]。
+- 注：freeze 的 `usable_gears` 按「允许降档」严判（R < INIT_CAP 58.72）得 [10,20]；
+  需求表 `usable_gears=[10,20,40,80]` 指「转场已验证可调度」，两者口径不同不矛盾。
+
+### Phase 4 预测窗保守性研究（P1，离线）
+
+- 逐拍回放 formal1 headroom（925 ticks，856 暂停 = 92.5%）：**613 次 no_feasible_gear
+  暂停 100% 由 gear 10 的 predicted_touch_redline 导致**，其中 **594/613（96.9%）
+  后续 8s 实际未触线**（future_quiet_max 均值 41.329°C、p95 41.482°C < 41.5°C）
+  → 30s 窗把「未来可能触线」当成「现在必须暂停」，大量机会被浪费。
+  产物 `c3_formal1_pause_analysis.json`。
+- 新建 `c3_horizon_study.py`：对 formal1 每轮 ticks 重放 `cp.predict + cp.decide`，
+  horizon=4/8/12/30s 反事实对比（纯离线，不改实际执行）。运行率
+  **4s 49.5% / 8s 48.5% / 12s 46.6% / 30s 25.6%**——短窗几乎翻倍。产物
+  `c3_horizon_study.json`（含「乐观上界」声明：回放用原始轨迹，短窗多运行会改变实际温度）。
+- **决策落地：`c3_policy.HORIZON_S` 30 → 12**（保留 4s 控制周期，每拍重决策）。
+
+### Phase 5 测量精度改进（P1）
+
+- **5.1 真实 token 计数**：核查 `PacedQnn.stop()` 的 `completed_decode_tokens` 为设备
+  实际完成 decode 数，不含暂停期产出；`effective_tps = tokens / 控制期墙钟秒`（含
+  暂停，是公平配对比较口径）。新增 **`running_seconds`**（`gear_segments` 中 gear≠−1
+  的段与控制期交集合计）与 **`running_tps`**（tokens / 运行期秒，排除暂停稀释，
+  仅作辅助诊断，不替换主指标）。
+- **5.2 首交互帧**：先加 `start_fg_script` 的 probe 就绪等待（≤5s）。实测仍只有
+  1/12 burst 轮有效 → 进一步定位真因：**1Hz 探针实际间隔≈1.2s（dumpsys 开销）**，
+  旧判据「[first, first+1.0/1.5] 内 ≥2 样本」几乎总只有 1 样本。改为**括住首滑的
+  两侧样本差分**（base=首滑前最后样本，end=首滑后 ≥1.0s 首样本），并如实记录
+  `first_window_s` / `first_window_n`，不假装 1s 窗。
+- 新建 `c3_recompute_metrics.py`：用修正后的冻结代码对已采 24 轮**离线重算派生
+  metrics**（原始 sampler/fg/actions CSV 与 phases 完全不动），逐字段比对证明
+  **除首交互窗 3 个字段外其余指标逐位一致（非预期变化 0）**，首交互有效
+  **3/24 → 24/24（burst 12/12）**。产物 `c3v3_v3pilot_metrics_recompute.json` +
+  `c3v3_v3pilot_metrics_original.json`（原 metrics 备份）。
+- 限制：各臂窗长 1.8–2.5s 不等，首交互卡顿只作诊断参考，**不入 §6.2 门槛判定**
+  （门槛用全控制期 jank_pct 增量）。burst 首交互窗均值：headroom 1.929% <
+  m3 2.255% < fixed10 2.568%。
+
+### Phase 6 小规模配对验证（P2，设备，24/24 轮零失败）
+
+协议 `experiments/c3_protocol_v3_pilot.json`：read×4 + burst×4 区组 @40.0°C，
+3 臂拉丁方（headroom / m3 / fixed10 含热保护），duration=180s、recovery=30s、
+phase_offset=rep%4，共 24 轮，全部用 C3v3 冻结 bundle + demand v2 + horizon 12。
+
+**§4.3 判定（`c3_eval_v3pilot.json`，8 区组 / 4 交互区组，零失败）**
+
+| 门槛 | 结果 | 判定 |
+|---|---|---|
+| 前台质量 headroom−m3 卡顿增量上界95 | **0.232pp** ≤1pp（0.5/1/2pp 敏感性均 PASS） | **PASS** |
+| 前台质量 headroom−fg_only | 本协议无 fg_only 臂 | 证据不足 |
+| 主假设 比值减一 ≥10% | **+7.15%** CI[+1.78%, +13.26%] | **FAIL** |
+| 主假设 配对增益下界 >0 | +0.204 tok/s CI[+0.204, +1.396] | PASS |
+| 工程比较 vs fixed10 | −3.011 tok/s CI[−3.840, −2.179] | **NO** |
+| 实时 模型 P95 ≤100ms | **96.26ms**（formal1 121.28ms FAIL → 修复） | **PASS** |
+| 实时 整拍 P95 <4s / 超时率 <1% | 1.588s / 0% | **PASS** |
+
+**分场景（headroom vs m3，同口径 bootstrap）**
+
+| 场景 | 区组 | 比值减一 | 比值双侧95% | 绝对差 tok/s | §6.2 双条件 |
+|---|---|---|---|---|---|
+| read@40.0 | 4 | **+4.13%** | [+0.40%, +8.38%] | +0.622 [+0.064, +1.179] | **FAIL**（<10%） |
+| burst@40.0 | 4 | **+13.63%** | [+0.43%, +29.37%] | +0.956 [+0.033, +1.935] | PASS（点估计达门槛且下界>0） |
+
+**臂级均值（8 轮/臂）与 formal1 机制对照**
+
+| 臂 | v3 effective_tps | v3 暂停率 | v3 running_tps | v3 quiet_max | formal1 tps | formal1 暂停率 | formal1 quiet_max |
+|---|---|---|---|---|---|---|---|
+| headroom | **11.813** | 57.25% | 27.507 | 41.663°C | 1.803 | 91.95% | 44.15°C |
+| m3 | 11.024 | 55.35% | 24.099 | 41.605°C | 2.307 | 78.45% | 43.951°C |
+| fixed10 | **14.824** | 54.16% | 32.825 | **42.039°C** | 28.377 | **0%** | **45.371°C** |
+
+（formal1 为六臂三场景含 40.6°C 层与部分 cpu_ui，协议不同，仅作机制对照，
+不可把差异归因于单一改动。详见 `c3v3_pilot_summary.json` 的 `formal1_baseline.caveat`。）
+
+**机制归因（逐拍 339 headroom ticks / 347 m3 / 347 fixed10）**
+
+1. **短窗 + 多挡确实解除了压制**：headroom 暂停率 91.95% → 57.25%，tps 1.803 →
+   11.813（6.5×）；可行挡集合出现 `10,20,40,80`（61 拍）与 `10,20`（64 拍），
+   不再是 formal1 的二动作退化。运行挡分布 10:98 / 20:39 / 40:8。
+2. **统一热保护把固定臂拉回同一约束**：fixed10 出现 **188 次 fixed_thermal_pause**，
+   暂停率 0% → 54.16%，tps 28.377 → 14.824，quiet_max 45.371 → 42.039°C。
+   headroom 与 fixed10 的差距由 formal1 的 −26.66 tok/s 收窄到 **−3.01 tok/s**。
+3. **剩余差距来自挡位选择而非暂停**：三臂暂停率已相近（54–57%），说明 41.5°C
+   红线相对 40.0°C 工作点只有 1.5°C 热预算，是共同的物理约束。headroom 有
+   **32.4% 运行拍落在 ≥20ms 慢挡**（cap 降到 51.74% 后 gear10 受 min_cap_below_F
+   限制），而 fixed10 始终用最快可用挡 10 → running_tps 32.825 vs 27.507。
+   m3 慢挡占比更高（57.4%）故 running_tps 最低（24.099），这正是 headroom 相对
+   m3 +7.15% 的来源。
+4. **12s 窗下 predicted_touch_redline 多为真实触线**：194 次暂停中 167 次
+   no_feasible_gear，gear10/20 全部因 predicted_touch_redline 被否；与 formal1
+   的 96.9% 虚报不同，短窗把「虚报」挤掉后剩下的主要是热预算确实不足。
+   gear5 仍 uncalibrated（194/194），未纳入调度。
+
+**结论（§6.2）**：主假设 **仍 FAIL**——read 主判据 +4.13% 未达 ≥10%；汇总 +7.15%
+亦未达门槛，尽管配对增益下界已 >0。按计划「负结果同样有效」保留结论：**在该设备
+（V2329A / 8Gen3）+ 闲鱼 MainActivity 120Hz 前台 + 41.5°C 暂停红线组合下，允许
+CPU 降档的 headroom 策略未能取得 ≥10% 的显著后台吞吐增益，且仍显著劣于同等热
+保护下的恒定 fastest 挡 fixed10**。但 v3 同时证明：formal1 的 −18.25% 中有相当部分
+是**统计缺陷 + 30s 过保守窗 + 挡位退化 + 基准热约束不对等**造成的假象，修正后
+增益由负转正（+7.15%，下界>0），burst 场景甚至达 +13.63%。方向不是「完全无余量」，
+而是「余量小于工程门槛，且被热预算与 cap 转档迟滞吃掉」。
+
+**限制**：① 每场景仅 4 区组，CI 宽，仅供该设备工程判定；② 仅 40.0°C 单层，
+未覆盖 40.6°C 高温层；③ B_low 未验证，低 cap 态慢挡仍不可用；④ 无 fg_only /
+current / fixed20 臂，前台绝对达标与工程替换比较证据不足；⑤ gear5 未标定。
+
+**v3 交付物清单**
+
+- 代码：`audit_c3_formal1.py`、`c3_horizon_study.py`、`c3_transition_v3.py`、
+  `c3_report_v3.py`、`c3_recompute_metrics.py`；改动 `eval_c3.py`（统计口径）、
+  `run_c3.py`（固定臂热保护 + demand 默认 v2）、`c3_policy.py`（HORIZON_S=12）、
+  `c3_calibrate_fg.py`（running_tps + probe 就绪 + 首交互窗）、`freeze_c3.py`
+  （版本化 + 协议选择）、`report_c3.py`（`--protocol` 协议驱动完整性/数据驱动讨 论，
+  不给该参数时沿用 formal1 专用**叙事**口径；注意统计仍走 v3 修正后的
+  `paired_bootstrap`，故 formal1 报告**不能**由 v3 代码逐字节重生成，详见下文
+  「Core 同步」节）、`c3_pause_analysis.py`（固化 Phase 4.1，原为内联分析无脚本）。
+- 数据/报告：`c3_formal1_corrected_eval.json`、`c3_formal1_audit.json`、
+  `c3_formal1_pause_analysis.json`、`c3_horizon_study.json`、
+  `c3trans_v3trans_*_round.json`（9）、`c3trans_v3trans_summary.json`、
+  `c3_demand_table_v2.json`、`c3_freeze_manifest_v3.json`、`c3_freeze_report_v3.json`、
+  `experiments/c3_protocol_v3_pilot.json`、`c3run_v3pilot_*_round.json` + `_ticks.json`
+  （各 24）、`c3run_v3pilot_summary.json`、`c3_eval_v3pilot.json`、
+  `c3_report_v3pilot.md`、`c3_per_round_v3pilot.csv`、`c3_paired_v3pilot.csv`（32 行）、
+  **`c3v3_pilot_summary.json`**、`c3v3_v3pilot_metrics_recompute.json`、
+  `c3v3_v3pilot_metrics_original.json`。
+- 不变量核查：formal1 的 `c3_eval_formal1.json` / `c3_per_round_formal1.csv` /
+  `c3_paired_formal1.csv` 与已入库 Core 副本**逐字节一致**；`c3_report_formal1.md`
+  仅含 Phase 1.2 有意修正的敏感性/讨论节；C2 冻结参数 6 件哈希未动；v3 重冻结后
+  除 `freeze_c3.py` 自身与新增 `c3_transition_v3.py` 外，**采集期运行时文件哈希
+  全部未变**（`c3_calibrate_fg.py` 的首交互窗修正属派生指标，已用离线重算证明
+  其余指标逐位一致）。
+
+### Core 同步（2026-12-20，升级 v3 + 归档 formal1）
+
+经用户选定「升级 v3 + 归档 formal1 冻结版」路线同步进 `HeatInferCore`，共 **257 文件**。
+
+- **冲突与处理**：v3 改动了 formal1 冻结清单 15 件中的 5 件（`eval_c3` / `c3_policy` /
+  `run_c3` / `c3_calibrate_fg` / `freeze_c3`）另加清单外 `report_c3`。直接覆盖会破坏
+  Core 已入库的 formal1 哈希零失配验收，故**覆盖前**将这 6 件原样归档到
+  `archive/c3_formal1_frozen/`（附 `_archive_index.json` 与 README）。其余 10 件 v1
+  冻结代码 v1/v3 逐字节未变，仍在 `heatinfer/`，不重复归档。因此
+  **v1 清单 15 件 = 归档 5 + `heatinfer/` 10**，两套 bundle 在 Core 内各自零失配。
+- **严禁反向覆盖**：`power_model.py` / `scheduler.py` 保持 **Core 精简版**（主仓的
+  BatteryPower 影子模式与 BodyRC 双热容扩展均未上线调度器，属被排除的中间探索）；
+  `device.py` / `collector.py` / `freeze_c2.py` / `sampler.sh` 本就一致。同步脚本对
+  这 6 件做了覆盖前后哈希断言，**全部未变**。C3 只依赖精简版已有的 `load_csv` /
+  `load_npu_gears` / `PacedQnn` / `gfx_stats` / `Scheduler` 符号。
+- **代码**：6 件改动 + 6 件新增（`audit_c3_formal1` / `c3_horizon_study` /
+  `c3_transition_v3` / `c3_report_v3` / `c3_recompute_metrics` / **`c3_pause_analysis`**）。
+  后者为本次新增，固化 Phase 4.1（原先内联产出、无脚本，属可复现性缺口）。
+- **数据**：protocol v3_pilot、demand v2、v3 冻结 manifest/report、16 件分析/评价产物、
+  逐轮 **227 文件**（formal1 eval 引用 77 轮 ×2 = 154，v3pilot 24×2 = 48，v3trans 9，
+  另补 **8 个 headroom 采集轮 ×2 = 16**）。补这 8 轮的原因：`c3_pause_analysis` 与
+  `c3_horizon_study` 的 pattern 匹配**全部 21 个 headroom ticks**（含未被 eval 采用的
+  预试/重试），只同步 eval 引用轮会使 Core 内只匹配 13 个，无法复现 925 拍 / 613 次
+  预测触线 / 96.9% 虚报与 horizon 对比表。主仓其余 84 个非 headroom 预试/废弃文件
+  按 Core 精简纪律不入库；`*.log` 由 .gitignore 排除。
+- **Core 内实测验证**：v3 清单 18 代码 + 6 参数、v1 清单 15 代码 + 6 参数**均零失配**，
+  两套 protocol/demand sha OK；22 模块 import 全 OK（`__file__` 确认来自 Core）；
+  `test_c3_policy` 全 PASS；`eval_c3 --stamp v3pilot`、`report_c3 --stamp v3pilot
+  --protocol`、`c3_report_v3`、`audit_c3_formal1`、`c3_pause_analysis` 重算产物
+  **逐字节一致**；`c3_horizon_study` 除 `elapsed_s` 运行耗时字段外逐字节一致。
+- **formal1 报告可复现性（准确口径）**：`c3_report_formal1.md` 是「旧冻结代码正文 +
+  Phase 1.2 手工增补修正节」混合体，增补内容不在任何版本代码中。实测：用**归档 v1
+  代码**重生成 diff **21 行**（全部为增补节，正文其余逐字节一致，并复现旧缺陷值
+  `+0.0801`）；用 **v3 代码**重生成 diff **25 行**（21 行增补 + 4 行统计口径：v3
+  保留全部层 `层=5`/`-0.281`，旧版排除零吞吐层 `层=3`/`-0.280`）。两个 formal1 CSV
+  不含 bootstrap 统计量，新旧代码重生成均逐字节一致。隔离验证环境跑完后已核对
+  Core 内 9 件关键产物与主仓权威原件全部 SAME，并清理临时环境。
+- **pause_analysis 口径透明化**：`wasted` 默认沿用原口径——轮末 **12 拍**无后续样本、
+  不可验证，按「未触线」计入，故 **594/613=96.9% 是乐观上界**；新增 `--strict` 给出
+  仅计可验证拍的 **582/613=94.9%**。默认口径逐字节复现既有产物，两口径均已实测。
+  该乐观性不影响 §4.3 决策方向（严格口径下仍有 94.9% 虚报）。

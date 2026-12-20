@@ -1,0 +1,321 @@
+{
+  "tag": "c3run_formal1a_04_headroom",
+  "arm": "headroom",
+  "fixed_ms": null,
+  "scene": "burst",
+  "block_id": "formal_burst_07",
+  "repeat": 0,
+  "init_temp_target": 40.6,
+  "start_quiet": 40.68,
+  "duration_s": 180,
+  "phase_offset_s": 3,
+  "swipe_t": null,
+  "foreground": "com.taobao.idlefish",
+  "refresh_hz": 120.0,
+  "focus": "mCurrentFocus=Window{f5b5524 u0 com.taobao.idlefish/com.taobao.idlefish.maincontainer.activity.MainActivity type=1 }",
+  "control_start_uptime": 520059.11,
+  "foreground_floor_W": 0.057,
+  "sampler_csv": "/home/xht/HeatInfer/data/c3run_formal1a_04_headroom.csv",
+  "fg_csv": "/home/xht/HeatInfer/data/c3run_formal1a_04_headroom_fg.csv",
+  "actions_csv": "/home/xht/HeatInfer/data/c3run_formal1a_04_headroom_actions.csv",
+  "phases": [
+    {
+      "name": "condition",
+      "start": 519947.76,
+      "end": 520039.52
+    },
+    {
+      "name": "control",
+      "start": 520059.22,
+      "end": 520242.6
+    },
+    {
+      "name": "recovery",
+      "start": 520242.7,
+      "end": 520273.25
+    }
+  ],
+  "npu": {
+    "returncode": 75,
+    "exited_early": false,
+    "events": [
+      [
+        520060.643,
+        80
+      ],
+      [
+        520065.637,
+        -1
+      ],
+      [
+        520067.635,
+        10
+      ],
+      [
+        520071.71,
+        -1
+      ]
+    ],
+    "completed_decode_tokens": 0,
+    "prefill_s": [],
+    "signed_htp_runs": 1,
+    "rpc_errors": [],
+    "device_log": "/data/local/tmp/heatinfer_pace_c3run_formal1a_04_headroom.log"
+  },
+  "abort_reason": null,
+  "gear_segments": [
+    {
+      "start": 520059.11,
+      "end": 520061.71,
+      "gear": 80
+    },
+    {
+      "start": 520061.71,
+      "end": 520066.49,
+      "gear": -1
+    },
+    {
+      "start": 520066.49,
+      "end": 520069.86,
+      "gear": 10
+    },
+    {
+      "start": 520069.86,
+      "end": 520073.36,
+      "gear": -1
+    },
+    {
+      "start": 520073.36,
+      "end": 520078.42,
+      "gear": -1
+    },
+    {
+      "start": 520078.42,
+      "end": 520081.7,
+      "gear": -1
+    },
+    {
+      "start": 520081.7,
+      "end": 520086.68,
+      "gear": -1
+    },
+    {
+      "start": 520086.68,
+      "end": 520089.86,
+      "gear": -1
+    },
+    {
+      "start": 520089.86,
+      "end": 520093.07,
+      "gear": -1
+    },
+    {
+      "start": 520093.07,
+      "end": 520098.2,
+      "gear": -1
+    },
+    {
+      "start": 520098.2,
+      "end": 520101.61,
+      "gear": -1
+    },
+    {
+      "start": 520101.61,
+      "end": 520106.42,
+      "gear": -1
+    },
+    {
+      "start": 520106.42,
+      "end": 520109.67,
+      "gear": -1
+    },
+    {
+      "start": 520109.67,
+      "end": 520114.61,
+      "gear": -1
+    },
+    {
+      "start": 520114.61,
+      "end": 520118.16,
+      "gear": -1
+    },
+    {
+      "start": 520118.16,
+      "end": 520121.38,
+      "gear": -1
+    },
+    {
+      "start": 520121.38,
+      "end": 520126.19,
+      "gear": -1
+    },
+    {
+      "start": 520126.19,
+      "end": 520129.42,
+      "gear": -1
+    },
+    {
+      "start": 520129.42,
+      "end": 520134.47,
+      "gear": -1
+    },
+    {
+      "start": 520134.47,
+      "end": 520137.78,
+      "gear": -1
+    },
+    {
+      "start": 520137.78,
+      "end": 520142.57,
+      "gear": -1
+    },
+    {
+      "start": 520142.57,
+      "end": 520145.8,
+      "gear": -1
+    },
+    {
+      "start": 520145.8,
+      "end": 520150.87,
+      "gear": -1
+    },
+    {
+      "start": 520150.87,
+      "end": 520154.21,
+      "gear": -1
+    },
+    {
+      "start": 520154.21,
+      "end": 520157.5,
+      "gear": -1
+    },
+    {
+      "start": 520157.5,
+      "end": 520162.53,
+      "gear": -1
+    },
+    {
+      "start": 520162.53,
+      "end": 520165.92,
+      "gear": -1
+    },
+    {
+      "start": 520165.92,
+      "end": 520169.22,
+      "gear": -1
+    },
+    {
+      "start": 520169.22,
+      "end": 520174.06,
+      "gear": -1
+    },
+    {
+      "start": 520174.06,
+      "end": 520177.2,
+      "gear": -1
+    },
+    {
+      "start": 520177.2,
+      "end": 520182.31,
+      "gear": -1
+    },
+    {
+      "start": 520182.31,
+      "end": 520185.5,
+      "gear": -1
+    },
+    {
+      "start": 520185.5,
+      "end": 520190.38,
+      "gear": -1
+    },
+    {
+      "start": 520190.38,
+      "end": 520193.86,
+      "gear": -1
+    },
+    {
+      "start": 520193.86,
+      "end": 520198.9,
+      "gear": -1
+    },
+    {
+      "start": 520198.9,
+      "end": 520202.14,
+      "gear": -1
+    },
+    {
+      "start": 520202.14,
+      "end": 520205.4,
+      "gear": -1
+    },
+    {
+      "start": 520205.4,
+      "end": 520210.39,
+      "gear": -1
+    },
+    {
+      "start": 520210.39,
+      "end": 520213.74,
+      "gear": -1
+    },
+    {
+      "start": 520213.74,
+      "end": 520217.24,
+      "gear": -1
+    },
+    {
+      "start": 520217.24,
+      "end": 520222.27,
+      "gear": -1
+    },
+    {
+      "start": 520222.27,
+      "end": 520225.38,
+      "gear": -1
+    },
+    {
+      "start": 520225.38,
+      "end": 520230.33,
+      "gear": -1
+    },
+    {
+      "start": 520230.33,
+      "end": 520233.91,
+      "gear": -1
+    },
+    {
+      "start": 520233.91,
+      "end": 520239.29,
+      "gear": -1
+    }
+  ],
+  "timing": {
+    "tick_interval_median_s": 4.01,
+    "compute_ms_p95": 6.28,
+    "comm_ms_p95": 177.29,
+    "n_ticks": 44
+  },
+  "metrics": {
+    "frames": 10110,
+    "janky": 191,
+    "jank_pct": 1.889,
+    "swipes_completed": 90,
+    "first_swipe_uptime": 520067.25,
+    "first_swipe_offset_s": 8.03,
+    "first_second_jank_pct": 0.0,
+    "action_timing_err_median_s": 0.14,
+    "action_timing_err_p95_s": 0.16,
+    "cap_pct_min": 51.74,
+    "cap_pct_max": 58.72,
+    "cap_pct_mean": 52.44,
+    "quiet_max_C": 41.786,
+    "quiet_start_C": 40.769,
+    "completed_tokens": 0,
+    "effective_tps": 0.0,
+    "npu_returncode": 75,
+    "npu_exited_early": false,
+    "signed_htp_runs": 1,
+    "rpc_errors": []
+  }
+}

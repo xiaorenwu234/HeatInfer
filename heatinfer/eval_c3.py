@@ -226,8 +226,10 @@ def paired_bootstrap(blocks, arm_a, arm_b, metric, *, ratio=False,
                      n_boot=N_BOOT, seed=SEED):
     """场景×温度等权, 层内完整区组有放回重采样, 所有臂共用索引。
 
-    返回 {mean_diff, ci_lo, ci_hi, upper95, per_block, n_blocks, layers}。
-    ratio=True 时统计 arm_a/arm_b 之比 (参照零只报绝对差, 比值 NaN)。
+    ratio=True: ratio-of-layer-means (先层内平均各臂 metric 再求比值减一,
+    避免逐块除零排除整层; 层均值 b=0 时该层比值不参与, 但绝对差仍保留)。
+    ratio=False: mean of per-block diffs (绝对差, 不受零值影响, 全部层参与)。
+    返回 {mean_diff, ci_lo, ci_hi, upper95, per_block, n_blocks, n_layers}。
     """
     layers = {}
     per_block = []
@@ -237,43 +239,76 @@ def paired_bootstrap(blocks, arm_a, arm_b, metric, *, ratio=False,
         a, b = arms[arm_a].get(metric), arms[arm_b].get(metric)
         if a is None or b is None:
             continue
-        if ratio:
-            val = (a / b - 1.0) if b else None
-            diff = a - b
-        else:
-            val = a - b
-            diff = a - b
+        diff = a - b
+        val = (a / b - 1.0) if (ratio and b) else (None if ratio else diff)
         layer = _layer_of(arms[arm_a])
-        layers.setdefault(layer, []).append((val, diff, bid))
+        layers.setdefault(layer, []).append((a, b, val, diff, bid))
         per_block.append({"block_id": bid, "layer": list(layer),
                           "arm_a": a, "arm_b": b, "value": val, "diff": diff})
-    valid_layers = {L: v for L, v in layers.items()
-                    if all(x[0] is not None for x in v)}
-    if not valid_layers:
+    if not layers:
         return {"mean_diff": None, "ci_lo": None, "ci_hi": None,
-                "upper95": None, "per_block": per_block, "n_blocks": len(per_block),
-                "n_layers": 0, "insufficient": True}
+                "upper95": None, "per_block": per_block, "n_blocks": 0,
+                "n_blocks_total": 0, "n_layers": 0, "insufficient": True}
     rng = np.random.default_rng(seed)
-    layer_keys = sorted(valid_layers.keys())
-    boots = []
-    for _ in range(n_boot):
-        layer_means = []
-        for L in layer_keys:
-            items = valid_layers[L]
-            idx = rng.integers(0, len(items), size=len(items))
-            vals = [items[i][0] for i in idx]
-            layer_means.append(float(np.mean(vals)))
-        boots.append(float(np.mean(layer_means)))  # 层等权
-    boots = np.asarray(boots)
-    point = float(np.mean([np.mean([x[0] for x in valid_layers[L]])
-                           for L in layer_keys]))
+    layer_keys = sorted(layers.keys())
+
+    if ratio:
+        # Ratio-of-grand-means: 先层内平均各臂, 再汇总各臂层均值的总均值,
+        # 最后求比值减一。避免逐块除零排除整层 (修正旧版缺陷)。
+        # 层等权: 每层贡献一个均值, 总比 = mean(layer_mean_a)/mean(layer_mean_b)-1。
+        def _grand_ratio(items_by_layer):
+            ma = float(np.mean([np.mean([x[0] for x in items_by_layer[L]])
+                                for L in layer_keys]))
+            mb = float(np.mean([np.mean([x[1] for x in items_by_layer[L]])
+                                for L in layer_keys]))
+            return (ma / mb - 1.0) if mb > 0 else None
+
+        point = _grand_ratio(layers)
+        if point is None:
+            return {"mean_diff": None, "ci_lo": None, "ci_hi": None,
+                    "upper95": None, "per_block": per_block,
+                    "n_blocks": len(per_block),
+                    "n_blocks_total": len(per_block),
+                    "n_layers": len(layer_keys),
+                    "insufficient": True}
+        boots = []
+        for _ in range(n_boot):
+            resampled = {}
+            for L in layer_keys:
+                items = layers[L]
+                idx = rng.integers(0, len(items), size=len(items))
+                resampled[L] = [items[i] for i in idx]
+            r = _grand_ratio(resampled)
+            if r is not None:
+                boots.append(r)
+        boots = np.asarray(boots)
+        n_layers = len(layer_keys)
+    else:
+        # 绝对差: 所有层所有区组参与, 无排除。
+        boots = []
+        for _ in range(n_boot):
+            layer_means = []
+            for L in layer_keys:
+                items = layers[L]
+                idx = rng.integers(0, len(items), size=len(items))
+                layer_means.append(float(np.mean([items[i][3] for i in idx])))
+            boots.append(float(np.mean(layer_means)))
+        boots = np.asarray(boots)
+        point = float(np.mean([np.mean([x[3] for x in layers[L]])
+                               for L in layer_keys]))
+        n_layers = len(layer_keys)
+
     return {"mean_diff": round(point, 4),
             "ci_lo": round(float(np.percentile(boots, 2.5)), 4),
             "ci_hi": round(float(np.percentile(boots, 97.5)), 4),
             "upper95": round(float(np.percentile(boots, 95)), 4),
             "lower95": round(float(np.percentile(boots, 5)), 4),
             "per_block": per_block, "n_blocks": len(per_block),
-            "n_layers": len(layer_keys), "insufficient": False}
+            # n_blocks_total: 参与绝对差的区组数 (全部层, 不受零吞吐影响);
+            # n_blocks: 参与主统计的区组数。ratio-of-grand-means 下两者相等,
+            # 保留两个字段以区分布局口径 (计划 C3v3 §1.1)。
+            "n_blocks_total": len(per_block),
+            "n_layers": n_layers, "insufficient": False}
 
 
 def judgment(evals):

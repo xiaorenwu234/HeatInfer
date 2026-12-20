@@ -1,0 +1,398 @@
+{
+  "tag": "c3run_formal1a_22_fixed20",
+  "arm": "fixed20",
+  "fixed_ms": 20,
+  "scene": "burst",
+  "block_id": "formal_burst_10",
+  "repeat": 2,
+  "init_temp_target": 40.0,
+  "start_quiet": 40.073,
+  "duration_s": 180,
+  "phase_offset_s": 2,
+  "swipe_t": null,
+  "foreground": "com.taobao.idlefish",
+  "refresh_hz": 120.0,
+  "focus": "mCurrentFocus=Window{1e32382 u0 com.taobao.idlefish/com.taobao.idlefish.maincontainer.activity.MainActivity type=1 }",
+  "control_start_uptime": 527292.82,
+  "foreground_floor_W": 0.062,
+  "sampler_csv": "/home/xht/HeatInfer/data/c3run_formal1a_22_fixed20.csv",
+  "fg_csv": "/home/xht/HeatInfer/data/c3run_formal1a_22_fixed20_fg.csv",
+  "actions_csv": "/home/xht/HeatInfer/data/c3run_formal1a_22_fixed20_actions.csv",
+  "phases": [
+    {
+      "name": "condition",
+      "start": 527179.22,
+      "end": 527272.87
+    },
+    {
+      "name": "control",
+      "start": 527292.93,
+      "end": 527477.18
+    },
+    {
+      "name": "recovery",
+      "start": 527477.3,
+      "end": 527508.02
+    }
+  ],
+  "npu": {
+    "returncode": 75,
+    "exited_early": false,
+    "events": [
+      [
+        527294.296,
+        20
+      ],
+      [
+        527304.566,
+        20
+      ],
+      [
+        527314.738,
+        20
+      ],
+      [
+        527325.093,
+        20
+      ],
+      [
+        527335.243,
+        20
+      ],
+      [
+        527345.462,
+        20
+      ],
+      [
+        527355.592,
+        20
+      ],
+      [
+        527365.766,
+        20
+      ],
+      [
+        527375.935,
+        20
+      ],
+      [
+        527386.178,
+        20
+      ],
+      [
+        527396.377,
+        20
+      ],
+      [
+        527406.561,
+        20
+      ],
+      [
+        527416.73,
+        20
+      ],
+      [
+        527426.972,
+        20
+      ],
+      [
+        527437.252,
+        20
+      ],
+      [
+        527447.43,
+        20
+      ],
+      [
+        527457.804,
+        20
+      ],
+      [
+        527468.003,
+        20
+      ],
+      [
+        527474.056,
+        -1
+      ]
+    ],
+    "completed_decode_tokens": 4063,
+    "prefill_s": [
+      0.065,
+      0.066,
+      0.063,
+      0.063,
+      0.063,
+      0.065,
+      0.065,
+      0.063,
+      0.064,
+      0.062,
+      0.065,
+      0.063,
+      0.067,
+      0.063,
+      0.064,
+      0.063,
+      0.065
+    ],
+    "signed_htp_runs": 18,
+    "rpc_errors": [],
+    "device_log": "/data/local/tmp/heatinfer_pace_c3run_formal1a_22_fixed20.log"
+  },
+  "abort_reason": null,
+  "gear_segments": [
+    {
+      "start": 527292.82,
+      "end": 527295.1,
+      "gear": 20
+    },
+    {
+      "start": 527295.1,
+      "end": 527299.98,
+      "gear": 20
+    },
+    {
+      "start": 527299.98,
+      "end": 527303.48,
+      "gear": 20
+    },
+    {
+      "start": 527303.48,
+      "end": 527306.87,
+      "gear": 20
+    },
+    {
+      "start": 527306.87,
+      "end": 527311.95,
+      "gear": 20
+    },
+    {
+      "start": 527311.95,
+      "end": 527315.25,
+      "gear": 20
+    },
+    {
+      "start": 527315.25,
+      "end": 527320.06,
+      "gear": 20
+    },
+    {
+      "start": 527320.06,
+      "end": 527323.55,
+      "gear": 20
+    },
+    {
+      "start": 527323.55,
+      "end": 527327.01,
+      "gear": 20
+    },
+    {
+      "start": 527327.01,
+      "end": 527331.93,
+      "gear": 20
+    },
+    {
+      "start": 527331.93,
+      "end": 527336.5,
+      "gear": 20
+    },
+    {
+      "start": 527336.5,
+      "end": 527339.61,
+      "gear": 20
+    },
+    {
+      "start": 527339.61,
+      "end": 527344.53,
+      "gear": 20
+    },
+    {
+      "start": 527344.53,
+      "end": 527348.06,
+      "gear": 20
+    },
+    {
+      "start": 527348.06,
+      "end": 527351.3,
+      "gear": 20
+    },
+    {
+      "start": 527351.3,
+      "end": 527355.91,
+      "gear": 20
+    },
+    {
+      "start": 527355.91,
+      "end": 527359.07,
+      "gear": 20
+    },
+    {
+      "start": 527359.07,
+      "end": 527364.12,
+      "gear": 20
+    },
+    {
+      "start": 527364.12,
+      "end": 527367.62,
+      "gear": 20
+    },
+    {
+      "start": 527367.62,
+      "end": 527372.43,
+      "gear": 20
+    },
+    {
+      "start": 527372.43,
+      "end": 527375.53,
+      "gear": 20
+    },
+    {
+      "start": 527375.53,
+      "end": 527380.4,
+      "gear": 20
+    },
+    {
+      "start": 527380.4,
+      "end": 527383.92,
+      "gear": 20
+    },
+    {
+      "start": 527383.92,
+      "end": 527387.39,
+      "gear": 20
+    },
+    {
+      "start": 527387.39,
+      "end": 527390.85,
+      "gear": 20
+    },
+    {
+      "start": 527390.85,
+      "end": 527395.77,
+      "gear": 20
+    },
+    {
+      "start": 527395.77,
+      "end": 527399.07,
+      "gear": 20
+    },
+    {
+      "start": 527399.07,
+      "end": 527404.02,
+      "gear": 20
+    },
+    {
+      "start": 527404.02,
+      "end": 527407.47,
+      "gear": 20
+    },
+    {
+      "start": 527407.47,
+      "end": 527412.67,
+      "gear": 20
+    },
+    {
+      "start": 527412.67,
+      "end": 527415.9,
+      "gear": 20
+    },
+    {
+      "start": 527415.9,
+      "end": 527420.66,
+      "gear": 20
+    },
+    {
+      "start": 527420.66,
+      "end": 527423.95,
+      "gear": 20
+    },
+    {
+      "start": 527423.95,
+      "end": 527427.34,
+      "gear": 20
+    },
+    {
+      "start": 527427.34,
+      "end": 527432.53,
+      "gear": 20
+    },
+    {
+      "start": 527432.53,
+      "end": 527435.75,
+      "gear": 20
+    },
+    {
+      "start": 527435.75,
+      "end": 527440.47,
+      "gear": 20
+    },
+    {
+      "start": 527440.47,
+      "end": 527443.85,
+      "gear": 20
+    },
+    {
+      "start": 527443.85,
+      "end": 527447.46,
+      "gear": 20
+    },
+    {
+      "start": 527447.46,
+      "end": 527450.85,
+      "gear": 20
+    },
+    {
+      "start": 527450.85,
+      "end": 527455.76,
+      "gear": 20
+    },
+    {
+      "start": 527455.76,
+      "end": 527458.83,
+      "gear": 20
+    },
+    {
+      "start": 527458.83,
+      "end": 527464.04,
+      "gear": 20
+    },
+    {
+      "start": 527464.04,
+      "end": 527467.5,
+      "gear": 20
+    },
+    {
+      "start": 527467.5,
+      "end": 527473.11,
+      "gear": 20
+    }
+  ],
+  "timing": {
+    "tick_interval_median_s": 4.005,
+    "compute_ms_p95": 0.0,
+    "comm_ms_p95": 168.89,
+    "n_ticks": 44
+  },
+  "metrics": {
+    "frames": 10496,
+    "janky": 155,
+    "jank_pct": 1.477,
+    "swipes_completed": 90,
+    "first_swipe_uptime": 527299.97,
+    "first_swipe_offset_s": 7.04,
+    "action_timing_err_median_s": 0.145,
+    "action_timing_err_p95_s": 0.17,
+    "cap_pct_min": 51.74,
+    "cap_pct_max": 58.72,
+    "cap_pct_mean": 52.94,
+    "quiet_max_C": 43.984,
+    "quiet_start_C": 40.176,
+    "completed_tokens": 4063,
+    "effective_tps": 22.052,
+    "npu_returncode": 75,
+    "npu_exited_early": false,
+    "signed_htp_runs": 18,
+    "rpc_errors": []
+  }
+}

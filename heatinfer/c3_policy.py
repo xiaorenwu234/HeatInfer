@@ -42,7 +42,7 @@ GEAR_INDEX = {g: i for i, g in enumerate(ONLINE_GEARS)}
 CANDIDATES = ONLINE_GEARS + [-1]            # 候选含暂停基线
 # 吞吐先验 (tok/s, §2.3): 仅离线诊断/排序参考, 真实吞吐以闭环实测为准。
 TPS_PRIOR = {5: 35.85, 10: 31.87, 20: 23.90, 40: 15.93, 80: 7.97}
-HORIZON_S = 30                              # 主预测窗 (候选动作保持 30 s)
+HORIZON_S = 12                              # 主预测窗 (C3v3: 30→12, 短窗减少虚报暂停)
 DIAG_HORIZONS = (15, 60)                    # 离线诊断窗
 CONTROL_PERIOD_S = 4.0                      # 单周期拍间隔
 QUIET_PAUSE_C = 41.5                        # 温度红线 (独立热保护)

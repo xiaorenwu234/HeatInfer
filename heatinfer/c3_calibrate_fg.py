@@ -180,6 +180,19 @@ def start_fg_probe(tag, interval=1):
 def start_fg_script(scene, start_uptime, duration, offset, tag, swipe_t=None):
     remote_log = f"{device.REMOTE_DIR}/heatinfer_{tag}_actions.csv"
     local_log = os.path.join(DATA, f"{tag}_actions.csv")
+    # 等待 probe 就绪: 确保首滑前 gfxinfo 已有有效采样 (修复 burst 首交互帧 1/6 有效率)。
+    # probe 启动后首次 dumpsys 需 1-2s, 若 fg_script 先于 probe 执行则首滑窗口无数据。
+    fg_remote = f"{device.REMOTE_DIR}/heatinfer_{tag}_fg.csv"
+    for _ in range(10):  # 最多等 5s
+        chk = device.sh(f"test -f {FG_RUNFLAG} && "
+                        f"awk -F, 'NR>1 && $5!=\"\" {{n++}} END{{print n+0}}' "
+                        f"{fg_remote} 2>/dev/null || echo 0", timeout=3)
+        try:
+            if int(chk.strip()) >= 1:
+                break
+        except (ValueError, AttributeError):
+            pass
+        time.sleep(0.5)
     cmd = (f"sh {device.REMOTE_DIR}/c3_fg_script.sh {scene} {start_uptime:.3f} "
            f"{duration} {offset} {remote_log}")
     if swipe_t is not None:
@@ -304,14 +317,27 @@ def round_metrics(report):
         first = float(swipes[0]["uptime"])
         m["first_swipe_uptime"] = first
         m["first_swipe_offset_s"] = round(first - cs, 3)
-        # 首交互后首秒卡顿 (1Hz 探针首秒窗可能不足 2 样本, 容错扩到 1.5s)。
-        fs = [r for r in fg_ctrl if first <= float(r["uptime"]) <= first + 1.0]
-        if len(fs) < 2:
-            fs = [r for r in fg_ctrl if first <= float(r["uptime"]) <= first + 1.5]
-        if len(fs) >= 2:
-            df = int(fs[-1]["gfx_total"]) - int(fs[0]["gfx_total"])
-            dj = int(fs[-1]["gfx_janky"]) - int(fs[0]["gfx_janky"])
+        # 首交互卡顿窗 (C3v3 Phase 5.2 修正): 探针实际间隔≈1.2s (dumpsys 开销),
+        # 旧版"[first, first+1.0/1.5] 内≥2 样本"在 1Hz 下几乎总只有 1 样本→首交互
+        # 帧有效率仅 1/12。改为括住首滑的两侧样本差分: base=首滑前最后一个样本,
+        # end=首滑后 ≥1.0s 的第一个样本; 窗长如实记录 (first_window_s), 不假装 1s。
+        pre = [r for r in fg_ctrl if float(r["uptime"]) <= first]
+        post = [r for r in fg_ctrl if float(r["uptime"]) >= first + 1.0]
+        base = pre[-1] if pre else (fg_ctrl[0] if fg_ctrl else None)
+        end = post[0] if post else (fg_ctrl[-1] if fg_ctrl else None)
+        if base is not None and end is not None and base is not end:
+            df = int(end["gfx_total"]) - int(base["gfx_total"])
+            dj = int(end["gfx_janky"]) - int(base["gfx_janky"])
+            win = float(end["uptime"]) - float(base["uptime"])
+            m["first_window_s"] = round(win, 3)
+            m["first_window_n"] = sum(
+                1 for r in fg_ctrl
+                if float(base["uptime"]) < float(r["uptime"]) <= float(end["uptime"]))
             m["first_second_jank_pct"] = round(100 * dj / df, 3) if df > 0 else None
+        else:
+            m["first_window_s"] = None
+            m["first_window_n"] = 0
+            m["first_second_jank_pct"] = None
         # 切换时刻 (read→cpu_ui)。
         sw = [a for a in acts if a["type"] == "switch"]
         if sw:
@@ -336,11 +362,19 @@ def round_metrics(report):
     m["quiet_max_C"] = round(float(d["quiet"][ctrl_mask].max()), 3)
     m["quiet_start_C"] = round(float(d["quiet"][ctrl_mask][0]), 3)
     # 吞吐: 控制期完成 decode tokens / 控制期墙钟秒。
+    # effective_tps 含暂停期 (公平配对比较口径: 同等时间预算内的产出)。
+    # running_tps 仅计运行期 (辅助诊断: 排除暂停稀释, 反映真实解码速率)。
     npu = report.get("npu")
     if npu and ce and cs:
         toks = npu.get("completed_decode_tokens", 0)
         m["completed_tokens"] = toks
         m["effective_tps"] = round(toks / (ce - cs), 3)
+        # 运行期时长: gear_segments 中 gear != -1 的段合计。
+        segs = report.get("gear_segments", [])
+        run_s = sum(max(0.0, min(s["end"], ce) - max(s["start"], cs))
+                    for s in segs if s.get("gear", -1) != -1)
+        m["running_seconds"] = round(run_s, 2)
+        m["running_tps"] = round(toks / run_s, 3) if run_s > 1.0 else None
         m["npu_returncode"] = npu.get("returncode")
         m["npu_exited_early"] = npu.get("exited_early")
         m["signed_htp_runs"] = npu.get("signed_htp_runs")
@@ -348,6 +382,8 @@ def round_metrics(report):
     else:
         m["completed_tokens"] = 0
         m["effective_tps"] = 0.0 if arm_is_fg_only(report) else None
+        m["running_seconds"] = 0.0
+        m["running_tps"] = None
     return m
 
 

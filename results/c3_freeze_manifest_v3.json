@@ -1,0 +1,117 @@
+{
+ "artifact": "C3v3 frozen bundle (C3v3 针对性改进计划 Phase 3.3)",
+ "frozen_at": "2026-12-20 03:01:03",
+ "parent_c2": "2a81358 (C2 B 级结项, 见 C2_closeout.md)",
+ "core_commit": "daf47c4158701d25bd9ba1550a03577e400f7189",
+ "versions": {
+  "python": "3.14.10",
+  "numpy": "2.5.5"
+ },
+ "policy": {
+  "control_period_s": 4.0,
+  "horizon_s": 12,
+  "online_gears": [
+   5,
+   10,
+   20,
+   40,
+   80
+  ],
+  "quiet_pause_C": 41.5,
+  "cap_entry_C": 41.11,
+  "init_cap_pct": 58.72,
+  "arms": [
+   "fg_only",
+   "fixed10",
+   "fixed20",
+   "current",
+   "m3",
+   "headroom"
+  ],
+  "fast_loop": false
+ },
+ "protocol": {
+  "path": "experiments/c3_protocol_v3_pilot.json",
+  "sha256": "6de627c9559f967ee9f3c22fc4c194acec866dc783c21d0e07e298efdd7a3ffc",
+  "n_blocks": 8,
+  "n_pilot_rounds": 24,
+  "n_formal_rounds": 0
+ },
+ "demand": {
+  "present": true,
+  "sha256": "15add55c24348be59adea157cc40f496375e552804f144d572a05df410b190b8",
+  "data_hash_sha256": "7aa554243d6620c1f54f3912cdd47339f1930510aedcc4dbeea6f538d8eed64d",
+  "usable_gears": [
+   10,
+   20
+  ],
+  "premise_met": true,
+  "B_prediction_pp": 6.976,
+  "pass": true
+ },
+ "code_sha256": {
+  "c3_policy.py": "35c5c59b36e70b58f102f2a24c5e1e4d8b8183432648873c85ace4a3152542e6",
+  "c3_state.py": "32140a527a53cf16b2119d5c2b3ac0ffd939cf88ee5bb16b0a47209966bebd47",
+  "run_c3.py": "c24979ae585c6fb789b2ab2529b93340aff3e740fdaa57a9c40b5c5ab4453fc2",
+  "eval_c3.py": "c2551f76b2b366d3345dbcc4cab1f167d795cc243f016b9798ce59e3b73587de",
+  "c3_calibrate_fg.py": "c2fe9d1f2ce0afb28c6769d95b0df7a752fd5c96f2cd0280a52b8847068c4321",
+  "eval_c3_calibration.py": "917a605a3debd318824e4058f3be3e4debc818c7ec09c6eba71c1f319b79d0ca",
+  "c3_transition.py": "a9008e6c6fcdf02fcf122b35b1543ae1ba2593896b0342fb134f9a186b7fa6dd",
+  "c3_eval_transition.py": "92f5c762bfdee6213ab725f4e4937f6001e2cacab01bf0021581697e518dc8aa",
+  "c3_demand_table.py": "91bb6da34db4aeab97594687fdf375202a3b12d1612cdd7143bea2d1249cb1d3",
+  "gen_c3_protocol.py": "de86ee11ec36ee0c3da86c3933b62464e7395f6cb05fab27e78abc5e99a13fea",
+  "test_c3_policy.py": "94cadb9ffc8545cef767cff55d3984b52452e90021d30996c22f16fd475d09e7",
+  "freeze_c3.py": "33fa4223e76ba0ffd2de1ea5c5a0202128f4774f11887da7bc40c68f34cd2e80",
+  "sampler.sh": "a57f384a819785742a9b4024bb31172f3998075d036e3e7a16f70f3e85a3c96b",
+  "c3_fg_probe.sh": "03658d5206b806477af39f60ad9f8ec653174444f454999efd2517095d4c0a30",
+  "c3_fg_script.sh": "908d0949903aabffa04b4531c0c688741f55934cba684cf305953951fba92b74",
+  "audit_c3_formal1.py": "0c8a93dce6c783163a5606efa0810a0422ac5d4edfb6fcf5ff2441c525ce7140",
+  "c3_horizon_study.py": "be24c4401a1ed2981bef82effa527b1bd63a565774798069b171de8127d543e0",
+  "c3_transition_v3.py": "ea26cfa69c51f171b8c24b4417ba171ab10a76a36b04c3f051b0514638504bf5"
+ },
+ "params_sha256": {
+  "perf_headroom_params.json": "fc34bcabdb8a7ad8f25361f6171da6e6d8acd0bb13fe21935c75868d18e09359",
+  "perf_residual_params.json": "dddbe9aa3f9f13e81d358d2c3f667eae46b0d48bab508ba99d03c40169d34c96",
+  "perf_risk_params.json": "dd87822273bd3978c7f65193071b0d558abae48e265a6e7718551cfb3a96b90f",
+  "dual_params.json": "8f0e048b80830e262aaeaa675e88b4a309afcfbe40ce0b6821145fbcd0d6242a",
+  "pace_v3_gears_npu_gears.json": "0fa25f067265127feadc57227f8c28d4e4d6ea22a0c57018110ef06809373679",
+  "efficiency_sweep_214243.json": "8a64cf4d641002f6b282ca1f9848e2cbe1b8f796d78e516356a053d11711d150"
+ },
+ "freeze_verification": {
+  "tests": {
+   "test_c3_policy": {
+    "pass": true,
+    "returncode": 0,
+    "tail": "[test_c3_policy] 全部 PASS (合成测试, 不代表手机实测)"
+   }
+  },
+  "latency": {
+   "n_calls": 50,
+   "p50_ms": 52.66,
+   "p95_ms": 82.63,
+   "max_ms": 87.26,
+   "pass": true
+  },
+  "fastloop_guard": {
+   "pass": true,
+   "detail": "run_c3 PacedQnn fast_loop=False 且无快环入口"
+  }
+ },
+ "eval_seed": 20261218,
+ "note": "C3v3 验证 24 轮须使用本清单同一代码/参数/需求表/协议; 任何变更须重新冻结。formal1 (v1) 产物为历史记录, 不被本清单覆盖。",
+ "version": 3,
+ "v3_changes": {
+  "horizon_s": [
+   30,
+   12
+  ],
+  "demand_file": [
+   "c3_demand_table_v1.json",
+   "c3_demand_table_v2.json"
+  ],
+  "fixed_arm_thermal_pause": true,
+  "running_tps_metric": true,
+  "fg_probe_readiness_wait": true,
+  "paired_bootstrap": "ratio-of-grand-means (零吞吐不再排除整层)"
+ }
+}

@@ -121,6 +121,105 @@ def completeness_discussion(blocks, inter, evals):
     return L
 
 
+def completeness_generic(blocks, inter, evals, proto, j):
+    """协议驱动的完整性 + 数据驱动讨论 (非 formal1 专用, 用于 v3 等后续 stamp)。
+
+    与 completeness_discussion 区别: 期望区组/臂数取自传入协议, 讨论结论全部
+    由本次 judgment 与逐轮数据算出, 不沿用 formal1 叙事。
+    """
+    arms = proto.get("arms", [])
+    n_arm = len(arms)
+    exp_ids = [b["block_id"] for b in proto.get("blocks", [])]
+    complete = {bid: a for bid, a in blocks.items() if len(a) >= n_arm}
+    partial = {bid: a for bid, a in blocks.items() if 0 < len(a) < n_arm}
+    missing = [bid for bid in exp_ids if bid not in blocks]
+    L = ["## 数据完整性与讨论", ""]
+    L.append(f"- 协议 {os.path.basename(proto.get('_path', 'protocol'))} 区组={len(exp_ids)}, "
+             f"每区组 {n_arm} 臂 ({'/'.join(arms)}), 全量 {len(exp_ids)*n_arm} 轮。")
+    L.append(f"- 实采 {len(evals)} 轮 / {len(blocks)} 区组; "
+             f"**完整区组 ({n_arm} 臂)={len(complete)}**: "
+             + (", ".join(sorted(complete)) or "无") + "。")
+    for bid, a in sorted(partial.items()):
+        L.append(f"- **部分区组** {bid}: {len(a)}/{n_arm} 臂, "
+                 f"缺 {sorted(set(arms) - set(a))}。")
+    if missing:
+        L.append(f"- **缺失区组** ({len(missing)}): " + ", ".join(missing) + "。")
+    L.append("")
+
+    # 分场景配对 (本协议层数少, 场景分列比汇总更有信息量)
+    L.append("### 分场景配对 (headroom vs m3, 同口径 bootstrap)")
+    L.append("")
+    L.append("| 场景 | 区组 | 比值减一 | 比值双侧95% | 绝对差 (tok/s) | 绝对差双侧95% |")
+    L.append("|---|---|---|---|---|---|")
+    for sc in sorted(set(e["scene"] for e in evals)):
+        sub = {bid: a for bid, a in blocks.items()
+               if any(x["scene"] == sc for x in a.values())}
+        r = ev.paired_bootstrap(sub, "headroom", "m3", "effective_tps", ratio=True)
+        d = ev.paired_bootstrap(sub, "headroom", "m3", "effective_tps")
+        L.append(f"| {sc} | {r['n_blocks']} | {fmt(r.get('mean_diff'), 4)} | "
+                 f"[{fmt(r.get('ci_lo'), 4)}, {fmt(r.get('ci_hi'), 4)}] | "
+                 f"{fmt(d.get('mean_diff'))} | "
+                 f"[{fmt(d.get('ci_lo'))}, {fmt(d.get('ci_hi'))}] |")
+    L.append("")
+
+    # 臂级均值 (含暂停率与热峰值, 用于机制归因)
+    L.append("### 臂级均值")
+    L.append("")
+    L.append("| 臂 | 轮数 | effective_tps | 暂停率 | 卡顿% | quiet_max°C |")
+    L.append("|---|---|---|---|---|---|")
+    for arm in sorted(set(e["arm"] for e in evals)):
+        rows = [e for e in evals if e["arm"] == arm]
+        eff = [e["effective_tps"] for e in rows if e.get("effective_tps") is not None]
+        pr = [e["pause_rate"] for e in rows if e.get("pause_rate") is not None]
+        jk = [e["jank_pct"] for e in rows if e.get("jank_pct") is not None]
+        L.append(f"| {arm} | {len(rows)} | "
+                 f"{fmt(sum(eff)/len(eff)) if eff else '—'} | "
+                 f"{fmt(sum(pr)/len(pr), 4) if pr else '—'} | "
+                 f"{fmt(sum(jk)/len(jk)) if jk else '—'} | "
+                 f"{fmt(max((e.get('quiet_max_C') or 0) for e in rows))} |")
+    L.append("")
+
+    L.append("### 讨论")
+    L.append("")
+    mh = j.get("main_hypothesis", {})
+    gain, lo = mh.get("mean_ratio_minus_one"), mh.get("gain_ci_lo")
+    verdict = ("PASS" if (mh.get("pass_ratio_ge_10pct")
+                         and mh.get("pass_gain_lower_gt0")) else "FAIL")
+    L.append(f"- **主假设 {verdict}**: headroom vs m3 比值减一={fmt(gain, 4)} "
+             f"(门槛 ≥10%={'PASS' if mh.get('pass_ratio_ge_10pct') else 'FAIL'}), "
+             f"配对增益双侧95%=[{fmt(mh.get('gain_ci_lo'))}, {fmt(mh.get('gain_ci_hi'))}] "
+             f"(下界>0={'PASS' if mh.get('pass_gain_lower_gt0') else 'FAIL'})。")
+    fg = j.get("foreground_quality", {})
+    for k, v in fg.items():
+        if v.get("insufficient"):
+            L.append(f"- **前台质量 {k}**: 证据不足 (本协议无该参照臂)。")
+        else:
+            L.append(f"- **前台质量 {k}**: 增量上界95={fmt(v.get('upper95_pp'))}pp "
+                     f"≤1pp={'PASS' if v.get('pass_le_1pp') else 'FAIL'} "
+                     f"(区组={v.get('n_blocks')})。")
+    for base, v in j.get("engineering_comparison", {}).items():
+        if v.get("tps_gain_mean") is None:
+            continue
+        L.append(f"- **工程比较 vs {base}**: 吞吐增益={fmt(v['tps_gain_mean'])} tok/s "
+                 f"区间=[{fmt(v['tps_ci_lo'])}, {fmt(v['tps_ci_hi'])}], "
+                 f"非劣且增益>0={'YES' if v['better_if_noninferior_and_gain'] else 'NO'}。")
+    rt = j.get("realtime", {})
+    L.append(f"- **实时可用性**: 模型 P95 max={fmt(rt.get('model_p95_ms_max'), 2)}ms "
+             f"(≤100 {'PASS' if rt.get('pass_model_le_100ms') else 'FAIL'}), "
+             f"整拍 P95 max={fmt(rt.get('full_tick_p95_s_max'))}s "
+             f"(<4 {'PASS' if rt.get('pass_full_tick_lt_4s') else 'FAIL'}), "
+             f"超时率={fmt(rt.get('timeout_rate_max'), 4)} "
+             f"(<1% {'PASS' if rt.get('pass_timeout_lt_1pct') else 'FAIL'})。")
+    fails = j.get("failures", [])
+    L.append(f"- **失败清单**: {len(fails)} 条"
+             + (" (" + ", ".join(f"{f['tag']}:{f.get('abort_reason') or f.get('error')}"
+                                 for f in fails) + ")" if fails else " (零失败)") + "。")
+    L.append("- **机制与限制**: 逐拍暂停原因/挡位分布/running_tps 与 formal1 对照见 "
+             "`c3v3_pilot_summary.json` (由 c3_report_v3.py 生成)。")
+    L.append("")
+    return L
+
+
 def md_paired(title, pb, unit=""):
     lines = [f"### {title}", ""]
     if pb.get("insufficient"):
@@ -158,7 +257,14 @@ def main():
     ap.add_argument("--stamp", required=True)
     ap.add_argument("--eval", default=None, help="eval json 路径 (默认 c3_eval_<stamp>.json)")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--protocol", default=None,
+                    help="协议 json 路径; 给定时用协议驱动的完整性/数据驱动讨论 "
+                         "(默认沿用 formal1 专用口径, 保证 formal1 报告逐字节不变)")
     args = ap.parse_args()
+    proto = None
+    if args.protocol:
+        proto = json.load(open(args.protocol))
+        proto["_path"] = args.protocol
     ep = args.eval or os.path.join(RESULTS, f"c3_eval_{args.stamp}.json")
     data = json.load(open(ep))
     evals = data["per_round"]
@@ -174,7 +280,10 @@ def main():
              f"交互区组={j.get('n_interaction_blocks')}")
     L.append(f"- bootstrap: 场景×温度等权, 层内完整区组有放回 {ev.N_BOOT} 次, "
              f"共用索引, seed={ev.SEED}; 双侧 2.5/97.5, 单侧上界 95。")
-    L.append("- 每层仅 3 组, 区间仅供该设备工程判定; 缺失严重或区间过宽记证据不足。")
+    L.append("- 每层仅 3 组, 区间仅供该设备工程判定; 缺失严重或区间过宽记证据不足。"
+             if proto is None else
+             f"- 每层 {len(blocks)//max(1, len(set((e['scene'], e['init_temp']) for e in evals)))} 组, "
+             "区间仅供该设备工程判定; 缺失严重或区间过宽记证据不足。")
     L.append("")
 
     # 门槛判定 (§4.3 顺序 1-4)
@@ -183,10 +292,13 @@ def main():
     fg = j.get("foreground_quality", {})
     L.append("### 1 前台质量 (交互区组 headroom vs fg_only / m3)")
     for k, v in fg.items():
-        L.append(f"- {k}: 增量均值={fmt(v.get('mean_increment_pp'))}pp  "
-                 f"单侧95%上界={fmt(v.get('upper95_pp'))}pp  "
-                 f"≤1pp={'PASS' if v.get('pass_le_1pp') else 'FAIL'}  "
-                 f"区组={v.get('n_blocks')}")
+        if v.get("insufficient"):
+            L.append(f"- {k}: 证据不足 (本协议无该参照臂, 区组={v.get('n_blocks')})")
+        else:
+            L.append(f"- {k}: 增量均值={fmt(v.get('mean_increment_pp'))}pp  "
+                     f"单侧95%上界={fmt(v.get('upper95_pp'))}pp  "
+                     f"≤1pp={'PASS' if v.get('pass_le_1pp') else 'FAIL'}  "
+                     f"区组={v.get('n_blocks')}")
     mh = j.get("main_hypothesis", {})
     L.append("")
     L.append("### 2 主假设 (headroom vs m3 吞吐)")
@@ -217,7 +329,8 @@ def main():
     L.append("")
 
     # 数据完整性 + 完整区组敏感性 + 讨论
-    L += completeness_discussion(blocks, inter, evals)
+    L += (completeness_discussion(blocks, inter, evals) if proto is None
+          else completeness_generic(blocks, inter, evals, proto, j))
 
     # 卡顿敏感性
     L.append("## 卡顿界限敏感性 (交互区组 headroom vs fg_only / m3)")
@@ -227,19 +340,22 @@ def main():
     for ref in ("fg_only", "m3"):
         pb = ev.paired_bootstrap(inter, "headroom", ref, "jank_pct")
         u = pb.get("upper95")
-        L.append(f"| {ref} | {fmt(u)} | " + " | ".join(
-            ("PASS" if (u is not None and u <= b) else "FAIL")
-            for b in JANK_SENS) + " |")
+        if u is None:
+            L.append(f"| {ref} | — | 证据不足 | 证据不足 | 证据不足 |")
+        else:
+            L.append(f"| {ref} | {fmt(u)} | " + " | ".join(
+                ("PASS" if u <= b else "FAIL") for b in JANK_SENS) + " |")
     L.append("")
 
     # 原始配对值
     L.append("## 全部原始配对值")
     L.append("")
     all_rows = []
+    blk_label = "全18区组" if proto is None else f"全{len(blocks)}区组"
     specs = [
-        ("主假设: headroom/m3 吞吐比值减一 (全18区组)", blocks, "headroom", "m3",
+        (f"主假设: headroom/m3 吞吐比值减一 ({blk_label})", blocks, "headroom", "m3",
          "effective_tps", True, ""),
-        ("主假设: headroom−m3 吞吐绝对差 (全18区组)", blocks, "headroom", "m3",
+        (f"主假设: headroom−m3 吞吐绝对差 ({blk_label})", blocks, "headroom", "m3",
          "effective_tps", False, " tok/s"),
         ("前台: headroom−m3 卡顿增量 (交互区组)", inter, "headroom", "m3",
          "jank_pct", False, " pp"),
@@ -247,7 +363,7 @@ def main():
          "jank_pct", False, " pp"),
     ]
     for base in ("current", "fixed10", "fixed20"):
-        specs.append((f"工程: headroom−{base} 吞吐增益 (全18区组)", blocks,
+        specs.append((f"工程: headroom−{base} 吞吐增益 ({blk_label})", blocks,
                       "headroom", base, "effective_tps", False, " tok/s"))
         specs.append((f"工程: headroom−{base} 卡顿增量 (交互区组)", inter,
                       "headroom", base, "jank_pct", False, " pp"))

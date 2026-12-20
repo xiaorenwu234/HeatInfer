@@ -33,16 +33,22 @@
 - **部分区组** formal_cpu_ui_12: 5/6 臂, 缺 ['current']。
 - **缺失区组** (5): formal_cpu_ui_13, formal_cpu_ui_14, formal_cpu_ui_15, formal_cpu_ui_16, formal_cpu_ui_17。
 
-### 完整区组敏感性 (仅 6 臂完整区组, 同口径 bootstrap)
+### 完整区组敏感性 (仅 6 臂完整区组, 修正口径 bootstrap)
 
-- 主假设比值减一: 均值=0.0801 双侧95%=[-0.0035, 0.2435] 区组=12
-- 主假设绝对差: 均值=-0.436 tok/s 双侧95%=[-1.080, 0.227]
+**修正说明 (C3v3 Phase 1)**: 旧版 paired_bootstrap ratio=True 时 b=0 → val=None → valid_layers 排除整层,
+导致 40.6°C 两个温度层全丢, +8.01% 仅基于 6/12 低温区组。修正后采用 ratio-of-grand-means
+(先层内平均各臂 tps, 再汇总求比值减一), 保留全部 12 完整区组 (4 层)。
+
+- 主假设比值减一 (修正): 均值=-0.1825 双侧95%=[-0.3608, +0.1326] 区组=12 层=4
+- 主假设绝对差: 均值=-0.436 tok/s 双侧95%=[-1.080, +0.227]
 - 前台 headroom−fg_only 卡顿增量上界95=0.138pp (≤1pp PASS, 区组=6)
 - 前台 headroom−m3 卡顿增量上界95=0.189pp (≤1pp PASS, 区组=6)
+- 旧版缺陷复现: +0.0801 仅 6 区组 (2 低温层), 高温层全丢→正结果被人为放大
+- 详见: results/c3_formal1_audit.json, results/c3_formal1_corrected_eval.json
 
 ### 讨论
 
-- **负结果 (主假设不成立)**: 无论含部分 cpu_ui_12 的汇总口径还是仅完整 read+burst 区组, headroom 相对 m3 的吞吐增益均未达到 ≥10% 且配对增益 95% 下界>0 的判据。完整 read+burst 区组 headroom≈m3 (增益点估计小且 CI 含 0); 汇总口径被部分 cpu_ui_12 拉低 (该区组 headroom 热保护暂停率≈97.7%→tps=0, m3=1.318)。结论: 允许 CPU 降档的 headroom 策略未能在前台流畅约束下带来显著的后台吞吐增益。
+- **负结果 (主假设不成立)**: 无论含部分 cpu_ui_12 的汇总口径还是仅完整 read+burst 区组, headroom 相对 m3 的吞吐增益均未达到 ≥10% 且配对增益 95% 下界>0 的判据。完整 12 区组修正口径 -18.25% CI[-36.08%, +13.26%] (旧版 +8.01% 仅 6 低温区组, 统计缺陷已修正); 汇总口径被部分 cpu_ui_12 拉低 (该区组 headroom 热保护暂停率≈97.7%→tps=0, m3=1.318)。结论: 允许 CPU 降档的 headroom 策略未能在前台流畅约束下带来显著的后台吞吐增益。
 - **机制**: headroom 仅 g10 可用 (需求表 usable=[10]); quiet 越过 41.11°C cap 转档阈值后 cap 58.72→51.74 (H 6.98→0), 叠加 predicted_touch_redline 使大部分控制期暂停 (挡位大段 −1), 累计 token 仅前期短暂增长后持平。read/burst 代表轨迹已实证。
 - **前台质量门槛 PASS**: headroom 相对 fg_only/m3 的卡顿增量单侧95%上界均≤1pp (0.5/1/2pp 敏感性均 PASS), 即允许降档未恶化前台流畅。
 - **工程比较 NO**: headroom 吞吐低于 current/fixed10/fixed20 (增益为负), 不满足非劣且增益>0; 原调度器 (current) 与固定高挡吞吐更高。

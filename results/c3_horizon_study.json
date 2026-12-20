@@ -1,0 +1,1591 @@
+{
+ "description": "C3 短窗反事实回放 (formal1 headroom ticks)",
+ "note": "乐观上界: 回放用原始轨迹 state/history, 短窗多运行会改变实际温度",
+ "demand_usable_gears": [
+  10
+ ],
+ "horizons": [
+  4,
+  8,
+  12,
+  30
+ ],
+ "comparison": [
+  {
+   "horizon_s": 4,
+   "run_rate": 0.4951,
+   "pause_rate": 0.5049,
+   "n_run": 458,
+   "ptr_pauses": 467,
+   "ptr_wasted": 222
+  },
+  {
+   "horizon_s": 8,
+   "run_rate": 0.4854,
+   "pause_rate": 0.5146,
+   "n_run": 449,
+   "ptr_pauses": 476,
+   "ptr_wasted": 229
+  },
+  {
+   "horizon_s": 12,
+   "run_rate": 0.4659,
+   "pause_rate": 0.5341,
+   "n_run": 431,
+   "ptr_pauses": 494,
+   "ptr_wasted": 245
+  },
+  {
+   "horizon_s": 30,
+   "run_rate": 0.2562,
+   "pause_rate": 0.7438,
+   "n_run": 237,
+   "ptr_pauses": 688,
+   "ptr_wasted": 436
+  }
+ ],
+ "results": {
+  "4": {
+   "summary": {
+    "horizon_s": 4,
+    "n_rounds": 21,
+    "n_ticks": 925,
+    "n_run": 458,
+    "n_pause": 467,
+    "pause_rate": 0.5049,
+    "run_rate": 0.4951,
+    "pause_reasons": {
+     "no_feasible_gear": 244,
+     "quiet_redline": 223
+    },
+    "gear_distribution": {
+     "10": 458
+    },
+    "ptr_pause_count": 467,
+    "ptr_wasted_count": 222,
+    "ptr_waste_rate": 0.4754,
+    "elapsed_s": 46.5
+   },
+   "per_round": [
+    {
+     "file": "c3run_formal1_02_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 44,
+     "n_pause": 0,
+     "pause_rate": 0.0,
+     "run_rate": 1.0,
+     "pause_reasons": {},
+     "gear_distribution": {
+      "10": 44
+     },
+     "ptr_pause_count": 0,
+     "ptr_wasted_count": 0,
+     "ptr_waste_rate": null
+    },
+    {
+     "file": "c3run_formal1_10_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 17,
+     "n_pause": 27,
+     "pause_rate": 0.6136,
+     "run_rate": 0.3864,
+     "pause_reasons": {
+      "no_feasible_gear": 27
+     },
+     "gear_distribution": {
+      "10": 17
+     },
+     "ptr_pause_count": 27,
+     "ptr_wasted_count": 26,
+     "ptr_waste_rate": 0.963
+    },
+    {
+     "file": "c3run_formal1_17_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 43,
+     "n_pause": 1,
+     "pause_rate": 0.0227,
+     "run_rate": 0.9773,
+     "pause_reasons": {
+      "no_feasible_gear": 1
+     },
+     "gear_distribution": {
+      "10": 43
+     },
+     "ptr_pause_count": 1,
+     "ptr_wasted_count": 1,
+     "ptr_waste_rate": 1.0
+    },
+    {
+     "file": "c3run_formal1_21_headroom_ticks.json",
+     "n_ticks": 45,
+     "n_run": 13,
+     "n_pause": 32,
+     "pause_rate": 0.7111,
+     "run_rate": 0.2889,
+     "pause_reasons": {
+      "no_feasible_gear": 29,
+      "quiet_redline": 3
+     },
+     "gear_distribution": {
+      "10": 13
+     },
+     "ptr_pause_count": 32,
+     "ptr_wasted_count": 26,
+     "ptr_waste_rate": 0.8125
+    },
+    {
+     "file": "c3run_formal1_25_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 44,
+     "n_pause": 0,
+     "pause_rate": 0.0,
+     "run_rate": 1.0,
+     "pause_reasons": {},
+     "gear_distribution": {
+      "10": 44
+     },
+     "ptr_pause_count": 0,
+     "ptr_wasted_count": 0,
+     "ptr_waste_rate": null
+    },
+    {
+     "file": "c3run_formal1_30_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 44,
+     "n_pause": 0,
+     "pause_rate": 0.0,
+     "run_rate": 1.0,
+     "pause_reasons": {},
+     "gear_distribution": {
+      "10": 44
+     },
+     "ptr_pause_count": 0,
+     "ptr_wasted_count": 0,
+     "ptr_waste_rate": null
+    },
+    {
+     "file": "c3run_formal1_38_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 16,
+     "n_pause": 28,
+     "pause_rate": 0.6364,
+     "run_rate": 0.3636,
+     "pause_reasons": {
+      "no_feasible_gear": 28
+     },
+     "gear_distribution": {
+      "10": 16
+     },
+     "ptr_pause_count": 28,
+     "ptr_wasted_count": 27,
+     "ptr_waste_rate": 0.9643
+    },
+    {
+     "file": "c3run_formal1_46_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 11,
+     "n_pause": 33,
+     "pause_rate": 0.75,
+     "run_rate": 0.25,
+     "pause_reasons": {
+      "quiet_redline": 29,
+      "no_feasible_gear": 4
+     },
+     "gear_distribution": {
+      "10": 11
+     },
+     "ptr_pause_count": 33,
+     "ptr_wasted_count": 2,
+     "ptr_waste_rate": 0.0606
+    },
+    {
+     "file": "c3run_formal1_53_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 28,
+     "n_pause": 16,
+     "pause_rate": 0.3636,
+     "run_rate": 0.6364,
+     "pause_reasons": {
+      "no_feasible_gear": 16
+     },
+     "gear_distribution": {
+      "10": 28
+     },
+     "ptr_pause_count": 16,
+     "ptr_wasted_count": 15,
+     "ptr_waste_rate": 0.9375
+    },
+    {
+     "file": "c3run_formal1_57_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 15,
+     "n_pause": 29,
+     "pause_rate": 0.6591,
+     "run_rate": 0.3409,
+     "pause_reasons": {
+      "no_feasible_gear": 16,
+      "quiet_redline": 13
+     },
+     "gear_distribution": {
+      "10": 15
+     },
+     "ptr_pause_count": 29,
+     "ptr_wasted_count": 14,
+     "ptr_waste_rate": 0.4828
+    },
+    {
+     "file": "c3run_formal1_61_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 20,
+     "n_pause": 24,
+     "pause_rate": 0.5455,
+     "run_rate": 0.4545,
+     "pause_reasons": {
+      "no_feasible_gear": 24
+     },
+     "gear_distribution": {
+      "10": 20
+     },
+     "ptr_pause_count": 24,
+     "ptr_wasted_count": 23,
+     "ptr_waste_rate": 0.9583
+    },
+    {
+     "file": "c3run_formal1_66_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 8,
+     "n_pause": 36,
+     "pause_rate": 0.8182,
+     "run_rate": 0.1818,
+     "pause_reasons": {
+      "quiet_redline": 33,
+      "no_feasible_gear": 3
+     },
+     "gear_distribution": {
+      "10": 8
+     },
+     "ptr_pause_count": 36,
+     "ptr_wasted_count": 1,
+     "ptr_waste_rate": 0.0278
+    },
+    {
+     "file": "c3run_formal1_74_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 9,
+     "n_pause": 35,
+     "pause_rate": 0.7955,
+     "run_rate": 0.2045,
+     "pause_reasons": {
+      "quiet_redline": 35
+     },
+     "gear_distribution": {
+      "10": 9
+     },
+     "ptr_pause_count": 35,
+     "ptr_wasted_count": 0,
+     "ptr_waste_rate": 0.0
+    },
+    {
+     "file": "c3run_formal1a_04_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 11,
+     "n_pause": 33,
+     "pause_rate": 0.75,
+     "run_rate": 0.25,
+     "pause_reasons": {
+      "quiet_redline": 29,
+      "no_feasible_gear": 4
+     },
+     "gear_distribution": {
+      "10": 11
+     },
+     "ptr_pause_count": 33,
+     "ptr_wasted_count": 2,
+     "ptr_waste_rate": 0.0606
+    },
+    {
+     "file": "c3run_formal1a_11_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 28,
+     "n_pause": 16,
+     "pause_rate": 0.3636,
+     "run_rate": 0.6364,
+     "pause_reasons": {
+      "no_feasible_gear": 16
+     },
+     "gear_distribution": {
+      "10": 28
+     },
+     "ptr_pause_count": 16,
+     "ptr_wasted_count": 15,
+     "ptr_waste_rate": 0.9375
+    },
+    {
+     "file": "c3run_formal1a_15_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 15,
+     "n_pause": 29,
+     "pause_rate": 0.6591,
+     "run_rate": 0.3409,
+     "pause_reasons": {
+      "no_feasible_gear": 16,
+      "quiet_redline": 13
+     },
+     "gear_distribution": {
+      "10": 15
+     },
+     "ptr_pause_count": 29,
+     "ptr_wasted_count": 14,
+     "ptr_waste_rate": 0.4828
+    },
+    {
+     "file": "c3run_formal1a_19_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 20,
+     "n_pause": 24,
+     "pause_rate": 0.5455,
+     "run_rate": 0.4545,
+     "pause_reasons": {
+      "no_feasible_gear": 24
+     },
+     "gear_distribution": {
+      "10": 20
+     },
+     "ptr_pause_count": 24,
+     "ptr_wasted_count": 23,
+     "ptr_waste_rate": 0.9583
+    },
+    {
+     "file": "c3run_formal1a_24_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 8,
+     "n_pause": 36,
+     "pause_rate": 0.8182,
+     "run_rate": 0.1818,
+     "pause_reasons": {
+      "quiet_redline": 33,
+      "no_feasible_gear": 3
+     },
+     "gear_distribution": {
+      "10": 8
+     },
+     "ptr_pause_count": 36,
+     "ptr_wasted_count": 1,
+     "ptr_waste_rate": 0.0278
+    },
+    {
+     "file": "c3run_formal1j_02_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 9,
+     "n_pause": 35,
+     "pause_rate": 0.7955,
+     "run_rate": 0.2045,
+     "pause_reasons": {
+      "quiet_redline": 35
+     },
+     "gear_distribution": {
+      "10": 9
+     },
+     "ptr_pause_count": 35,
+     "ptr_wasted_count": 0,
+     "ptr_waste_rate": 0.0
+    },
+    {
+     "file": "c3run_formal1r_00_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 39,
+     "n_pause": 5,
+     "pause_rate": 0.1136,
+     "run_rate": 0.8864,
+     "pause_reasons": {
+      "no_feasible_gear": 5
+     },
+     "gear_distribution": {
+      "10": 39
+     },
+     "ptr_pause_count": 5,
+     "ptr_wasted_count": 5,
+     "ptr_waste_rate": 1.0
+    },
+    {
+     "file": "c3run_formal1r_08_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 16,
+     "n_pause": 28,
+     "pause_rate": 0.6364,
+     "run_rate": 0.3636,
+     "pause_reasons": {
+      "no_feasible_gear": 28
+     },
+     "gear_distribution": {
+      "10": 16
+     },
+     "ptr_pause_count": 28,
+     "ptr_wasted_count": 27,
+     "ptr_waste_rate": 0.9643
+    }
+   ]
+  },
+  "8": {
+   "summary": {
+    "horizon_s": 8,
+    "n_rounds": 21,
+    "n_ticks": 925,
+    "n_run": 449,
+    "n_pause": 476,
+    "pause_rate": 0.5146,
+    "run_rate": 0.4854,
+    "pause_reasons": {
+     "no_feasible_gear": 253,
+     "quiet_redline": 223
+    },
+    "gear_distribution": {
+     "10": 449
+    },
+    "ptr_pause_count": 476,
+    "ptr_wasted_count": 229,
+    "ptr_waste_rate": 0.4811,
+    "elapsed_s": 57.5
+   },
+   "per_round": [
+    {
+     "file": "c3run_formal1_02_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 44,
+     "n_pause": 0,
+     "pause_rate": 0.0,
+     "run_rate": 1.0,
+     "pause_reasons": {},
+     "gear_distribution": {
+      "10": 44
+     },
+     "ptr_pause_count": 0,
+     "ptr_wasted_count": 0,
+     "ptr_waste_rate": null
+    },
+    {
+     "file": "c3run_formal1_10_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 17,
+     "n_pause": 27,
+     "pause_rate": 0.6136,
+     "run_rate": 0.3864,
+     "pause_reasons": {
+      "no_feasible_gear": 27
+     },
+     "gear_distribution": {
+      "10": 17
+     },
+     "ptr_pause_count": 27,
+     "ptr_wasted_count": 26,
+     "ptr_waste_rate": 0.963
+    },
+    {
+     "file": "c3run_formal1_17_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 43,
+     "n_pause": 1,
+     "pause_rate": 0.0227,
+     "run_rate": 0.9773,
+     "pause_reasons": {
+      "no_feasible_gear": 1
+     },
+     "gear_distribution": {
+      "10": 43
+     },
+     "ptr_pause_count": 1,
+     "ptr_wasted_count": 1,
+     "ptr_waste_rate": 1.0
+    },
+    {
+     "file": "c3run_formal1_21_headroom_ticks.json",
+     "n_ticks": 45,
+     "n_run": 13,
+     "n_pause": 32,
+     "pause_rate": 0.7111,
+     "run_rate": 0.2889,
+     "pause_reasons": {
+      "no_feasible_gear": 29,
+      "quiet_redline": 3
+     },
+     "gear_distribution": {
+      "10": 13
+     },
+     "ptr_pause_count": 32,
+     "ptr_wasted_count": 26,
+     "ptr_waste_rate": 0.8125
+    },
+    {
+     "file": "c3run_formal1_25_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 44,
+     "n_pause": 0,
+     "pause_rate": 0.0,
+     "run_rate": 1.0,
+     "pause_reasons": {},
+     "gear_distribution": {
+      "10": 44
+     },
+     "ptr_pause_count": 0,
+     "ptr_wasted_count": 0,
+     "ptr_waste_rate": null
+    },
+    {
+     "file": "c3run_formal1_30_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 44,
+     "n_pause": 0,
+     "pause_rate": 0.0,
+     "run_rate": 1.0,
+     "pause_reasons": {},
+     "gear_distribution": {
+      "10": 44
+     },
+     "ptr_pause_count": 0,
+     "ptr_wasted_count": 0,
+     "ptr_waste_rate": null
+    },
+    {
+     "file": "c3run_formal1_38_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 16,
+     "n_pause": 28,
+     "pause_rate": 0.6364,
+     "run_rate": 0.3636,
+     "pause_reasons": {
+      "no_feasible_gear": 28
+     },
+     "gear_distribution": {
+      "10": 16
+     },
+     "ptr_pause_count": 28,
+     "ptr_wasted_count": 27,
+     "ptr_waste_rate": 0.9643
+    },
+    {
+     "file": "c3run_formal1_46_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 10,
+     "n_pause": 34,
+     "pause_rate": 0.7727,
+     "run_rate": 0.2273,
+     "pause_reasons": {
+      "quiet_redline": 29,
+      "no_feasible_gear": 5
+     },
+     "gear_distribution": {
+      "10": 10
+     },
+     "ptr_pause_count": 34,
+     "ptr_wasted_count": 3,
+     "ptr_waste_rate": 0.0882
+    },
+    {
+     "file": "c3run_formal1_53_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 26,
+     "n_pause": 18,
+     "pause_rate": 0.4091,
+     "run_rate": 0.5909,
+     "pause_reasons": {
+      "no_feasible_gear": 18
+     },
+     "gear_distribution": {
+      "10": 26
+     },
+     "ptr_pause_count": 18,
+     "ptr_wasted_count": 17,
+     "ptr_waste_rate": 0.9444
+    },
+    {
+     "file": "c3run_formal1_57_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 15,
+     "n_pause": 29,
+     "pause_rate": 0.6591,
+     "run_rate": 0.3409,
+     "pause_reasons": {
+      "no_feasible_gear": 16,
+      "quiet_redline": 13
+     },
+     "gear_distribution": {
+      "10": 15
+     },
+     "ptr_pause_count": 29,
+     "ptr_wasted_count": 14,
+     "ptr_waste_rate": 0.4828
+    },
+    {
+     "file": "c3run_formal1_61_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 20,
+     "n_pause": 24,
+     "pause_rate": 0.5455,
+     "run_rate": 0.4545,
+     "pause_reasons": {
+      "no_feasible_gear": 24
+     },
+     "gear_distribution": {
+      "10": 20
+     },
+     "ptr_pause_count": 24,
+     "ptr_wasted_count": 23,
+     "ptr_waste_rate": 0.9583
+    },
+    {
+     "file": "c3run_formal1_66_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 8,
+     "n_pause": 36,
+     "pause_rate": 0.8182,
+     "run_rate": 0.1818,
+     "pause_reasons": {
+      "quiet_redline": 33,
+      "no_feasible_gear": 3
+     },
+     "gear_distribution": {
+      "10": 8
+     },
+     "ptr_pause_count": 36,
+     "ptr_wasted_count": 1,
+     "ptr_waste_rate": 0.0278
+    },
+    {
+     "file": "c3run_formal1_74_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 8,
+     "n_pause": 36,
+     "pause_rate": 0.8182,
+     "run_rate": 0.1818,
+     "pause_reasons": {
+      "quiet_redline": 35,
+      "no_feasible_gear": 1
+     },
+     "gear_distribution": {
+      "10": 8
+     },
+     "ptr_pause_count": 36,
+     "ptr_wasted_count": 0,
+     "ptr_waste_rate": 0.0
+    },
+    {
+     "file": "c3run_formal1a_04_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 10,
+     "n_pause": 34,
+     "pause_rate": 0.7727,
+     "run_rate": 0.2273,
+     "pause_reasons": {
+      "quiet_redline": 29,
+      "no_feasible_gear": 5
+     },
+     "gear_distribution": {
+      "10": 10
+     },
+     "ptr_pause_count": 34,
+     "ptr_wasted_count": 3,
+     "ptr_waste_rate": 0.0882
+    },
+    {
+     "file": "c3run_formal1a_11_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 26,
+     "n_pause": 18,
+     "pause_rate": 0.4091,
+     "run_rate": 0.5909,
+     "pause_reasons": {
+      "no_feasible_gear": 18
+     },
+     "gear_distribution": {
+      "10": 26
+     },
+     "ptr_pause_count": 18,
+     "ptr_wasted_count": 17,
+     "ptr_waste_rate": 0.9444
+    },
+    {
+     "file": "c3run_formal1a_15_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 15,
+     "n_pause": 29,
+     "pause_rate": 0.6591,
+     "run_rate": 0.3409,
+     "pause_reasons": {
+      "no_feasible_gear": 16,
+      "quiet_redline": 13
+     },
+     "gear_distribution": {
+      "10": 15
+     },
+     "ptr_pause_count": 29,
+     "ptr_wasted_count": 14,
+     "ptr_waste_rate": 0.4828
+    },
+    {
+     "file": "c3run_formal1a_19_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 20,
+     "n_pause": 24,
+     "pause_rate": 0.5455,
+     "run_rate": 0.4545,
+     "pause_reasons": {
+      "no_feasible_gear": 24
+     },
+     "gear_distribution": {
+      "10": 20
+     },
+     "ptr_pause_count": 24,
+     "ptr_wasted_count": 23,
+     "ptr_waste_rate": 0.9583
+    },
+    {
+     "file": "c3run_formal1a_24_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 8,
+     "n_pause": 36,
+     "pause_rate": 0.8182,
+     "run_rate": 0.1818,
+     "pause_reasons": {
+      "quiet_redline": 33,
+      "no_feasible_gear": 3
+     },
+     "gear_distribution": {
+      "10": 8
+     },
+     "ptr_pause_count": 36,
+     "ptr_wasted_count": 1,
+     "ptr_waste_rate": 0.0278
+    },
+    {
+     "file": "c3run_formal1j_02_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 8,
+     "n_pause": 36,
+     "pause_rate": 0.8182,
+     "run_rate": 0.1818,
+     "pause_reasons": {
+      "quiet_redline": 35,
+      "no_feasible_gear": 1
+     },
+     "gear_distribution": {
+      "10": 8
+     },
+     "ptr_pause_count": 36,
+     "ptr_wasted_count": 0,
+     "ptr_waste_rate": 0.0
+    },
+    {
+     "file": "c3run_formal1r_00_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 38,
+     "n_pause": 6,
+     "pause_rate": 0.1364,
+     "run_rate": 0.8636,
+     "pause_reasons": {
+      "no_feasible_gear": 6
+     },
+     "gear_distribution": {
+      "10": 38
+     },
+     "ptr_pause_count": 6,
+     "ptr_wasted_count": 6,
+     "ptr_waste_rate": 1.0
+    },
+    {
+     "file": "c3run_formal1r_08_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 16,
+     "n_pause": 28,
+     "pause_rate": 0.6364,
+     "run_rate": 0.3636,
+     "pause_reasons": {
+      "no_feasible_gear": 28
+     },
+     "gear_distribution": {
+      "10": 16
+     },
+     "ptr_pause_count": 28,
+     "ptr_wasted_count": 27,
+     "ptr_waste_rate": 0.9643
+    }
+   ]
+  },
+  "12": {
+   "summary": {
+    "horizon_s": 12,
+    "n_rounds": 21,
+    "n_ticks": 925,
+    "n_run": 431,
+    "n_pause": 494,
+    "pause_rate": 0.5341,
+    "run_rate": 0.4659,
+    "pause_reasons": {
+     "no_feasible_gear": 271,
+     "quiet_redline": 223
+    },
+    "gear_distribution": {
+     "10": 431
+    },
+    "ptr_pause_count": 494,
+    "ptr_wasted_count": 245,
+    "ptr_waste_rate": 0.496,
+    "elapsed_s": 52.7
+   },
+   "per_round": [
+    {
+     "file": "c3run_formal1_02_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 43,
+     "n_pause": 1,
+     "pause_rate": 0.0227,
+     "run_rate": 0.9773,
+     "pause_reasons": {
+      "no_feasible_gear": 1
+     },
+     "gear_distribution": {
+      "10": 43
+     },
+     "ptr_pause_count": 1,
+     "ptr_wasted_count": 1,
+     "ptr_waste_rate": 1.0
+    },
+    {
+     "file": "c3run_formal1_10_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 17,
+     "n_pause": 27,
+     "pause_rate": 0.6136,
+     "run_rate": 0.3864,
+     "pause_reasons": {
+      "no_feasible_gear": 27
+     },
+     "gear_distribution": {
+      "10": 17
+     },
+     "ptr_pause_count": 27,
+     "ptr_wasted_count": 26,
+     "ptr_waste_rate": 0.963
+    },
+    {
+     "file": "c3run_formal1_17_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 43,
+     "n_pause": 1,
+     "pause_rate": 0.0227,
+     "run_rate": 0.9773,
+     "pause_reasons": {
+      "no_feasible_gear": 1
+     },
+     "gear_distribution": {
+      "10": 43
+     },
+     "ptr_pause_count": 1,
+     "ptr_wasted_count": 1,
+     "ptr_waste_rate": 1.0
+    },
+    {
+     "file": "c3run_formal1_21_headroom_ticks.json",
+     "n_ticks": 45,
+     "n_run": 11,
+     "n_pause": 34,
+     "pause_rate": 0.7556,
+     "run_rate": 0.2444,
+     "pause_reasons": {
+      "no_feasible_gear": 31,
+      "quiet_redline": 3
+     },
+     "gear_distribution": {
+      "10": 11
+     },
+     "ptr_pause_count": 34,
+     "ptr_wasted_count": 28,
+     "ptr_waste_rate": 0.8235
+    },
+    {
+     "file": "c3run_formal1_25_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 44,
+     "n_pause": 0,
+     "pause_rate": 0.0,
+     "run_rate": 1.0,
+     "pause_reasons": {},
+     "gear_distribution": {
+      "10": 44
+     },
+     "ptr_pause_count": 0,
+     "ptr_wasted_count": 0,
+     "ptr_waste_rate": null
+    },
+    {
+     "file": "c3run_formal1_30_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 44,
+     "n_pause": 0,
+     "pause_rate": 0.0,
+     "run_rate": 1.0,
+     "pause_reasons": {},
+     "gear_distribution": {
+      "10": 44
+     },
+     "ptr_pause_count": 0,
+     "ptr_wasted_count": 0,
+     "ptr_waste_rate": null
+    },
+    {
+     "file": "c3run_formal1_38_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 16,
+     "n_pause": 28,
+     "pause_rate": 0.6364,
+     "run_rate": 0.3636,
+     "pause_reasons": {
+      "no_feasible_gear": 28
+     },
+     "gear_distribution": {
+      "10": 16
+     },
+     "ptr_pause_count": 28,
+     "ptr_wasted_count": 27,
+     "ptr_waste_rate": 0.9643
+    },
+    {
+     "file": "c3run_formal1_46_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 10,
+     "n_pause": 34,
+     "pause_rate": 0.7727,
+     "run_rate": 0.2273,
+     "pause_reasons": {
+      "quiet_redline": 29,
+      "no_feasible_gear": 5
+     },
+     "gear_distribution": {
+      "10": 10
+     },
+     "ptr_pause_count": 34,
+     "ptr_wasted_count": 3,
+     "ptr_waste_rate": 0.0882
+    },
+    {
+     "file": "c3run_formal1_53_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 24,
+     "n_pause": 20,
+     "pause_rate": 0.4545,
+     "run_rate": 0.5455,
+     "pause_reasons": {
+      "no_feasible_gear": 20
+     },
+     "gear_distribution": {
+      "10": 24
+     },
+     "ptr_pause_count": 20,
+     "ptr_wasted_count": 19,
+     "ptr_waste_rate": 0.95
+    },
+    {
+     "file": "c3run_formal1_57_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 13,
+     "n_pause": 31,
+     "pause_rate": 0.7045,
+     "run_rate": 0.2955,
+     "pause_reasons": {
+      "no_feasible_gear": 18,
+      "quiet_redline": 13
+     },
+     "gear_distribution": {
+      "10": 13
+     },
+     "ptr_pause_count": 31,
+     "ptr_wasted_count": 16,
+     "ptr_waste_rate": 0.5161
+    },
+    {
+     "file": "c3run_formal1_61_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 19,
+     "n_pause": 25,
+     "pause_rate": 0.5682,
+     "run_rate": 0.4318,
+     "pause_reasons": {
+      "no_feasible_gear": 25
+     },
+     "gear_distribution": {
+      "10": 19
+     },
+     "ptr_pause_count": 25,
+     "ptr_wasted_count": 24,
+     "ptr_waste_rate": 0.96
+    },
+    {
+     "file": "c3run_formal1_66_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 8,
+     "n_pause": 36,
+     "pause_rate": 0.8182,
+     "run_rate": 0.1818,
+     "pause_reasons": {
+      "quiet_redline": 33,
+      "no_feasible_gear": 3
+     },
+     "gear_distribution": {
+      "10": 8
+     },
+     "ptr_pause_count": 36,
+     "ptr_wasted_count": 1,
+     "ptr_waste_rate": 0.0278
+    },
+    {
+     "file": "c3run_formal1_74_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 7,
+     "n_pause": 37,
+     "pause_rate": 0.8409,
+     "run_rate": 0.1591,
+     "pause_reasons": {
+      "quiet_redline": 35,
+      "no_feasible_gear": 2
+     },
+     "gear_distribution": {
+      "10": 7
+     },
+     "ptr_pause_count": 37,
+     "ptr_wasted_count": 0,
+     "ptr_waste_rate": 0.0
+    },
+    {
+     "file": "c3run_formal1a_04_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 10,
+     "n_pause": 34,
+     "pause_rate": 0.7727,
+     "run_rate": 0.2273,
+     "pause_reasons": {
+      "quiet_redline": 29,
+      "no_feasible_gear": 5
+     },
+     "gear_distribution": {
+      "10": 10
+     },
+     "ptr_pause_count": 34,
+     "ptr_wasted_count": 3,
+     "ptr_waste_rate": 0.0882
+    },
+    {
+     "file": "c3run_formal1a_11_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 24,
+     "n_pause": 20,
+     "pause_rate": 0.4545,
+     "run_rate": 0.5455,
+     "pause_reasons": {
+      "no_feasible_gear": 20
+     },
+     "gear_distribution": {
+      "10": 24
+     },
+     "ptr_pause_count": 20,
+     "ptr_wasted_count": 19,
+     "ptr_waste_rate": 0.95
+    },
+    {
+     "file": "c3run_formal1a_15_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 13,
+     "n_pause": 31,
+     "pause_rate": 0.7045,
+     "run_rate": 0.2955,
+     "pause_reasons": {
+      "no_feasible_gear": 18,
+      "quiet_redline": 13
+     },
+     "gear_distribution": {
+      "10": 13
+     },
+     "ptr_pause_count": 31,
+     "ptr_wasted_count": 16,
+     "ptr_waste_rate": 0.5161
+    },
+    {
+     "file": "c3run_formal1a_19_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 19,
+     "n_pause": 25,
+     "pause_rate": 0.5682,
+     "run_rate": 0.4318,
+     "pause_reasons": {
+      "no_feasible_gear": 25
+     },
+     "gear_distribution": {
+      "10": 19
+     },
+     "ptr_pause_count": 25,
+     "ptr_wasted_count": 24,
+     "ptr_waste_rate": 0.96
+    },
+    {
+     "file": "c3run_formal1a_24_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 8,
+     "n_pause": 36,
+     "pause_rate": 0.8182,
+     "run_rate": 0.1818,
+     "pause_reasons": {
+      "quiet_redline": 33,
+      "no_feasible_gear": 3
+     },
+     "gear_distribution": {
+      "10": 8
+     },
+     "ptr_pause_count": 36,
+     "ptr_wasted_count": 1,
+     "ptr_waste_rate": 0.0278
+    },
+    {
+     "file": "c3run_formal1j_02_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 7,
+     "n_pause": 37,
+     "pause_rate": 0.8409,
+     "run_rate": 0.1591,
+     "pause_reasons": {
+      "quiet_redline": 35,
+      "no_feasible_gear": 2
+     },
+     "gear_distribution": {
+      "10": 7
+     },
+     "ptr_pause_count": 37,
+     "ptr_wasted_count": 0,
+     "ptr_waste_rate": 0.0
+    },
+    {
+     "file": "c3run_formal1r_00_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 35,
+     "n_pause": 9,
+     "pause_rate": 0.2045,
+     "run_rate": 0.7955,
+     "pause_reasons": {
+      "no_feasible_gear": 9
+     },
+     "gear_distribution": {
+      "10": 35
+     },
+     "ptr_pause_count": 9,
+     "ptr_wasted_count": 9,
+     "ptr_waste_rate": 1.0
+    },
+    {
+     "file": "c3run_formal1r_08_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 16,
+     "n_pause": 28,
+     "pause_rate": 0.6364,
+     "run_rate": 0.3636,
+     "pause_reasons": {
+      "no_feasible_gear": 28
+     },
+     "gear_distribution": {
+      "10": 16
+     },
+     "ptr_pause_count": 28,
+     "ptr_wasted_count": 27,
+     "ptr_waste_rate": 0.9643
+    }
+   ]
+  },
+  "30": {
+   "summary": {
+    "horizon_s": 30,
+    "n_rounds": 21,
+    "n_ticks": 925,
+    "n_run": 237,
+    "n_pause": 688,
+    "pause_rate": 0.7438,
+    "run_rate": 0.2562,
+    "pause_reasons": {
+     "no_feasible_gear": 465,
+     "quiet_redline": 223
+    },
+    "gear_distribution": {
+     "10": 237
+    },
+    "ptr_pause_count": 688,
+    "ptr_wasted_count": 436,
+    "ptr_waste_rate": 0.6337,
+    "elapsed_s": 65.8
+   },
+   "per_round": [
+    {
+     "file": "c3run_formal1_02_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 15,
+     "n_pause": 29,
+     "pause_rate": 0.6591,
+     "run_rate": 0.3409,
+     "pause_reasons": {
+      "no_feasible_gear": 29
+     },
+     "gear_distribution": {
+      "10": 15
+     },
+     "ptr_pause_count": 29,
+     "ptr_wasted_count": 28,
+     "ptr_waste_rate": 0.9655
+    },
+    {
+     "file": "c3run_formal1_10_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 10,
+     "n_pause": 34,
+     "pause_rate": 0.7727,
+     "run_rate": 0.2273,
+     "pause_reasons": {
+      "no_feasible_gear": 34
+     },
+     "gear_distribution": {
+      "10": 10
+     },
+     "ptr_pause_count": 34,
+     "ptr_wasted_count": 33,
+     "ptr_waste_rate": 0.9706
+    },
+    {
+     "file": "c3run_formal1_17_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 21,
+     "n_pause": 23,
+     "pause_rate": 0.5227,
+     "run_rate": 0.4773,
+     "pause_reasons": {
+      "no_feasible_gear": 23
+     },
+     "gear_distribution": {
+      "10": 21
+     },
+     "ptr_pause_count": 23,
+     "ptr_wasted_count": 22,
+     "ptr_waste_rate": 0.9565
+    },
+    {
+     "file": "c3run_formal1_21_headroom_ticks.json",
+     "n_ticks": 45,
+     "n_run": 7,
+     "n_pause": 38,
+     "pause_rate": 0.8444,
+     "run_rate": 0.1556,
+     "pause_reasons": {
+      "no_feasible_gear": 35,
+      "quiet_redline": 3
+     },
+     "gear_distribution": {
+      "10": 7
+     },
+     "ptr_pause_count": 38,
+     "ptr_wasted_count": 32,
+     "ptr_waste_rate": 0.8421
+    },
+    {
+     "file": "c3run_formal1_25_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 32,
+     "n_pause": 12,
+     "pause_rate": 0.2727,
+     "run_rate": 0.7273,
+     "pause_reasons": {
+      "no_feasible_gear": 12
+     },
+     "gear_distribution": {
+      "10": 32
+     },
+     "ptr_pause_count": 12,
+     "ptr_wasted_count": 12,
+     "ptr_waste_rate": 1.0
+    },
+    {
+     "file": "c3run_formal1_30_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 28,
+     "n_pause": 16,
+     "pause_rate": 0.3636,
+     "run_rate": 0.6364,
+     "pause_reasons": {
+      "no_feasible_gear": 16
+     },
+     "gear_distribution": {
+      "10": 28
+     },
+     "ptr_pause_count": 16,
+     "ptr_wasted_count": 16,
+     "ptr_waste_rate": 1.0
+    },
+    {
+     "file": "c3run_formal1_38_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 11,
+     "n_pause": 33,
+     "pause_rate": 0.75,
+     "run_rate": 0.25,
+     "pause_reasons": {
+      "no_feasible_gear": 33
+     },
+     "gear_distribution": {
+      "10": 11
+     },
+     "ptr_pause_count": 33,
+     "ptr_wasted_count": 32,
+     "ptr_waste_rate": 0.9697
+    },
+    {
+     "file": "c3run_formal1_46_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 5,
+     "n_pause": 39,
+     "pause_rate": 0.8864,
+     "run_rate": 0.1136,
+     "pause_reasons": {
+      "quiet_redline": 29,
+      "no_feasible_gear": 10
+     },
+     "gear_distribution": {
+      "10": 5
+     },
+     "ptr_pause_count": 39,
+     "ptr_wasted_count": 8,
+     "ptr_waste_rate": 0.2051
+    },
+    {
+     "file": "c3run_formal1_53_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 14,
+     "n_pause": 30,
+     "pause_rate": 0.6818,
+     "run_rate": 0.3182,
+     "pause_reasons": {
+      "no_feasible_gear": 30
+     },
+     "gear_distribution": {
+      "10": 14
+     },
+     "ptr_pause_count": 30,
+     "ptr_wasted_count": 29,
+     "ptr_waste_rate": 0.9667
+    },
+    {
+     "file": "c3run_formal1_57_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 7,
+     "n_pause": 37,
+     "pause_rate": 0.8409,
+     "run_rate": 0.1591,
+     "pause_reasons": {
+      "no_feasible_gear": 24,
+      "quiet_redline": 13
+     },
+     "gear_distribution": {
+      "10": 7
+     },
+     "ptr_pause_count": 37,
+     "ptr_wasted_count": 22,
+     "ptr_waste_rate": 0.5946
+    },
+    {
+     "file": "c3run_formal1_61_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 12,
+     "n_pause": 32,
+     "pause_rate": 0.7273,
+     "run_rate": 0.2727,
+     "pause_reasons": {
+      "no_feasible_gear": 32
+     },
+     "gear_distribution": {
+      "10": 12
+     },
+     "ptr_pause_count": 32,
+     "ptr_wasted_count": 31,
+     "ptr_waste_rate": 0.9688
+    },
+    {
+     "file": "c3run_formal1_66_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 3,
+     "n_pause": 41,
+     "pause_rate": 0.9318,
+     "run_rate": 0.0682,
+     "pause_reasons": {
+      "quiet_redline": 33,
+      "no_feasible_gear": 8
+     },
+     "gear_distribution": {
+      "10": 3
+     },
+     "ptr_pause_count": 41,
+     "ptr_wasted_count": 6,
+     "ptr_waste_rate": 0.1463
+    },
+    {
+     "file": "c3run_formal1_74_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 3,
+     "n_pause": 41,
+     "pause_rate": 0.9318,
+     "run_rate": 0.0682,
+     "pause_reasons": {
+      "quiet_redline": 35,
+      "no_feasible_gear": 6
+     },
+     "gear_distribution": {
+      "10": 3
+     },
+     "ptr_pause_count": 41,
+     "ptr_wasted_count": 4,
+     "ptr_waste_rate": 0.0976
+    },
+    {
+     "file": "c3run_formal1a_04_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 5,
+     "n_pause": 39,
+     "pause_rate": 0.8864,
+     "run_rate": 0.1136,
+     "pause_reasons": {
+      "quiet_redline": 29,
+      "no_feasible_gear": 10
+     },
+     "gear_distribution": {
+      "10": 5
+     },
+     "ptr_pause_count": 39,
+     "ptr_wasted_count": 8,
+     "ptr_waste_rate": 0.2051
+    },
+    {
+     "file": "c3run_formal1a_11_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 14,
+     "n_pause": 30,
+     "pause_rate": 0.6818,
+     "run_rate": 0.3182,
+     "pause_reasons": {
+      "no_feasible_gear": 30
+     },
+     "gear_distribution": {
+      "10": 14
+     },
+     "ptr_pause_count": 30,
+     "ptr_wasted_count": 29,
+     "ptr_waste_rate": 0.9667
+    },
+    {
+     "file": "c3run_formal1a_15_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 7,
+     "n_pause": 37,
+     "pause_rate": 0.8409,
+     "run_rate": 0.1591,
+     "pause_reasons": {
+      "no_feasible_gear": 24,
+      "quiet_redline": 13
+     },
+     "gear_distribution": {
+      "10": 7
+     },
+     "ptr_pause_count": 37,
+     "ptr_wasted_count": 22,
+     "ptr_waste_rate": 0.5946
+    },
+    {
+     "file": "c3run_formal1a_19_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 12,
+     "n_pause": 32,
+     "pause_rate": 0.7273,
+     "run_rate": 0.2727,
+     "pause_reasons": {
+      "no_feasible_gear": 32
+     },
+     "gear_distribution": {
+      "10": 12
+     },
+     "ptr_pause_count": 32,
+     "ptr_wasted_count": 31,
+     "ptr_waste_rate": 0.9688
+    },
+    {
+     "file": "c3run_formal1a_24_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 3,
+     "n_pause": 41,
+     "pause_rate": 0.9318,
+     "run_rate": 0.0682,
+     "pause_reasons": {
+      "quiet_redline": 33,
+      "no_feasible_gear": 8
+     },
+     "gear_distribution": {
+      "10": 3
+     },
+     "ptr_pause_count": 41,
+     "ptr_wasted_count": 6,
+     "ptr_waste_rate": 0.1463
+    },
+    {
+     "file": "c3run_formal1j_02_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 3,
+     "n_pause": 41,
+     "pause_rate": 0.9318,
+     "run_rate": 0.0682,
+     "pause_reasons": {
+      "quiet_redline": 35,
+      "no_feasible_gear": 6
+     },
+     "gear_distribution": {
+      "10": 3
+     },
+     "ptr_pause_count": 41,
+     "ptr_wasted_count": 4,
+     "ptr_waste_rate": 0.0976
+    },
+    {
+     "file": "c3run_formal1r_00_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 14,
+     "n_pause": 30,
+     "pause_rate": 0.6818,
+     "run_rate": 0.3182,
+     "pause_reasons": {
+      "no_feasible_gear": 30
+     },
+     "gear_distribution": {
+      "10": 14
+     },
+     "ptr_pause_count": 30,
+     "ptr_wasted_count": 29,
+     "ptr_waste_rate": 0.9667
+    },
+    {
+     "file": "c3run_formal1r_08_headroom_ticks.json",
+     "n_ticks": 44,
+     "n_run": 11,
+     "n_pause": 33,
+     "pause_rate": 0.75,
+     "run_rate": 0.25,
+     "pause_reasons": {
+      "no_feasible_gear": 33
+     },
+     "gear_distribution": {
+      "10": 11
+     },
+     "ptr_pause_count": 33,
+     "ptr_wasted_count": 32,
+     "ptr_waste_rate": 0.9697
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+  "tag": "c3trans_v3trans_08_fixed80_t40_r2",
+  "arm": "fixed80",
+  "fixed_ms": 80,
+  "scene": "trans",
+  "init_temp_target": 40.0,
+  "start_quiet": 40.067,
+  "duration_s": 30,
+  "phase_offset_s": 0,
+  "swipe_t": 2.0,
+  "foreground": "com.taobao.idlefish",
+  "refresh_hz": 120.0,
+  "focus": "mCurrentFocus=Window{81d14f7 u0 com.taobao.idlefish/com.taobao.idlefish.maincontainer.activity.MainActivity type=1 }",
+  "control_start_uptime": 10883.06,
+  "sampler_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_08_fixed80_t40_r2.csv",
+  "fg_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_08_fixed80_t40_r2_fg.csv",
+  "actions_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_08_fixed80_t40_r2_actions.csv",
+  "phases": [
+    {
+      "name": "condition",
+      "start": 10838.1,
+      "end": 10872.03
+    },
+    {
+      "name": "control",
+      "start": 10883.16,
+      "end": 10929.83
+    },
+    {
+      "name": "recovery",
+      "start": 10934.34,
+      "end": 10953.72
+    }
+  ],
+  "npu": {
+    "returncode": 75,
+    "exited_early": true,
+    "events": [
+      [
+        10884.479,
+        80
+      ],
+      [
+        10909.486,
+        80
+      ]
+    ],
+    "completed_decode_tokens": 239,
+    "prefill_s": [
+      0.131
+    ],
+    "signed_htp_runs": 2,
+    "rpc_errors": [],
+    "device_log": "/data/local/tmp/heatinfer_pace_c3trans_v3trans_08_fixed80_t40_r2.log"
+  },
+  "metrics": {
+    "frames": 3741,
+    "janky": 11,
+    "jank_pct": 0.294,
+    "swipes_completed": 1,
+    "first_swipe_uptime": 10885.14,
+    "first_swipe_offset_s": 1.98,
+    "action_timing_err_median_s": 0.08,
+    "action_timing_err_p95_s": 0.08,
+    "cap_pct_min": 58.72,
+    "cap_pct_max": 58.72,
+    "cap_pct_mean": 58.72,
+    "quiet_max_C": 40.451,
+    "quiet_start_C": 39.894,
+    "completed_tokens": 239,
+    "effective_tps": 5.121,
+    "running_seconds": 0,
+    "running_tps": null,
+    "npu_returncode": 75,
+    "npu_exited_early": true,
+    "signed_htp_runs": 2,
+    "rpc_errors": []
+  }
+}

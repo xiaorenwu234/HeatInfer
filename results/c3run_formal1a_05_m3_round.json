@@ -1,0 +1,321 @@
+{
+  "tag": "c3run_formal1a_05_m3",
+  "arm": "m3",
+  "fixed_ms": null,
+  "scene": "burst",
+  "block_id": "formal_burst_07",
+  "repeat": 0,
+  "init_temp_target": 40.6,
+  "start_quiet": 40.687,
+  "duration_s": 180,
+  "phase_offset_s": 3,
+  "swipe_t": null,
+  "foreground": "com.taobao.idlefish",
+  "refresh_hz": 120.0,
+  "focus": "mCurrentFocus=Window{b281aa4 u0 com.taobao.idlefish/com.taobao.idlefish.maincontainer.activity.MainActivity type=1 }",
+  "control_start_uptime": 520376.07,
+  "foreground_floor_W": 0.059,
+  "sampler_csv": "/home/xht/HeatInfer/data/c3run_formal1a_05_m3.csv",
+  "fg_csv": "/home/xht/HeatInfer/data/c3run_formal1a_05_m3_fg.csv",
+  "actions_csv": "/home/xht/HeatInfer/data/c3run_formal1a_05_m3_actions.csv",
+  "phases": [
+    {
+      "name": "condition",
+      "start": 520293.45,
+      "end": 520356.34
+    },
+    {
+      "name": "control",
+      "start": 520376.18,
+      "end": 520559.54
+    },
+    {
+      "name": "recovery",
+      "start": 520559.66,
+      "end": 520590.46
+    }
+  ],
+  "npu": {
+    "returncode": 75,
+    "exited_early": false,
+    "events": [
+      [
+        520377.6,
+        80
+      ],
+      [
+        520382.806,
+        -1
+      ],
+      [
+        520396.738,
+        80
+      ],
+      [
+        520408.632,
+        -1
+      ]
+    ],
+    "completed_decode_tokens": 0,
+    "prefill_s": [],
+    "signed_htp_runs": 1,
+    "rpc_errors": [],
+    "device_log": "/data/local/tmp/heatinfer_pace_c3run_formal1a_05_m3.log"
+  },
+  "abort_reason": null,
+  "gear_segments": [
+    {
+      "start": 520376.07,
+      "end": 520378.89,
+      "gear": 80
+    },
+    {
+      "start": 520378.89,
+      "end": 520383.6,
+      "gear": -1
+    },
+    {
+      "start": 520383.6,
+      "end": 520386.85,
+      "gear": -1
+    },
+    {
+      "start": 520386.85,
+      "end": 520390.16,
+      "gear": -1
+    },
+    {
+      "start": 520390.16,
+      "end": 520395.18,
+      "gear": -1
+    },
+    {
+      "start": 520395.18,
+      "end": 520398.34,
+      "gear": 80
+    },
+    {
+      "start": 520398.34,
+      "end": 520403.13,
+      "gear": 80
+    },
+    {
+      "start": 520403.13,
+      "end": 520406.45,
+      "gear": 80
+    },
+    {
+      "start": 520406.45,
+      "end": 520411.62,
+      "gear": -1
+    },
+    {
+      "start": 520411.62,
+      "end": 520415.03,
+      "gear": -1
+    },
+    {
+      "start": 520415.03,
+      "end": 520418.33,
+      "gear": -1
+    },
+    {
+      "start": 520418.33,
+      "end": 520423.17,
+      "gear": -1
+    },
+    {
+      "start": 520423.17,
+      "end": 520426.44,
+      "gear": -1
+    },
+    {
+      "start": 520426.44,
+      "end": 520431.51,
+      "gear": -1
+    },
+    {
+      "start": 520431.51,
+      "end": 520434.95,
+      "gear": -1
+    },
+    {
+      "start": 520434.95,
+      "end": 520438.19,
+      "gear": -1
+    },
+    {
+      "start": 520438.19,
+      "end": 520443.07,
+      "gear": -1
+    },
+    {
+      "start": 520443.07,
+      "end": 520446.5,
+      "gear": -1
+    },
+    {
+      "start": 520446.5,
+      "end": 520451.57,
+      "gear": -1
+    },
+    {
+      "start": 520451.57,
+      "end": 520455.02,
+      "gear": -1
+    },
+    {
+      "start": 520455.02,
+      "end": 520458.37,
+      "gear": -1
+    },
+    {
+      "start": 520458.37,
+      "end": 520463.35,
+      "gear": -1
+    },
+    {
+      "start": 520463.35,
+      "end": 520466.68,
+      "gear": -1
+    },
+    {
+      "start": 520466.68,
+      "end": 520471.52,
+      "gear": -1
+    },
+    {
+      "start": 520471.52,
+      "end": 520474.88,
+      "gear": -1
+    },
+    {
+      "start": 520474.88,
+      "end": 520479.88,
+      "gear": -1
+    },
+    {
+      "start": 520479.88,
+      "end": 520482.91,
+      "gear": -1
+    },
+    {
+      "start": 520482.91,
+      "end": 520487.86,
+      "gear": -1
+    },
+    {
+      "start": 520487.86,
+      "end": 520491.16,
+      "gear": -1
+    },
+    {
+      "start": 520491.16,
+      "end": 520494.62,
+      "gear": -1
+    },
+    {
+      "start": 520494.62,
+      "end": 520499.6,
+      "gear": -1
+    },
+    {
+      "start": 520499.6,
+      "end": 520502.87,
+      "gear": -1
+    },
+    {
+      "start": 520502.87,
+      "end": 520506.21,
+      "gear": -1
+    },
+    {
+      "start": 520506.21,
+      "end": 520511.47,
+      "gear": -1
+    },
+    {
+      "start": 520511.47,
+      "end": 520514.89,
+      "gear": -1
+    },
+    {
+      "start": 520514.89,
+      "end": 520519.87,
+      "gear": -1
+    },
+    {
+      "start": 520519.87,
+      "end": 520523.17,
+      "gear": -1
+    },
+    {
+      "start": 520523.17,
+      "end": 520526.42,
+      "gear": -1
+    },
+    {
+      "start": 520526.42,
+      "end": 520531.58,
+      "gear": -1
+    },
+    {
+      "start": 520531.58,
+      "end": 520534.94,
+      "gear": -1
+    },
+    {
+      "start": 520534.94,
+      "end": 520538.12,
+      "gear": -1
+    },
+    {
+      "start": 520538.12,
+      "end": 520543.12,
+      "gear": -1
+    },
+    {
+      "start": 520543.12,
+      "end": 520546.5,
+      "gear": -1
+    },
+    {
+      "start": 520546.5,
+      "end": 520551.42,
+      "gear": -1
+    },
+    {
+      "start": 520551.42,
+      "end": 520556.25,
+      "gear": -1
+    }
+  ],
+  "timing": {
+    "tick_interval_median_s": 4.025,
+    "compute_ms_p95": 5.06,
+    "comm_ms_p95": 170.28,
+    "n_ticks": 44
+  },
+  "metrics": {
+    "frames": 10326,
+    "janky": 172,
+    "jank_pct": 1.666,
+    "swipes_completed": 90,
+    "first_swipe_uptime": 520384.22,
+    "first_swipe_offset_s": 8.04,
+    "first_second_jank_pct": 1.235,
+    "action_timing_err_median_s": 0.14,
+    "action_timing_err_p95_s": 0.165,
+    "cap_pct_min": 51.74,
+    "cap_pct_max": 58.72,
+    "cap_pct_mean": 52.38,
+    "quiet_max_C": 41.934,
+    "quiet_start_C": 40.756,
+    "completed_tokens": 0,
+    "effective_tps": 0.0,
+    "npu_returncode": 75,
+    "npu_exited_early": false,
+    "signed_htp_runs": 1,
+    "rpc_errors": []
+  }
+}

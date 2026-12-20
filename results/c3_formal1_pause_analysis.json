@@ -1,0 +1,32 @@
+{
+ "n_files": 21,
+ "n_ticks": 925,
+ "n_pauses": 856,
+ "pause_rate": 0.9254,
+ "pause_reason_distribution": {
+  "no_feasible_gear": 613,
+  "quiet_redline": 223,
+  "no_slower_feasible_pause": 20
+ },
+ "gear10_analysis": {
+  "no_feasible_gear_count": 613,
+  "gear10_predicted_touch_redline_count": 613,
+  "pct_of_nfg": 1.0,
+  "actually_touched_within_8s": 19,
+  "wasted_opportunities": 594,
+  "waste_rate": 0.969,
+  "future_quiet_max_mean": 41.329,
+  "future_quiet_max_p95": 41.482
+ },
+ "quiet_redline_pauses": {
+  "count": 223,
+  "quiet_mean": 42.07,
+  "quiet_min": 41.502,
+  "quiet_max": 43.984
+ },
+ "run_gear_distribution": {
+  "10": 69
+ },
+ "n_runs": 69,
+ "conclusion": "30s horizon 极度保守: 613次预测触线暂停中96.9%实际未触线, 短窗(8-12s)有望大幅减少无效暂停"
+}

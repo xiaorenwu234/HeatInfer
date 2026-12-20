@@ -1,0 +1,440 @@
+{
+  "description": "C3v3 Phase 6 小规模配对验证汇总 (计划 §6.3)",
+  "stamp": "v3pilot",
+  "eval_source": "c3_eval_v3pilot.json",
+  "n_rounds": 24,
+  "n_blocks": 8,
+  "arms": [
+    "fixed10",
+    "headroom",
+    "m3"
+  ],
+  "scenes": [
+    "burst",
+    "read"
+  ],
+  "init_temps_C": [
+    40.0
+  ],
+  "v3_changes": [
+    {
+      "item": "HORIZON_S",
+      "from": 30,
+      "to": 12,
+      "phase": "4.3",
+      "evidence": "c3_horizon_study.json: 12s 运行率 46.6% vs 30s 25.6%"
+    },
+    {
+      "item": "usable_gears",
+      "from": [
+        10
+      ],
+      "to": [
+        10,
+        20,
+        40,
+        80
+      ],
+      "phase": "2",
+      "evidence": "c3trans_v3trans_summary.json: 9/9 PASS, max_jank<=0.35pp"
+    },
+    {
+      "item": "fixed_arm_thermal_pause",
+      "from": "无 (峰值 44.46C)",
+      "to": "quiet>=41.5C 暂停 (fixed_thermal_pause)",
+      "phase": "3.1",
+      "evidence": "run_c3.py fixed_ms 分支共享 pause_quiet"
+    },
+    {
+      "item": "running_tps",
+      "from": "仅 effective_tps (含暂停稀释)",
+      "to": "新增 running_seconds / running_tps (运行期口径)",
+      "phase": "5.1",
+      "evidence": "c3_calibrate_fg.round_metrics"
+    },
+    {
+      "item": "first_interaction_window",
+      "from": "[first,first+1.0/1.5] 内≥2 样本 (burst 1/12 有效)",
+      "to": "括住首滑的两侧样本差分 + 如实记录 first_window_s (24/24 有效)",
+      "phase": "5.2",
+      "evidence": "c3v3_v3pilot_metrics_recompute.json: 非首交互字段零变化"
+    },
+    {
+      "item": "fg_probe_readiness",
+      "from": "fg_script 可先于 probe 首个有效采样",
+      "to": "start_fg_script 等待 probe 就绪 (<=5s)",
+      "phase": "5.2",
+      "evidence": "c3_calibrate_fg.start_fg_script"
+    },
+    {
+      "item": "paired_bootstrap",
+      "from": "零吞吐整层排除 (+8.01% 仅 6/12 区组)",
+      "to": "ratio-of-grand-means + 绝对差全层 (-18.25%, 12/12 区组)",
+      "phase": "1.1",
+      "evidence": "c3_formal1_corrected_eval.json"
+    }
+  ],
+  "protocol": {
+    "horizon_s": 12,
+    "control_period_s": 4.0,
+    "quiet_pause_C": 41.5,
+    "init_cap_pct": 58.72,
+    "demand_file": "c3_demand_table_v2.json",
+    "freeze_manifest": "c3_freeze_manifest_v3.json"
+  },
+  "judgment_overall": {
+    "n_rounds": 24,
+    "n_blocks": 8,
+    "n_interaction_blocks": 4,
+    "foreground_quality": {
+      "headroom_vs_fg_only": {
+        "mean_increment_pp": null,
+        "upper95_pp": null,
+        "pass_le_1pp": false,
+        "n_blocks": 0,
+        "insufficient": true
+      },
+      "headroom_vs_m3": {
+        "mean_increment_pp": 0.1393,
+        "upper95_pp": 0.2315,
+        "pass_le_1pp": true,
+        "n_blocks": 4,
+        "insufficient": false
+      }
+    },
+    "main_hypothesis": {
+      "mean_ratio_minus_one": 0.0715,
+      "ratio_ci_lo": 0.0178,
+      "ratio_ci_hi": 0.1326,
+      "gain_ci_lo": 0.2039,
+      "gain_ci_hi": 1.3964,
+      "pass_ratio_ge_10pct": false,
+      "pass_gain_lower_gt0": true,
+      "n_blocks": 8
+    },
+    "engineering_comparison": {
+      "current": {
+        "tps_gain_mean": null,
+        "tps_ci_lo": null,
+        "tps_ci_hi": null,
+        "jank_increment_upper95_pp": null,
+        "better_if_noninferior_and_gain": false
+      },
+      "fixed10": {
+        "tps_gain_mean": -3.0114,
+        "tps_ci_lo": -3.8399,
+        "tps_ci_hi": -2.1787,
+        "jank_increment_upper95_pp": 0.146,
+        "better_if_noninferior_and_gain": false
+      },
+      "fixed20": {
+        "tps_gain_mean": null,
+        "tps_ci_lo": null,
+        "tps_ci_hi": null,
+        "jank_increment_upper95_pp": null,
+        "better_if_noninferior_and_gain": false
+      }
+    },
+    "realtime": {
+      "model_p95_ms_max": 96.26,
+      "full_tick_p95_s_max": 1.588,
+      "tick_interval_p95_s_max": 6.582,
+      "timeout_rate_max": 0.0,
+      "pass_model_le_100ms": true,
+      "pass_full_tick_lt_4s": true,
+      "pass_timeout_lt_1pct": true
+    },
+    "failures": []
+  },
+  "per_scene_paired": {
+    "burst": {
+      "n_blocks": 4,
+      "headroom_vs_m3": {
+        "ratio_minus_one": 0.1363,
+        "ratio_ci": [
+          0.0043,
+          0.2937
+        ],
+        "abs_diff_tps": 0.9557,
+        "abs_ci": [
+          0.0325,
+          1.9353
+        ],
+        "jank_increment_pp": 0.1393,
+        "jank_upper95_pp": 0.2315,
+        "n_blocks": 4,
+        "insufficient": false
+      },
+      "headroom_vs_fixed10": {
+        "ratio_minus_one": -0.2759,
+        "ratio_ci": [
+          -0.3783,
+          -0.1466
+        ],
+        "abs_diff_tps": -3.0355,
+        "abs_ci": [
+          -4.644,
+          -1.427
+        ],
+        "jank_increment_pp": 0.0167,
+        "jank_upper95_pp": 0.146,
+        "n_blocks": 4,
+        "insufficient": false
+      },
+      "m3_vs_fixed10": {
+        "ratio_minus_one": -0.3627,
+        "ratio_ci": [
+          -0.4644,
+          -0.2229
+        ],
+        "abs_diff_tps": -3.9912,
+        "abs_ci": [
+          -5.849,
+          -2.0977
+        ],
+        "jank_increment_pp": -0.1225,
+        "jank_upper95_pp": 0.0115,
+        "n_blocks": 4,
+        "insufficient": false
+      }
+    },
+    "read": {
+      "n_blocks": 4,
+      "headroom_vs_m3": {
+        "ratio_minus_one": 0.0413,
+        "ratio_ci": [
+          0.004,
+          0.0838
+        ],
+        "abs_diff_tps": 0.6215,
+        "abs_ci": [
+          0.0635,
+          1.1795
+        ],
+        "jank_increment_pp": 0.0213,
+        "jank_upper95_pp": 0.071,
+        "n_blocks": 4,
+        "insufficient": false
+      },
+      "headroom_vs_fixed10": {
+        "ratio_minus_one": -0.1602,
+        "ratio_ci": [
+          -0.1914,
+          -0.1282
+        ],
+        "abs_diff_tps": -2.9873,
+        "abs_ci": [
+          -3.6155,
+          -2.359
+        ],
+        "jank_increment_pp": 0.0377,
+        "jank_upper95_pp": 0.0917,
+        "n_blocks": 4,
+        "insufficient": false
+      },
+      "m3_vs_fixed10": {
+        "ratio_minus_one": -0.1936,
+        "ratio_ci": [
+          -0.2408,
+          -0.1446
+        ],
+        "abs_diff_tps": -3.6088,
+        "abs_ci": [
+          -4.514,
+          -2.7638
+        ],
+        "jank_increment_pp": 0.0165,
+        "jank_upper95_pp": 0.0985,
+        "n_blocks": 4,
+        "insufficient": false
+      }
+    }
+  },
+  "tick_profile": {
+    "headroom": {
+      "n_ticks": 339,
+      "n_pause": 194,
+      "pause_rate": 0.5723,
+      "pause_reasons": {
+        "no_feasible_gear": 167,
+        "quiet_redline": 27
+      },
+      "gear_distribution": {
+        "10": 98,
+        "20": 39,
+        "40": 8
+      },
+      "feasible_sets": {
+        "": 194,
+        "10,20": 64,
+        "10,20,40,80": 61,
+        "20": 20
+      }
+    },
+    "m3": {
+      "n_ticks": 347,
+      "n_pause": 192,
+      "pause_rate": 0.5533,
+      "pause_reasons": {
+        "no_feasible_gear": 176,
+        "quiet_redline": 16
+      },
+      "gear_distribution": {
+        "5": 36,
+        "40": 34,
+        "10": 30,
+        "80": 29,
+        "20": 26
+      },
+      "feasible_sets": {
+        "": 192,
+        "5,10,20,40,80": 95,
+        "10,20,40,80": 34,
+        "20,40,80": 15,
+        "80": 4,
+        "40,80": 3,
+        "40": 3,
+        "20,40": 1
+      }
+    },
+    "fixed10": {
+      "n_ticks": 347,
+      "n_pause": 188,
+      "pause_rate": 0.5418,
+      "pause_reasons": {
+        "fixed_thermal_pause": 188
+      },
+      "gear_distribution": {
+        "10": 159
+      },
+      "feasible_sets": {
+        "": 347
+      }
+    }
+  },
+  "arm_stats": {
+    "fixed10": {
+      "n_rounds": 8,
+      "effective_tps_mean": 14.824,
+      "running_tps_mean": 32.825,
+      "running_tps_n": 8,
+      "running_seconds_mean": 84.67,
+      "jank_pct_mean": 0.902,
+      "quiet_max_C": 42.039,
+      "pause_rate_mean": 0.5416
+    },
+    "headroom": {
+      "n_rounds": 8,
+      "effective_tps_mean": 11.813,
+      "running_tps_mean": 27.507,
+      "running_tps_n": 8,
+      "running_seconds_mean": 79.39,
+      "jank_pct_mean": 0.93,
+      "quiet_max_C": 41.663,
+      "pause_rate_mean": 0.5725
+    },
+    "m3": {
+      "n_rounds": 8,
+      "effective_tps_mean": 11.024,
+      "running_tps_mean": 24.099,
+      "running_tps_n": 8,
+      "running_seconds_mean": 83.07,
+      "jank_pct_mean": 0.849,
+      "quiet_max_C": 41.605,
+      "pause_rate_mean": 0.5535
+    }
+  },
+  "failures": [],
+  "formal1_baseline": {
+    "source": "c3_formal1_corrected_eval.json",
+    "n_rounds": 77,
+    "n_blocks": 13,
+    "main_hypothesis": {
+      "mean_ratio_minus_one": -0.2815,
+      "ratio_ci_lo": -0.4301,
+      "ratio_ci_hi": -0.0465,
+      "gain_ci_lo": -1.1276,
+      "gain_ci_hi": -0.0821,
+      "pass_ratio_ge_10pct": false,
+      "pass_gain_lower_gt0": false,
+      "n_blocks": 13
+    },
+    "realtime": {
+      "model_p95_ms_max": 121.28,
+      "full_tick_p95_s_max": 1.422,
+      "tick_interval_p95_s_max": 6.03,
+      "timeout_rate_max": 0.0,
+      "pass_model_le_100ms": false,
+      "pass_full_tick_lt_4s": true,
+      "pass_timeout_lt_1pct": true
+    },
+    "arms": {
+      "headroom": {
+        "n_rounds": 13,
+        "effective_tps_mean": 1.803,
+        "pause_rate_mean": 0.9195,
+        "quiet_max_C": 44.15
+      },
+      "m3": {
+        "n_rounds": 13,
+        "effective_tps_mean": 2.307,
+        "pause_rate_mean": 0.7845,
+        "quiet_max_C": 43.951
+      },
+      "fixed10": {
+        "n_rounds": 13,
+        "effective_tps_mean": 28.377,
+        "pause_rate_mean": 0.0,
+        "quiet_max_C": 45.371
+      }
+    },
+    "caveat": "协议不同 (六臂/三场景/含 40.6C 层与部分 cpu_ui), 仅机制对照"
+  },
+  "first_interaction": {
+    "n_burst_rounds": 12,
+    "n_valid": 12,
+    "per_arm": {
+      "fixed10": {
+        "n_rounds": 4,
+        "n_valid": 4,
+        "first_jank_pct_mean": 2.568,
+        "first_window_s_mean": 1.84
+      },
+      "headroom": {
+        "n_rounds": 4,
+        "n_valid": 4,
+        "first_jank_pct_mean": 1.929,
+        "first_window_s_mean": 2.448
+      },
+      "m3": {
+        "n_rounds": 4,
+        "n_valid": 4,
+        "first_jank_pct_mean": 2.255,
+        "first_window_s_mean": 2.13
+      }
+    },
+    "recompute_audit": {
+      "first_interaction_valid_before": 3,
+      "first_interaction_valid_after": 24,
+      "n_rounds": 24,
+      "unexpected_field_changes": [],
+      "note": "原始 sampler/fg/actions CSV 与 phases 未修改; 仅派生 metrics 重算。"
+    },
+    "fix": "round_metrics 首交互窗改为括住首滑的两侧样本差分 (base=首滑前最后样本, end=首滑后≥1.0s 首样本), 如实记录窗长",
+    "caveat": "1Hz 探针实际间隔≈1.2s, 各臂窗长 1.8-2.5s 不等, 首交互卡顿只能作诊断性参考, 不入§6.2 门槛判定 (门槛用全控制期 jank_pct 增量)"
+  },
+  "verdict": {
+    "criterion": "read@40.0 headroom vs m3 增益>=10% 且 CI 下界>0; 前台卡顿增量上界95<=1pp",
+    "read_gain": 0.0413,
+    "read_ci_lo": 0.004,
+    "read_pass": false,
+    "burst_gain": 0.1363,
+    "burst_ci_lo": 0.0043,
+    "burst_pass": true,
+    "overall_pass": false,
+    "foreground_jank_upper95_pp": 0.2315,
+    "foreground_pass_le_1pp": true,
+    "conclusion": "保留负结果结论: 修正统计口径/恢复多挡/缩短预测窗/统一热保护后, headroom 相对 m3 的点估计仍未达 >=10% 门槛 (主假设 FAIL); 但已由 formal1 的 -18.25% 转为正向且 CI 下界>0, 说明原负结果中统计缺陷与 30s 过保守窗是主要压制因素"
+  },
+  "note": "每场景 4 区组 x 3 臂, 层内样本少, CI 仅供该设备工程判定; B_low 未验证 (cap=51.74% 迟滞 exit=41.0C 高于实验窗口), 低 cap 态慢挡仍不可用, 见 c3_demand_table_v2.json"
+}

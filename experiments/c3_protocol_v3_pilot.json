@@ -1,0 +1,264 @@
+{
+  "version": "v3_pilot",
+  "date": "2026-12-19",
+  "parent_freeze": "c3_freeze_manifest_v3.json",
+  "seed": 20261218,
+  "arms": [
+    "headroom",
+    "m3",
+    "fixed10"
+  ],
+  "scenes": [
+    "read",
+    "burst"
+  ],
+  "init_temps_C": [
+    40.0
+  ],
+  "repeats": 4,
+  "control_period_s": 4.0,
+  "horizon_s": 12,
+  "recovery_observe_s": 30,
+  "init_cap_pct": 58.72,
+  "guards": {
+    "quiet_pause_C": 41.5,
+    "cap_entry_C": 41.11
+  },
+  "design": {
+    "blocks": 8,
+    "rounds": 24,
+    "duration_s": 180,
+    "note": "小规模配对验证: headroom(多挡+短窗) vs m3 vs fixed10(含热保护)"
+  },
+  "judgment": {
+    "main": "headroom vs m3 effective_tps ratio >= 10% and CI_lo > 0",
+    "foreground": "headroom jank increment upper95 <= 1pp",
+    "fallback": "若仍 FAIL 则保留负结果结论"
+  },
+  "blocks": [
+    {
+      "block_id": "pilot_read_00",
+      "kind": "pilot",
+      "scene": "read",
+      "init_temp_C": 40.0,
+      "repeat": 0,
+      "phase_offset_s": 0,
+      "duration_s": 180,
+      "order": [
+        "headroom",
+        "m3",
+        "fixed10"
+      ],
+      "rounds": [
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        },
+        {
+          "arm": "m3",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        }
+      ]
+    },
+    {
+      "block_id": "pilot_read_01",
+      "kind": "pilot",
+      "scene": "read",
+      "init_temp_C": 40.0,
+      "repeat": 1,
+      "phase_offset_s": 1,
+      "duration_s": 180,
+      "order": [
+        "headroom",
+        "fixed10",
+        "m3"
+      ],
+      "rounds": [
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        },
+        {
+          "arm": "m3",
+          "duration_s": 180
+        }
+      ]
+    },
+    {
+      "block_id": "pilot_read_02",
+      "kind": "pilot",
+      "scene": "read",
+      "init_temp_C": 40.0,
+      "repeat": 2,
+      "phase_offset_s": 2,
+      "duration_s": 180,
+      "order": [
+        "m3",
+        "headroom",
+        "fixed10"
+      ],
+      "rounds": [
+        {
+          "arm": "m3",
+          "duration_s": 180
+        },
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        }
+      ]
+    },
+    {
+      "block_id": "pilot_read_03",
+      "kind": "pilot",
+      "scene": "read",
+      "init_temp_C": 40.0,
+      "repeat": 3,
+      "phase_offset_s": 3,
+      "duration_s": 180,
+      "order": [
+        "m3",
+        "fixed10",
+        "headroom"
+      ],
+      "rounds": [
+        {
+          "arm": "m3",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        },
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        }
+      ]
+    },
+    {
+      "block_id": "pilot_burst_00",
+      "kind": "pilot",
+      "scene": "burst",
+      "init_temp_C": 40.0,
+      "repeat": 0,
+      "phase_offset_s": 0,
+      "duration_s": 180,
+      "order": [
+        "headroom",
+        "m3",
+        "fixed10"
+      ],
+      "rounds": [
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        },
+        {
+          "arm": "m3",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        }
+      ]
+    },
+    {
+      "block_id": "pilot_burst_01",
+      "kind": "pilot",
+      "scene": "burst",
+      "init_temp_C": 40.0,
+      "repeat": 1,
+      "phase_offset_s": 1,
+      "duration_s": 180,
+      "order": [
+        "headroom",
+        "fixed10",
+        "m3"
+      ],
+      "rounds": [
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        },
+        {
+          "arm": "m3",
+          "duration_s": 180
+        }
+      ]
+    },
+    {
+      "block_id": "pilot_burst_02",
+      "kind": "pilot",
+      "scene": "burst",
+      "init_temp_C": 40.0,
+      "repeat": 2,
+      "phase_offset_s": 2,
+      "duration_s": 180,
+      "order": [
+        "m3",
+        "headroom",
+        "fixed10"
+      ],
+      "rounds": [
+        {
+          "arm": "m3",
+          "duration_s": 180
+        },
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        }
+      ]
+    },
+    {
+      "block_id": "pilot_burst_03",
+      "kind": "pilot",
+      "scene": "burst",
+      "init_temp_C": 40.0,
+      "repeat": 3,
+      "phase_offset_s": 3,
+      "duration_s": 180,
+      "order": [
+        "m3",
+        "fixed10",
+        "headroom"
+      ],
+      "rounds": [
+        {
+          "arm": "m3",
+          "duration_s": 180
+        },
+        {
+          "arm": "fixed10",
+          "duration_s": 180
+        },
+        {
+          "arm": "headroom",
+          "duration_s": 180
+        }
+      ]
+    }
+  ]
+}

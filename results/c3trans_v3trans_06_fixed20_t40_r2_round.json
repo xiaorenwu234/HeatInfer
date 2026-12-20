@@ -1,0 +1,94 @@
+{
+  "tag": "c3trans_v3trans_06_fixed20_t40_r2",
+  "arm": "fixed20",
+  "fixed_ms": 20,
+  "scene": "trans",
+  "init_temp_target": 40.0,
+  "start_quiet": 40.035,
+  "duration_s": 30,
+  "phase_offset_s": 0,
+  "swipe_t": 2.0,
+  "foreground": "com.taobao.idlefish",
+  "refresh_hz": 120.0,
+  "focus": "mCurrentFocus=Window{649c60e u0 com.taobao.idlefish/com.taobao.idlefish.maincontainer.activity.MainActivity type=1 }",
+  "control_start_uptime": 10655.77,
+  "sampler_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_06_fixed20_t40_r2.csv",
+  "fg_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_06_fixed20_t40_r2_fg.csv",
+  "actions_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_06_fixed20_t40_r2_actions.csv",
+  "phases": [
+    {
+      "name": "condition",
+      "start": 10639.42,
+      "end": 10645.0
+    },
+    {
+      "name": "control",
+      "start": 10655.87,
+      "end": 10687.85
+    },
+    {
+      "name": "recovery",
+      "start": 10687.94,
+      "end": 10703.55
+    }
+  ],
+  "npu": {
+    "returncode": 75,
+    "exited_early": false,
+    "events": [
+      [
+        10657.151,
+        20
+      ],
+      [
+        10666.753,
+        20
+      ],
+      [
+        10676.427,
+        20
+      ],
+      [
+        10686.078,
+        20
+      ],
+      [
+        10686.5,
+        -1
+      ]
+    ],
+    "completed_decode_tokens": 717,
+    "prefill_s": [
+      0.062,
+      0.061,
+      0.063
+    ],
+    "signed_htp_runs": 4,
+    "rpc_errors": [],
+    "device_log": "/data/local/tmp/heatinfer_pace_c3trans_v3trans_06_fixed20_t40_r2.log"
+  },
+  "metrics": {
+    "frames": 2586,
+    "janky": 9,
+    "jank_pct": 0.348,
+    "swipes_completed": 1,
+    "first_swipe_uptime": 10657.92,
+    "first_swipe_offset_s": 2.05,
+    "first_second_jank_pct": 0.0,
+    "action_timing_err_median_s": 0.15,
+    "action_timing_err_p95_s": 0.15,
+    "cap_pct_min": 58.72,
+    "cap_pct_max": 58.72,
+    "cap_pct_mean": 58.72,
+    "quiet_max_C": 40.668,
+    "quiet_start_C": 39.996,
+    "completed_tokens": 717,
+    "effective_tps": 22.42,
+    "running_seconds": 0,
+    "running_tps": null,
+    "npu_returncode": 75,
+    "npu_exited_early": false,
+    "signed_htp_runs": 4,
+    "rpc_errors": []
+  }
+}

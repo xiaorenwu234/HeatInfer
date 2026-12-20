@@ -218,8 +218,12 @@ def run_round_c3(arm, init_temp, scene, duration, offset, tag, demand, env,
             action = -1
             reason = "fg_only_no_background"
         elif fixed_ms is not None:
-            action = fixed_ms
-            reason = "fixed_request"
+            if pause_quiet:
+                action = -1
+                reason = "fixed_thermal_pause"
+            else:
+                action = fixed_ms
+                reason = "fixed_request"
         elif arm == "current":
             # 原 15s select_npu_gear: 仅在 15s 边界改挡, 其间保持。
             # 保真复现原调度器: 每拍 observe_body + observe_pace_row (RLS theta2
@@ -387,7 +391,7 @@ def main():
     ap.add_argument("--blocks", type=int, default=1)
     ap.add_argument("--duration", type=int, default=120)
     ap.add_argument("--recovery", type=int, default=30)
-    ap.add_argument("--demand", default=os.path.join(RESULTS, "c3_demand_table_v1.json"))
+    ap.add_argument("--demand", default=os.path.join(RESULTS, "c3_demand_table_v2.json"))
     ap.add_argument("--pilot", action="store_true", help="12 轮预试 (驱动协议 pilot 区组)")
     ap.add_argument("--protocol", default=os.path.join(ROOT, "experiments", "c3_protocol_v2.json"))
     ap.add_argument("--kind", choices=["pilot", "formal"], default=None,

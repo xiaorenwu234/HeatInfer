@@ -1,0 +1,319 @@
+{
+  "tag": "c3run_formal1a_28_current",
+  "arm": "current",
+  "fixed_ms": null,
+  "scene": "burst",
+  "block_id": "formal_burst_11",
+  "repeat": 2,
+  "init_temp_target": 40.6,
+  "start_quiet": 40.674,
+  "duration_s": 180,
+  "phase_offset_s": 3,
+  "swipe_t": null,
+  "foreground": "com.taobao.idlefish",
+  "refresh_hz": 120.0,
+  "focus": "mCurrentFocus=Window{eb63c28 u0 com.taobao.idlefish/com.taobao.idlefish.maincontainer.activity.MainActivity type=1 }",
+  "control_start_uptime": 529811.29,
+  "foreground_floor_W": 0.058,
+  "sampler_csv": "/home/xht/HeatInfer/data/c3run_formal1a_28_current.csv",
+  "fg_csv": "/home/xht/HeatInfer/data/c3run_formal1a_28_current_fg.csv",
+  "actions_csv": "/home/xht/HeatInfer/data/c3run_formal1a_28_current_actions.csv",
+  "phases": [
+    {
+      "name": "condition",
+      "start": 529577.71,
+      "end": 529791.78
+    },
+    {
+      "name": "control",
+      "start": 529811.4,
+      "end": 529994.68
+    },
+    {
+      "name": "recovery",
+      "start": 529994.79,
+      "end": 530025.61
+    }
+  ],
+  "npu": {
+    "returncode": 75,
+    "exited_early": false,
+    "events": [
+      [
+        529812.79,
+        80
+      ],
+      [
+        529838.381,
+        80
+      ],
+      [
+        529857.936,
+        -1
+      ]
+    ],
+    "completed_decode_tokens": 239,
+    "prefill_s": [
+      0.133
+    ],
+    "signed_htp_runs": 2,
+    "rpc_errors": [],
+    "device_log": "/data/local/tmp/heatinfer_pace_c3run_formal1a_28_current.log"
+  },
+  "abort_reason": null,
+  "gear_segments": [
+    {
+      "start": 529811.29,
+      "end": 529814.9,
+      "gear": 80
+    },
+    {
+      "start": 529814.9,
+      "end": 529818.13,
+      "gear": 80
+    },
+    {
+      "start": 529818.13,
+      "end": 529821.45,
+      "gear": 80
+    },
+    {
+      "start": 529821.45,
+      "end": 529826.39,
+      "gear": 80
+    },
+    {
+      "start": 529826.39,
+      "end": 529829.78,
+      "gear": 80
+    },
+    {
+      "start": 529829.78,
+      "end": 529834.7,
+      "gear": 80
+    },
+    {
+      "start": 529834.7,
+      "end": 529837.91,
+      "gear": 80
+    },
+    {
+      "start": 529837.91,
+      "end": 529842.6,
+      "gear": 80
+    },
+    {
+      "start": 529842.6,
+      "end": 529845.87,
+      "gear": 80
+    },
+    {
+      "start": 529845.87,
+      "end": 529850.84,
+      "gear": 80
+    },
+    {
+      "start": 529850.84,
+      "end": 529854.08,
+      "gear": 80
+    },
+    {
+      "start": 529854.08,
+      "end": 529858.81,
+      "gear": -1
+    },
+    {
+      "start": 529858.81,
+      "end": 529861.99,
+      "gear": -1
+    },
+    {
+      "start": 529861.99,
+      "end": 529865.33,
+      "gear": -1
+    },
+    {
+      "start": 529865.33,
+      "end": 529870.6,
+      "gear": -1
+    },
+    {
+      "start": 529870.6,
+      "end": 529873.71,
+      "gear": -1
+    },
+    {
+      "start": 529873.71,
+      "end": 529878.41,
+      "gear": -1
+    },
+    {
+      "start": 529878.41,
+      "end": 529881.78,
+      "gear": -1
+    },
+    {
+      "start": 529881.78,
+      "end": 529886.91,
+      "gear": -1
+    },
+    {
+      "start": 529886.91,
+      "end": 529890.34,
+      "gear": -1
+    },
+    {
+      "start": 529890.34,
+      "end": 529893.57,
+      "gear": -1
+    },
+    {
+      "start": 529893.57,
+      "end": 529898.43,
+      "gear": -1
+    },
+    {
+      "start": 529898.43,
+      "end": 529901.8,
+      "gear": -1
+    },
+    {
+      "start": 529901.8,
+      "end": 529906.82,
+      "gear": -1
+    },
+    {
+      "start": 529906.82,
+      "end": 529910.21,
+      "gear": -1
+    },
+    {
+      "start": 529910.21,
+      "end": 529915.0,
+      "gear": -1
+    },
+    {
+      "start": 529915.0,
+      "end": 529918.31,
+      "gear": -1
+    },
+    {
+      "start": 529918.31,
+      "end": 529921.56,
+      "gear": -1
+    },
+    {
+      "start": 529921.56,
+      "end": 529926.47,
+      "gear": -1
+    },
+    {
+      "start": 529926.47,
+      "end": 529929.79,
+      "gear": -1
+    },
+    {
+      "start": 529929.79,
+      "end": 529934.81,
+      "gear": -1
+    },
+    {
+      "start": 529934.81,
+      "end": 529938.08,
+      "gear": -1
+    },
+    {
+      "start": 529938.08,
+      "end": 529941.41,
+      "gear": -1
+    },
+    {
+      "start": 529941.41,
+      "end": 529946.45,
+      "gear": -1
+    },
+    {
+      "start": 529946.45,
+      "end": 529949.87,
+      "gear": -1
+    },
+    {
+      "start": 529949.87,
+      "end": 529954.7,
+      "gear": -1
+    },
+    {
+      "start": 529954.7,
+      "end": 529957.95,
+      "gear": -1
+    },
+    {
+      "start": 529957.95,
+      "end": 529962.66,
+      "gear": -1
+    },
+    {
+      "start": 529962.66,
+      "end": 529966.15,
+      "gear": -1
+    },
+    {
+      "start": 529966.15,
+      "end": 529969.63,
+      "gear": -1
+    },
+    {
+      "start": 529969.63,
+      "end": 529974.58,
+      "gear": -1
+    },
+    {
+      "start": 529974.58,
+      "end": 529977.74,
+      "gear": -1
+    },
+    {
+      "start": 529977.74,
+      "end": 529982.78,
+      "gear": -1
+    },
+    {
+      "start": 529982.78,
+      "end": 529986.19,
+      "gear": -1
+    },
+    {
+      "start": 529986.19,
+      "end": 529991.45,
+      "gear": -1
+    }
+  ],
+  "timing": {
+    "tick_interval_median_s": 4.005,
+    "compute_ms_p95": 0.34,
+    "comm_ms_p95": 174.74,
+    "n_ticks": 44
+  },
+  "metrics": {
+    "frames": 9811,
+    "janky": 190,
+    "jank_pct": 1.937,
+    "swipes_completed": 90,
+    "first_swipe_uptime": 529819.4,
+    "first_swipe_offset_s": 8.0,
+    "first_second_jank_pct": 3.846,
+    "action_timing_err_median_s": 0.14,
+    "action_timing_err_p95_s": 0.17,
+    "cap_pct_min": 51.74,
+    "cap_pct_max": 58.72,
+    "cap_pct_mean": 52.24,
+    "quiet_max_C": 41.999,
+    "quiet_start_C": 40.832,
+    "completed_tokens": 239,
+    "effective_tps": 1.304,
+    "npu_returncode": 75,
+    "npu_exited_early": false,
+    "signed_htp_runs": 2,
+    "rpc_errors": []
+  }
+}

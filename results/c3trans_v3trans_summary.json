@@ -1,0 +1,811 @@
+{
+  "description": "C3v3 Phase 2 慢挡转场验证 (cap=58.72% 态)",
+  "gears": [
+    20,
+    40,
+    80
+  ],
+  "arms": [
+    "fixed20",
+    "fixed40",
+    "fixed80"
+  ],
+  "temps": [
+    40.0
+  ],
+  "repeats": 3,
+  "swipe_t": 2.0,
+  "duration_s": 30,
+  "n_rounds": 9,
+  "n_failed": 0,
+  "rounds": [
+    {
+      "tag": "c3trans_v3trans_00_fixed20_t40_r0",
+      "arm": "fixed20",
+      "fixed_ms": 20,
+      "scene": "trans",
+      "init_temp_target": 40.0,
+      "start_quiet": 39.95,
+      "duration_s": 30,
+      "phase_offset_s": 0,
+      "swipe_t": 2.0,
+      "foreground": "com.taobao.idlefish",
+      "refresh_hz": 120.0,
+      "focus": "mCurrentFocus=Window{42c75db u0 com.taobao.idlefish/com.taobao.idlefish.maincontainer.activity.MainActivity type=1 }",
+      "control_start_uptime": 9981.47,
+      "sampler_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_00_fixed20_t40_r0.csv",
+      "fg_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_00_fixed20_t40_r0_fg.csv",
+      "actions_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_00_fixed20_t40_r0_actions.csv",
+      "phases": [
+        {
+          "name": "condition",
+          "start": 9768.78,
+          "end": 9965.04
+        },
+        {
+          "name": "control",
+          "start": 9982.17,
+          "end": 10022.55
+        },
+        {
+          "name": "recovery",
+          "start": 10023.45,
+          "end": 10041.22
+        }
+      ],
+      "npu": {
+        "returncode": 75,
+        "exited_early": false,
+        "events": [
+          [
+            9984.715,
+            20
+          ],
+          [
+            9994.495,
+            20
+          ],
+          [
+            10004.34,
+            20
+          ],
+          [
+            10014.114,
+            20
+          ],
+          [
+            10017.289,
+            -1
+          ]
+        ],
+        "completed_decode_tokens": 717,
+        "prefill_s": [
+          0.062,
+          0.061,
+          0.063
+        ],
+        "signed_htp_runs": 4,
+        "rpc_errors": [],
+        "device_log": "/data/local/tmp/heatinfer_pace_c3trans_v3trans_00_fixed20_t40_r0.log"
+      },
+      "metrics": {
+        "frames": 3143,
+        "janky": 8,
+        "jank_pct": 0.255,
+        "swipes_completed": 1,
+        "first_swipe_uptime": 9984.82,
+        "first_swipe_offset_s": 2.65,
+        "first_second_jank_pct": null,
+        "action_timing_err_median_s": 1.35,
+        "action_timing_err_p95_s": 1.35,
+        "cap_pct_min": 58.72,
+        "cap_pct_max": 58.72,
+        "cap_pct_mean": 58.72,
+        "quiet_max_C": 40.234,
+        "quiet_start_C": 39.925,
+        "completed_tokens": 717,
+        "effective_tps": 17.756,
+        "running_seconds": 0,
+        "running_tps": null,
+        "npu_returncode": 75,
+        "npu_exited_early": false,
+        "signed_htp_runs": 4,
+        "rpc_errors": []
+      }
+    },
+    {
+      "tag": "c3trans_v3trans_01_fixed40_t40_r0",
+      "arm": "fixed40",
+      "fixed_ms": 40,
+      "scene": "trans",
+      "init_temp_target": 40.0,
+      "start_quiet": 39.901,
+      "duration_s": 30,
+      "phase_offset_s": 0,
+      "swipe_t": 2.0,
+      "foreground": "com.taobao.idlefish",
+      "refresh_hz": 120.0,
+      "focus": "mCurrentFocus=Window{a1b7285 u0 com.taobao.idlefish/com.taobao.idlefish.maincontainer.activity.MainActivity type=1 }",
+      "control_start_uptime": 10123.77,
+      "sampler_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_01_fixed40_t40_r0.csv",
+      "fg_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_01_fixed40_t40_r0_fg.csv",
+      "actions_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_01_fixed40_t40_r0_actions.csv",
+      "phases": [
+        {
+          "name": "condition",
+          "start": 10072.05,
+          "end": 10107.32
+        },
+        {
+          "name": "control",
+          "start": 10124.54,
+          "end": 10159.61
+        },
+        {
+          "name": "recovery",
+          "start": 10160.27,
+          "end": 10177.98
+        }
+      ],
+      "npu": {
+        "returncode": 75,
+        "exited_early": false,
+        "events": [
+          [
+            10126.985,
+            40
+          ],
+          [
+            10142.242,
+            40
+          ],
+          [
+            10155.743,
+            -1
+          ]
+        ],
+        "completed_decode_tokens": 239,
+        "prefill_s": [
+          0.083
+        ],
+        "signed_htp_runs": 2,
+        "rpc_errors": [],
+        "device_log": "/data/local/tmp/heatinfer_pace_c3trans_v3trans_01_fixed40_t40_r0.log"
+      },
+      "metrics": {
+        "frames": 3013,
+        "janky": 5,
+        "jank_pct": 0.166,
+        "swipes_completed": 1,
+        "first_swipe_uptime": 10126.91,
+        "first_swipe_offset_s": 2.37,
+        "first_second_jank_pct": 0.0,
+        "action_timing_err_median_s": 1.14,
+        "action_timing_err_p95_s": 1.14,
+        "cap_pct_min": 58.72,
+        "cap_pct_max": 58.72,
+        "cap_pct_mean": 58.72,
+        "quiet_max_C": 40.503,
+        "quiet_start_C": 40.234,
+        "completed_tokens": 239,
+        "effective_tps": 6.815,
+        "running_seconds": 0,
+        "running_tps": null,
+        "npu_returncode": 75,
+        "npu_exited_early": false,
+        "signed_htp_runs": 2,
+        "rpc_errors": []
+      }
+    },
+    {
+      "tag": "c3trans_v3trans_02_fixed80_t40_r0",
+      "arm": "fixed80",
+      "fixed_ms": 80,
+      "scene": "trans",
+      "init_temp_target": 40.0,
+      "start_quiet": 40.009,
+      "duration_s": 30,
+      "phase_offset_s": 0,
+      "swipe_t": 2.0,
+      "foreground": "com.taobao.idlefish",
+      "refresh_hz": 120.0,
+      "focus": "mCurrentFocus=Window{2503ae2 u0 com.taobao.idlefish/com.taobao.idlefish.maincontainer.activity.MainActivity type=1 }",
+      "control_start_uptime": 10231.57,
+      "sampler_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_02_fixed80_t40_r0.csv",
+      "fg_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_02_fixed80_t40_r0_fg.csv",
+      "actions_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_02_fixed80_t40_r0_actions.csv",
+      "phases": [
+        {
+          "name": "condition",
+          "start": 10207.81,
+          "end": 10216.08
+        },
+        {
+          "name": "control",
+          "start": 10232.22,
+          "end": 10268.22
+        },
+        {
+          "name": "recovery",
+          "start": 10268.84,
+          "end": 10285.48
+        }
+      ],
+      "npu": {
+        "returncode": 75,
+        "exited_early": false,
+        "events": [
+          [
+            10234.694,
+            80
+          ],
+          [
+            10259.785,
+            80
+          ],
+          [
+            10264.594,
+            -1
+          ]
+        ],
+        "completed_decode_tokens": 239,
+        "prefill_s": [
+          0.124
+        ],
+        "signed_htp_runs": 2,
+        "rpc_errors": [],
+        "device_log": "/data/local/tmp/heatinfer_pace_c3trans_v3trans_02_fixed80_t40_r0.log"
+      },
+      "metrics": {
+        "frames": 3071,
+        "janky": 5,
+        "jank_pct": 0.163,
+        "swipes_completed": 1,
+        "first_swipe_uptime": 10234.54,
+        "first_swipe_offset_s": 2.32,
+        "first_second_jank_pct": 11.111,
+        "action_timing_err_median_s": 0.97,
+        "action_timing_err_p95_s": 0.97,
+        "cap_pct_min": 58.72,
+        "cap_pct_max": 58.72,
+        "cap_pct_mean": 58.72,
+        "quiet_max_C": 40.304,
+        "quiet_start_C": 39.901,
+        "completed_tokens": 239,
+        "effective_tps": 6.639,
+        "running_seconds": 0,
+        "running_tps": null,
+        "npu_returncode": 75,
+        "npu_exited_early": false,
+        "signed_htp_runs": 2,
+        "rpc_errors": []
+      }
+    },
+    {
+      "tag": "c3trans_v3trans_03_fixed20_t40_r1",
+      "arm": "fixed20",
+      "fixed_ms": 20,
+      "scene": "trans",
+      "init_temp_target": 40.0,
+      "start_quiet": 39.97,
+      "duration_s": 30,
+      "phase_offset_s": 0,
+      "swipe_t": 2.0,
+      "foreground": "com.taobao.idlefish",
+      "refresh_hz": 120.0,
+      "focus": "mCurrentFocus=Window{113a8f u0 com.taobao.idlefish/com.taobao.idlefish.maincontainer.activity.MainActivity type=1 }",
+      "control_start_uptime": 10335.54,
+      "sampler_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_03_fixed20_t40_r1.csv",
+      "fg_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_03_fixed20_t40_r1_fg.csv",
+      "actions_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_03_fixed20_t40_r1_actions.csv",
+      "phases": [
+        {
+          "name": "condition",
+          "start": 10310.96,
+          "end": 10319.78
+        },
+        {
+          "name": "control",
+          "start": 10336.19,
+          "end": 10373.76
+        },
+        {
+          "name": "recovery",
+          "start": 10374.84,
+          "end": 10391.55
+        }
+      ],
+      "npu": {
+        "returncode": 75,
+        "exited_early": false,
+        "events": [
+          [
+            10338.683,
+            20
+          ],
+          [
+            10348.472,
+            20
+          ],
+          [
+            10358.276,
+            20
+          ],
+          [
+            10368.07,
+            20
+          ],
+          [
+            10370.006,
+            -1
+          ]
+        ],
+        "completed_decode_tokens": 717,
+        "prefill_s": [
+          0.062,
+          0.063,
+          0.062
+        ],
+        "signed_htp_runs": 4,
+        "rpc_errors": [],
+        "device_log": "/data/local/tmp/heatinfer_pace_c3trans_v3trans_03_fixed20_t40_r1.log"
+      },
+      "metrics": {
+        "frames": 3041,
+        "janky": 4,
+        "jank_pct": 0.132,
+        "swipes_completed": 1,
+        "first_swipe_uptime": 10338.82,
+        "first_swipe_offset_s": 2.63,
+        "first_second_jank_pct": null,
+        "action_timing_err_median_s": 1.28,
+        "action_timing_err_p95_s": 1.28,
+        "cap_pct_min": 58.72,
+        "cap_pct_max": 58.72,
+        "cap_pct_mean": 58.72,
+        "quiet_max_C": 40.522,
+        "quiet_start_C": 39.876,
+        "completed_tokens": 717,
+        "effective_tps": 19.084,
+        "running_seconds": 0,
+        "running_tps": null,
+        "npu_returncode": 75,
+        "npu_exited_early": false,
+        "signed_htp_runs": 4,
+        "rpc_errors": []
+      }
+    },
+    {
+      "tag": "c3trans_v3trans_04_fixed40_t40_r1",
+      "arm": "fixed40",
+      "fixed_ms": 40,
+      "scene": "trans",
+      "init_temp_target": 40.0,
+      "start_quiet": 40.067,
+      "duration_s": 30,
+      "phase_offset_s": 0,
+      "swipe_t": 2.0,
+      "foreground": "com.taobao.idlefish",
+      "refresh_hz": 120.0,
+      "focus": "mCurrentFocus=Window{75c3611 u0 com.taobao.idlefish/com.taobao.idlefish.maincontainer.activity.MainActivity type=1 }",
+      "control_start_uptime": 10451.04,
+      "sampler_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_04_fixed40_t40_r1.csv",
+      "fg_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_04_fixed40_t40_r1_fg.csv",
+      "actions_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_04_fixed40_t40_r1_actions.csv",
+      "phases": [
+        {
+          "name": "condition",
+          "start": 10419.47,
+          "end": 10435.15
+        },
+        {
+          "name": "control",
+          "start": 10451.75,
+          "end": 10489.05
+        },
+        {
+          "name": "recovery",
+          "start": 10490.27,
+          "end": 10508.82
+        }
+      ],
+      "npu": {
+        "returncode": 75,
+        "exited_early": false,
+        "events": [
+          [
+            10454.379,
+            40
+          ],
+          [
+            10469.632,
+            40
+          ],
+          [
+            10484.883,
+            40
+          ],
+          [
+            10484.943,
+            -1
+          ]
+        ],
+        "completed_decode_tokens": 478,
+        "prefill_s": [
+          0.082,
+          0.083
+        ],
+        "signed_htp_runs": 3,
+        "rpc_errors": [],
+        "device_log": "/data/local/tmp/heatinfer_pace_c3trans_v3trans_04_fixed40_t40_r1.log"
+      },
+      "metrics": {
+        "frames": 3086,
+        "janky": 3,
+        "jank_pct": 0.097,
+        "swipes_completed": 1,
+        "first_swipe_uptime": 10454.48,
+        "first_swipe_offset_s": 2.73,
+        "first_second_jank_pct": 0.0,
+        "action_timing_err_median_s": 1.44,
+        "action_timing_err_p95_s": 1.44,
+        "cap_pct_min": 58.72,
+        "cap_pct_max": 58.72,
+        "cap_pct_mean": 58.72,
+        "quiet_max_C": 40.349,
+        "quiet_start_C": 39.894,
+        "completed_tokens": 478,
+        "effective_tps": 12.815,
+        "running_seconds": 0,
+        "running_tps": null,
+        "npu_returncode": 75,
+        "npu_exited_early": false,
+        "signed_htp_runs": 3,
+        "rpc_errors": []
+      }
+    },
+    {
+      "tag": "c3trans_v3trans_05_fixed80_t40_r1",
+      "arm": "fixed80",
+      "fixed_ms": 80,
+      "scene": "trans",
+      "init_temp_target": 40.0,
+      "start_quiet": 39.97,
+      "duration_s": 30,
+      "phase_offset_s": 0,
+      "swipe_t": 2.0,
+      "foreground": "com.taobao.idlefish",
+      "refresh_hz": 120.0,
+      "focus": "mCurrentFocus=Window{3e5eefc u0 com.taobao.idlefish/com.taobao.idlefish.maincontainer.activity.MainActivity type=1 }",
+      "control_start_uptime": 10569.58,
+      "sampler_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_05_fixed80_t40_r1.csv",
+      "fg_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_05_fixed80_t40_r1_fg.csv",
+      "actions_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_05_fixed80_t40_r1_actions.csv",
+      "phases": [
+        {
+          "name": "condition",
+          "start": 10538.26,
+          "end": 10548.02
+        },
+        {
+          "name": "control",
+          "start": 10570.83,
+          "end": 10603.32
+        },
+        {
+          "name": "recovery",
+          "start": 10603.44,
+          "end": 10619.54
+        }
+      ],
+      "npu": {
+        "returncode": 75,
+        "exited_early": false,
+        "events": [
+          [
+            10573.912,
+            80
+          ],
+          [
+            10599.003,
+            80
+          ],
+          [
+            10600.884,
+            -1
+          ]
+        ],
+        "completed_decode_tokens": 239,
+        "prefill_s": [
+          0.123
+        ],
+        "signed_htp_runs": 2,
+        "rpc_errors": [],
+        "device_log": "/data/local/tmp/heatinfer_pace_c3trans_v3trans_05_fixed80_t40_r1.log"
+      },
+      "metrics": {
+        "frames": 2777,
+        "janky": 3,
+        "jank_pct": 0.108,
+        "swipes_completed": 1,
+        "first_swipe_uptime": 10574.09,
+        "first_swipe_offset_s": 3.26,
+        "first_second_jank_pct": 0.0,
+        "action_timing_err_median_s": 2.51,
+        "action_timing_err_p95_s": 2.51,
+        "cap_pct_min": 58.72,
+        "cap_pct_max": 58.72,
+        "cap_pct_mean": 58.72,
+        "quiet_max_C": 40.131,
+        "quiet_start_C": 39.808,
+        "completed_tokens": 239,
+        "effective_tps": 7.356,
+        "running_seconds": 0,
+        "running_tps": null,
+        "npu_returncode": 75,
+        "npu_exited_early": false,
+        "signed_htp_runs": 2,
+        "rpc_errors": []
+      }
+    },
+    {
+      "tag": "c3trans_v3trans_06_fixed20_t40_r2",
+      "arm": "fixed20",
+      "fixed_ms": 20,
+      "scene": "trans",
+      "init_temp_target": 40.0,
+      "start_quiet": 40.035,
+      "duration_s": 30,
+      "phase_offset_s": 0,
+      "swipe_t": 2.0,
+      "foreground": "com.taobao.idlefish",
+      "refresh_hz": 120.0,
+      "focus": "mCurrentFocus=Window{649c60e u0 com.taobao.idlefish/com.taobao.idlefish.maincontainer.activity.MainActivity type=1 }",
+      "control_start_uptime": 10655.77,
+      "sampler_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_06_fixed20_t40_r2.csv",
+      "fg_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_06_fixed20_t40_r2_fg.csv",
+      "actions_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_06_fixed20_t40_r2_actions.csv",
+      "phases": [
+        {
+          "name": "condition",
+          "start": 10639.42,
+          "end": 10645.0
+        },
+        {
+          "name": "control",
+          "start": 10655.87,
+          "end": 10687.85
+        },
+        {
+          "name": "recovery",
+          "start": 10687.94,
+          "end": 10703.55
+        }
+      ],
+      "npu": {
+        "returncode": 75,
+        "exited_early": false,
+        "events": [
+          [
+            10657.151,
+            20
+          ],
+          [
+            10666.753,
+            20
+          ],
+          [
+            10676.427,
+            20
+          ],
+          [
+            10686.078,
+            20
+          ],
+          [
+            10686.5,
+            -1
+          ]
+        ],
+        "completed_decode_tokens": 717,
+        "prefill_s": [
+          0.062,
+          0.061,
+          0.063
+        ],
+        "signed_htp_runs": 4,
+        "rpc_errors": [],
+        "device_log": "/data/local/tmp/heatinfer_pace_c3trans_v3trans_06_fixed20_t40_r2.log"
+      },
+      "metrics": {
+        "frames": 2586,
+        "janky": 9,
+        "jank_pct": 0.348,
+        "swipes_completed": 1,
+        "first_swipe_uptime": 10657.92,
+        "first_swipe_offset_s": 2.05,
+        "first_second_jank_pct": 0.0,
+        "action_timing_err_median_s": 0.15,
+        "action_timing_err_p95_s": 0.15,
+        "cap_pct_min": 58.72,
+        "cap_pct_max": 58.72,
+        "cap_pct_mean": 58.72,
+        "quiet_max_C": 40.668,
+        "quiet_start_C": 39.996,
+        "completed_tokens": 717,
+        "effective_tps": 22.42,
+        "running_seconds": 0,
+        "running_tps": null,
+        "npu_returncode": 75,
+        "npu_exited_early": false,
+        "signed_htp_runs": 4,
+        "rpc_errors": []
+      }
+    },
+    {
+      "tag": "c3trans_v3trans_07_fixed40_t40_r2",
+      "arm": "fixed40",
+      "fixed_ms": 40,
+      "scene": "trans",
+      "init_temp_target": 40.0,
+      "start_quiet": 40.093,
+      "duration_s": 30,
+      "phase_offset_s": 0,
+      "swipe_t": 2.0,
+      "foreground": "com.taobao.idlefish",
+      "refresh_hz": 120.0,
+      "focus": "mCurrentFocus=Window{f627a5b u0 com.taobao.idlefish/com.taobao.idlefish.maincontainer.activity.MainActivity type=1 }",
+      "control_start_uptime": 10770.47,
+      "sampler_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_07_fixed40_t40_r2.csv",
+      "fg_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_07_fixed40_t40_r2_fg.csv",
+      "actions_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_07_fixed40_t40_r2_actions.csv",
+      "phases": [
+        {
+          "name": "condition",
+          "start": 10722.63,
+          "end": 10759.04
+        },
+        {
+          "name": "control",
+          "start": 10770.58,
+          "end": 10803.3
+        },
+        {
+          "name": "recovery",
+          "start": 10803.38,
+          "end": 10818.57
+        }
+      ],
+      "npu": {
+        "returncode": 75,
+        "exited_early": false,
+        "events": [
+          [
+            10771.863,
+            40
+          ],
+          [
+            10787.018,
+            40
+          ],
+          [
+            10802.109,
+            -1
+          ]
+        ],
+        "completed_decode_tokens": 478,
+        "prefill_s": [
+          0.083,
+          0.083
+        ],
+        "signed_htp_runs": 3,
+        "rpc_errors": [],
+        "device_log": "/data/local/tmp/heatinfer_pace_c3trans_v3trans_07_fixed40_t40_r2.log"
+      },
+      "metrics": {
+        "frames": 2585,
+        "janky": 6,
+        "jank_pct": 0.232,
+        "swipes_completed": 1,
+        "first_swipe_uptime": 10772.58,
+        "first_swipe_offset_s": 2.0,
+        "first_second_jank_pct": 100.0,
+        "action_timing_err_median_s": 0.11,
+        "action_timing_err_p95_s": 0.11,
+        "cap_pct_min": 58.72,
+        "cap_pct_max": 58.72,
+        "cap_pct_mean": 58.72,
+        "quiet_max_C": 40.458,
+        "quiet_start_C": 39.882,
+        "completed_tokens": 478,
+        "effective_tps": 14.609,
+        "running_seconds": 0,
+        "running_tps": null,
+        "npu_returncode": 75,
+        "npu_exited_early": false,
+        "signed_htp_runs": 3,
+        "rpc_errors": []
+      }
+    },
+    {
+      "tag": "c3trans_v3trans_08_fixed80_t40_r2",
+      "arm": "fixed80",
+      "fixed_ms": 80,
+      "scene": "trans",
+      "init_temp_target": 40.0,
+      "start_quiet": 40.067,
+      "duration_s": 30,
+      "phase_offset_s": 0,
+      "swipe_t": 2.0,
+      "foreground": "com.taobao.idlefish",
+      "refresh_hz": 120.0,
+      "focus": "mCurrentFocus=Window{81d14f7 u0 com.taobao.idlefish/com.taobao.idlefish.maincontainer.activity.MainActivity type=1 }",
+      "control_start_uptime": 10883.06,
+      "sampler_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_08_fixed80_t40_r2.csv",
+      "fg_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_08_fixed80_t40_r2_fg.csv",
+      "actions_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_08_fixed80_t40_r2_actions.csv",
+      "phases": [
+        {
+          "name": "condition",
+          "start": 10838.1,
+          "end": 10872.03
+        },
+        {
+          "name": "control",
+          "start": 10883.16,
+          "end": 10929.83
+        },
+        {
+          "name": "recovery",
+          "start": 10934.34,
+          "end": 10953.72
+        }
+      ],
+      "npu": {
+        "returncode": 75,
+        "exited_early": true,
+        "events": [
+          [
+            10884.479,
+            80
+          ],
+          [
+            10909.486,
+            80
+          ]
+        ],
+        "completed_decode_tokens": 239,
+        "prefill_s": [
+          0.131
+        ],
+        "signed_htp_runs": 2,
+        "rpc_errors": [],
+        "device_log": "/data/local/tmp/heatinfer_pace_c3trans_v3trans_08_fixed80_t40_r2.log"
+      },
+      "metrics": {
+        "frames": 3741,
+        "janky": 11,
+        "jank_pct": 0.294,
+        "swipes_completed": 1,
+        "first_swipe_uptime": 10885.14,
+        "first_swipe_offset_s": 1.98,
+        "action_timing_err_median_s": 0.08,
+        "action_timing_err_p95_s": 0.08,
+        "cap_pct_min": 58.72,
+        "cap_pct_max": 58.72,
+        "cap_pct_mean": 58.72,
+        "quiet_max_C": 40.451,
+        "quiet_start_C": 39.894,
+        "completed_tokens": 239,
+        "effective_tps": 5.121,
+        "running_seconds": 0,
+        "running_tps": null,
+        "npu_returncode": 75,
+        "npu_exited_early": true,
+        "signed_htp_runs": 2,
+        "rpc_errors": []
+      }
+    }
+  ],
+  "note": "B_low 仍为 None (低 cap 态未验证, exit=41.0 > 窗口 40.6); B 为高 cap 转场预留, 用于 cap=58.72% 时的 headroom 调度"
+}

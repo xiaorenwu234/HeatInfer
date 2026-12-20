@@ -1,0 +1,131 @@
+{
+ "description": "C3 formal1 统计复核 (修正零吞吐分层排除)",
+ "eval_source": "c3_eval_formal1.json",
+ "n_rounds": 77,
+ "n_complete_blocks": 12,
+ "layer_table": [
+  {
+   "scene": "burst",
+   "init_temp": 40.0,
+   "n_blocks": 3,
+   "headroom_mean_tps": 2.595,
+   "m3_mean_tps": 2.603,
+   "ratio_minus_one": -0.0031,
+   "blocks": [
+    "formal_burst_06",
+    "formal_burst_08",
+    "formal_burst_10"
+   ]
+  },
+  {
+   "scene": "burst",
+   "init_temp": 40.6,
+   "n_blocks": 3,
+   "headroom_mean_tps": 0.0,
+   "m3_mean_tps": 0.4203,
+   "ratio_minus_one": -1.0,
+   "blocks": [
+    "formal_burst_07",
+    "formal_burst_09",
+    "formal_burst_11"
+   ]
+  },
+  {
+   "scene": "read",
+   "init_temp": 40.0,
+   "n_blocks": 3,
+   "headroom_mean_tps": 4.3563,
+   "m3_mean_tps": 3.9283,
+   "ratio_minus_one": 0.109,
+   "blocks": [
+    "formal_read_00",
+    "formal_read_02",
+    "formal_read_04"
+   ]
+  },
+  {
+   "scene": "read",
+   "init_temp": 40.6,
+   "n_blocks": 3,
+   "headroom_mean_tps": 0.8627,
+   "m3_mean_tps": 2.6063,
+   "ratio_minus_one": -0.669,
+   "blocks": [
+    "formal_read_01",
+    "formal_read_03",
+    "formal_read_05"
+   ]
+  }
+ ],
+ "corrected_ratio": {
+  "method": "ratio-of-grand-means (层等权, 先层内平均再汇总求比)",
+  "mean_ratio_minus_one": -0.1825,
+  "ci_lo": -0.3608,
+  "ci_hi": 0.1326,
+  "n_blocks": 12,
+  "n_layers": 4
+ },
+ "absolute_diff": {
+  "mean_diff_tps": -0.436,
+  "ci_lo": -1.08,
+  "ci_hi": 0.2268
+ },
+ "old_bug": {
+  "description": "旧版 valid_layers 排除含 b=0 的整层",
+  "n_valid_layers": 2,
+  "valid_layer_keys": [
+   [
+    "burst",
+    40.0
+   ],
+   [
+    "read",
+    40.0
+   ]
+  ],
+  "n_blocks_used": 6,
+  "biased_mean_ratio": 0.0801,
+  "note": "仅 6 个低初温区组, 高温层全丢, 正结果被人为放大"
+ },
+ "decision_stats": {
+  "headroom": {
+   "n_rounds": 13,
+   "n_decisions": 573,
+   "n_pause": 527,
+   "pause_rate": 0.9197,
+   "gear_run_counts": {
+    "10": 46
+   }
+  },
+  "m3": {
+   "n_rounds": 13,
+   "n_decisions": 571,
+   "n_pause": 448,
+   "pause_rate": 0.7846,
+   "gear_run_counts": {
+    "10": 3,
+    "20": 15,
+    "40": 24,
+    "80": 81
+   }
+  }
+ },
+ "fixed_arm_thermal": {
+  "fixed10": {
+   "n_rounds": 11,
+   "peak_quiet_max": 45.1,
+   "peak_quiet_mean": 44.388,
+   "n_above_41_5": 11,
+   "note": "固定臂无 quiet>=41.5 暂停, 仅 hard_limit 中止"
+  },
+  "fixed20": {
+   "n_rounds": 11,
+   "peak_quiet_max": 44.43,
+   "peak_quiet_mean": 43.866,
+   "n_above_41_5": 11,
+   "note": "固定臂无 quiet>=41.5 暂停, 仅 hard_limit 中止"
+  }
+ },
+ "seed": 20261218,
+ "n_boot": 10000
+}

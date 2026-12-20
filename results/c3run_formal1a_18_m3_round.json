@@ -1,0 +1,364 @@
+{
+  "tag": "c3run_formal1a_18_m3",
+  "arm": "m3",
+  "fixed_ms": null,
+  "scene": "burst",
+  "block_id": "formal_burst_10",
+  "repeat": 2,
+  "init_temp_target": 40.0,
+  "start_quiet": 40.099,
+  "duration_s": 180,
+  "phase_offset_s": 2,
+  "swipe_t": null,
+  "foreground": "com.taobao.idlefish",
+  "refresh_hz": 120.0,
+  "focus": "mCurrentFocus=Window{e156127 u0 com.taobao.idlefish/com.taobao.idlefish.maincontainer.activity.MainActivity type=1 }",
+  "control_start_uptime": 525761.33,
+  "foreground_floor_W": 0.056,
+  "sampler_csv": "/home/xht/HeatInfer/data/c3run_formal1a_18_m3.csv",
+  "fg_csv": "/home/xht/HeatInfer/data/c3run_formal1a_18_m3_fg.csv",
+  "actions_csv": "/home/xht/HeatInfer/data/c3run_formal1a_18_m3_actions.csv",
+  "phases": [
+    {
+      "name": "condition",
+      "start": 525647.55,
+      "end": 525734.83
+    },
+    {
+      "name": "control",
+      "start": 525762.41,
+      "end": 525944.97
+    },
+    {
+      "name": "recovery",
+      "start": 525945.08,
+      "end": 525976.29
+    }
+  ],
+  "npu": {
+    "returncode": 75,
+    "exited_early": false,
+    "events": [
+      [
+        525765.032,
+        80
+      ],
+      [
+        525769.234,
+        40
+      ],
+      [
+        525772.777,
+        20
+      ],
+      [
+        525779.136,
+        80
+      ],
+      [
+        525783.985,
+        -1
+      ],
+      [
+        525785.944,
+        80
+      ],
+      [
+        525793.963,
+        -1
+      ],
+      [
+        525805.87,
+        80
+      ],
+      [
+        525809.988,
+        40
+      ],
+      [
+        525813.938,
+        80
+      ],
+      [
+        525815.634,
+        80
+      ],
+      [
+        525817.874,
+        -1
+      ],
+      [
+        525825.93,
+        80
+      ],
+      [
+        525830.047,
+        -1
+      ]
+    ],
+    "completed_decode_tokens": 478,
+    "prefill_s": [
+      0.129,
+      0.128
+    ],
+    "signed_htp_runs": 3,
+    "rpc_errors": [],
+    "device_log": "/data/local/tmp/heatinfer_pace_c3run_formal1a_18_m3.log"
+  },
+  "abort_reason": null,
+  "gear_segments": [
+    {
+      "start": 525761.33,
+      "end": 525766.06,
+      "gear": 80
+    },
+    {
+      "start": 525766.06,
+      "end": 525770.91,
+      "gear": 40
+    },
+    {
+      "start": 525770.91,
+      "end": 525772.62,
+      "gear": 20
+    },
+    {
+      "start": 525772.62,
+      "end": 525775.84,
+      "gear": 20
+    },
+    {
+      "start": 525775.84,
+      "end": 525780.86,
+      "gear": 80
+    },
+    {
+      "start": 525780.86,
+      "end": 525784.2,
+      "gear": -1
+    },
+    {
+      "start": 525784.2,
+      "end": 525788.91,
+      "gear": 80
+    },
+    {
+      "start": 525788.91,
+      "end": 525792.43,
+      "gear": 80
+    },
+    {
+      "start": 525792.43,
+      "end": 525795.81,
+      "gear": -1
+    },
+    {
+      "start": 525795.81,
+      "end": 525800.89,
+      "gear": -1
+    },
+    {
+      "start": 525800.89,
+      "end": 525804.11,
+      "gear": -1
+    },
+    {
+      "start": 525804.11,
+      "end": 525808.86,
+      "gear": 80
+    },
+    {
+      "start": 525808.86,
+      "end": 525812.27,
+      "gear": 40
+    },
+    {
+      "start": 525812.27,
+      "end": 525815.7,
+      "gear": 80
+    },
+    {
+      "start": 525815.7,
+      "end": 525820.73,
+      "gear": -1
+    },
+    {
+      "start": 525820.73,
+      "end": 525824.03,
+      "gear": -1
+    },
+    {
+      "start": 525824.03,
+      "end": 525828.89,
+      "gear": 80
+    },
+    {
+      "start": 525828.89,
+      "end": 525832.4,
+      "gear": -1
+    },
+    {
+      "start": 525832.4,
+      "end": 525835.74,
+      "gear": -1
+    },
+    {
+      "start": 525835.74,
+      "end": 525840.58,
+      "gear": -1
+    },
+    {
+      "start": 525840.58,
+      "end": 525843.82,
+      "gear": -1
+    },
+    {
+      "start": 525843.82,
+      "end": 525848.77,
+      "gear": -1
+    },
+    {
+      "start": 525848.77,
+      "end": 525852.03,
+      "gear": -1
+    },
+    {
+      "start": 525852.03,
+      "end": 525857.03,
+      "gear": -1
+    },
+    {
+      "start": 525857.03,
+      "end": 525860.32,
+      "gear": -1
+    },
+    {
+      "start": 525860.32,
+      "end": 525863.57,
+      "gear": -1
+    },
+    {
+      "start": 525863.57,
+      "end": 525868.51,
+      "gear": -1
+    },
+    {
+      "start": 525868.51,
+      "end": 525871.83,
+      "gear": -1
+    },
+    {
+      "start": 525871.83,
+      "end": 525876.77,
+      "gear": -1
+    },
+    {
+      "start": 525876.77,
+      "end": 525880.01,
+      "gear": -1
+    },
+    {
+      "start": 525880.01,
+      "end": 525883.43,
+      "gear": -1
+    },
+    {
+      "start": 525883.43,
+      "end": 525888.34,
+      "gear": -1
+    },
+    {
+      "start": 525888.34,
+      "end": 525891.69,
+      "gear": -1
+    },
+    {
+      "start": 525891.69,
+      "end": 525896.72,
+      "gear": -1
+    },
+    {
+      "start": 525896.72,
+      "end": 525900.16,
+      "gear": -1
+    },
+    {
+      "start": 525900.16,
+      "end": 525904.91,
+      "gear": -1
+    },
+    {
+      "start": 525904.91,
+      "end": 525908.09,
+      "gear": -1
+    },
+    {
+      "start": 525908.09,
+      "end": 525911.44,
+      "gear": -1
+    },
+    {
+      "start": 525911.44,
+      "end": 525916.52,
+      "gear": -1
+    },
+    {
+      "start": 525916.52,
+      "end": 525919.93,
+      "gear": -1
+    },
+    {
+      "start": 525919.93,
+      "end": 525924.83,
+      "gear": -1
+    },
+    {
+      "start": 525924.83,
+      "end": 525928.08,
+      "gear": -1
+    },
+    {
+      "start": 525928.08,
+      "end": 525933.12,
+      "gear": -1
+    },
+    {
+      "start": 525933.12,
+      "end": 525936.41,
+      "gear": -1
+    },
+    {
+      "start": 525936.41,
+      "end": 525941.71,
+      "gear": -1
+    }
+  ],
+  "timing": {
+    "tick_interval_median_s": 4.01,
+    "compute_ms_p95": 6.25,
+    "comm_ms_p95": 272.51,
+    "n_ticks": 44
+  },
+  "metrics": {
+    "frames": 10142,
+    "janky": 168,
+    "jank_pct": 1.656,
+    "swipes_completed": 90,
+    "first_swipe_uptime": 525768.43,
+    "first_swipe_offset_s": 6.02,
+    "first_second_jank_pct": 0.971,
+    "action_timing_err_median_s": 0.14,
+    "action_timing_err_p95_s": 0.17,
+    "cap_pct_min": 51.74,
+    "cap_pct_max": 58.72,
+    "cap_pct_mean": 53.19,
+    "quiet_max_C": 41.462,
+    "quiet_start_C": 40.221,
+    "completed_tokens": 478,
+    "effective_tps": 2.618,
+    "npu_returncode": 75,
+    "npu_exited_early": false,
+    "signed_htp_runs": 3,
+    "rpc_errors": []
+  }
+}

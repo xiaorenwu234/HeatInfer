@@ -1,0 +1,320 @@
+{
+  "tag": "c3run_formal1a_24_headroom",
+  "arm": "headroom",
+  "fixed_ms": null,
+  "scene": "burst",
+  "block_id": "formal_burst_11",
+  "repeat": 2,
+  "init_temp_target": 40.6,
+  "start_quiet": 40.699,
+  "duration_s": 180,
+  "phase_offset_s": 3,
+  "swipe_t": null,
+  "foreground": "com.taobao.idlefish",
+  "refresh_hz": 120.0,
+  "focus": "mCurrentFocus=Window{e137fba u0 com.taobao.idlefish/com.taobao.idlefish.maincontainer.activity.MainActivity type=1 }",
+  "control_start_uptime": 528346.34,
+  "foreground_floor_W": 0.058,
+  "sampler_csv": "/home/xht/HeatInfer/data/c3run_formal1a_24_headroom.csv",
+  "fg_csv": "/home/xht/HeatInfer/data/c3run_formal1a_24_headroom_fg.csv",
+  "actions_csv": "/home/xht/HeatInfer/data/c3run_formal1a_24_headroom_actions.csv",
+  "phases": [
+    {
+      "name": "condition",
+      "start": 528041.94,
+      "end": 528326.37
+    },
+    {
+      "name": "control",
+      "start": 528346.45,
+      "end": 528528.8
+    },
+    {
+      "name": "recovery",
+      "start": 528528.89,
+      "end": 528559.9
+    }
+  ],
+  "npu": {
+    "returncode": 75,
+    "exited_early": false,
+    "events": [
+      [
+        528347.886,
+        80
+      ],
+      [
+        528352.58,
+        -1
+      ],
+      [
+        528354.921,
+        10
+      ],
+      [
+        528358.974,
+        -1
+      ]
+    ],
+    "completed_decode_tokens": 0,
+    "prefill_s": [],
+    "signed_htp_runs": 1,
+    "rpc_errors": [],
+    "device_log": "/data/local/tmp/heatinfer_pace_c3run_formal1a_24_headroom.log"
+  },
+  "abort_reason": null,
+  "gear_segments": [
+    {
+      "start": 528346.34,
+      "end": 528350.03,
+      "gear": 80
+    },
+    {
+      "start": 528350.03,
+      "end": 528353.13,
+      "gear": -1
+    },
+    {
+      "start": 528353.13,
+      "end": 528356.45,
+      "gear": 10
+    },
+    {
+      "start": 528356.45,
+      "end": 528361.55,
+      "gear": -1
+    },
+    {
+      "start": 528361.55,
+      "end": 528364.94,
+      "gear": -1
+    },
+    {
+      "start": 528364.94,
+      "end": 528369.89,
+      "gear": -1
+    },
+    {
+      "start": 528369.89,
+      "end": 528373.19,
+      "gear": -1
+    },
+    {
+      "start": 528373.19,
+      "end": 528376.51,
+      "gear": -1
+    },
+    {
+      "start": 528376.51,
+      "end": 528381.55,
+      "gear": -1
+    },
+    {
+      "start": 528381.55,
+      "end": 528384.95,
+      "gear": -1
+    },
+    {
+      "start": 528384.95,
+      "end": 528389.8,
+      "gear": -1
+    },
+    {
+      "start": 528389.8,
+      "end": 528393.12,
+      "gear": -1
+    },
+    {
+      "start": 528393.12,
+      "end": 528397.99,
+      "gear": -1
+    },
+    {
+      "start": 528397.99,
+      "end": 528401.37,
+      "gear": -1
+    },
+    {
+      "start": 528401.37,
+      "end": 528404.7,
+      "gear": -1
+    },
+    {
+      "start": 528404.7,
+      "end": 528409.6,
+      "gear": -1
+    },
+    {
+      "start": 528409.6,
+      "end": 528412.82,
+      "gear": -1
+    },
+    {
+      "start": 528412.82,
+      "end": 528417.92,
+      "gear": -1
+    },
+    {
+      "start": 528417.92,
+      "end": 528421.32,
+      "gear": -1
+    },
+    {
+      "start": 528421.32,
+      "end": 528424.54,
+      "gear": -1
+    },
+    {
+      "start": 528424.54,
+      "end": 528429.54,
+      "gear": -1
+    },
+    {
+      "start": 528429.54,
+      "end": 528432.93,
+      "gear": -1
+    },
+    {
+      "start": 528432.93,
+      "end": 528437.7,
+      "gear": -1
+    },
+    {
+      "start": 528437.7,
+      "end": 528441.01,
+      "gear": -1
+    },
+    {
+      "start": 528441.01,
+      "end": 528445.93,
+      "gear": -1
+    },
+    {
+      "start": 528445.93,
+      "end": 528449.22,
+      "gear": -1
+    },
+    {
+      "start": 528449.22,
+      "end": 528453.95,
+      "gear": -1
+    },
+    {
+      "start": 528453.95,
+      "end": 528457.22,
+      "gear": -1
+    },
+    {
+      "start": 528457.22,
+      "end": 528460.55,
+      "gear": -1
+    },
+    {
+      "start": 528460.55,
+      "end": 528465.68,
+      "gear": -1
+    },
+    {
+      "start": 528465.68,
+      "end": 528468.91,
+      "gear": -1
+    },
+    {
+      "start": 528468.91,
+      "end": 528473.67,
+      "gear": -1
+    },
+    {
+      "start": 528473.67,
+      "end": 528477.02,
+      "gear": -1
+    },
+    {
+      "start": 528477.02,
+      "end": 528482.02,
+      "gear": -1
+    },
+    {
+      "start": 528482.02,
+      "end": 528485.35,
+      "gear": -1
+    },
+    {
+      "start": 528485.35,
+      "end": 528488.55,
+      "gear": -1
+    },
+    {
+      "start": 528488.55,
+      "end": 528493.38,
+      "gear": -1
+    },
+    {
+      "start": 528493.38,
+      "end": 528496.74,
+      "gear": -1
+    },
+    {
+      "start": 528496.74,
+      "end": 528501.86,
+      "gear": -1
+    },
+    {
+      "start": 528501.86,
+      "end": 528505.22,
+      "gear": -1
+    },
+    {
+      "start": 528505.22,
+      "end": 528510.1,
+      "gear": -1
+    },
+    {
+      "start": 528510.1,
+      "end": 528513.4,
+      "gear": -1
+    },
+    {
+      "start": 528513.4,
+      "end": 528516.79,
+      "gear": -1
+    },
+    {
+      "start": 528516.79,
+      "end": 528521.88,
+      "gear": -1
+    },
+    {
+      "start": 528521.88,
+      "end": 528526.61,
+      "gear": -1
+    }
+  ],
+  "timing": {
+    "tick_interval_median_s": 4.0,
+    "compute_ms_p95": 5.36,
+    "comm_ms_p95": 167.95,
+    "n_ticks": 44
+  },
+  "metrics": {
+    "frames": 9861,
+    "janky": 191,
+    "jank_pct": 1.937,
+    "swipes_completed": 90,
+    "first_swipe_uptime": 528354.45,
+    "first_swipe_offset_s": 8.0,
+    "action_timing_err_median_s": 0.14,
+    "action_timing_err_p95_s": 0.165,
+    "cap_pct_min": 51.74,
+    "cap_pct_max": 58.72,
+    "cap_pct_mean": 52.31,
+    "quiet_max_C": 41.876,
+    "quiet_start_C": 40.807,
+    "completed_tokens": 0,
+    "effective_tps": 0.0,
+    "npu_returncode": 75,
+    "npu_exited_early": false,
+    "signed_htp_runs": 1,
+    "rpc_errors": []
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "tag": "c3trans_v3trans_01_fixed40_t40_r0",
+  "arm": "fixed40",
+  "fixed_ms": 40,
+  "scene": "trans",
+  "init_temp_target": 40.0,
+  "start_quiet": 39.901,
+  "duration_s": 30,
+  "phase_offset_s": 0,
+  "swipe_t": 2.0,
+  "foreground": "com.taobao.idlefish",
+  "refresh_hz": 120.0,
+  "focus": "mCurrentFocus=Window{a1b7285 u0 com.taobao.idlefish/com.taobao.idlefish.maincontainer.activity.MainActivity type=1 }",
+  "control_start_uptime": 10123.77,
+  "sampler_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_01_fixed40_t40_r0.csv",
+  "fg_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_01_fixed40_t40_r0_fg.csv",
+  "actions_csv": "/home/xht/HeatInfer/data/c3trans_v3trans_01_fixed40_t40_r0_actions.csv",
+  "phases": [
+    {
+      "name": "condition",
+      "start": 10072.05,
+      "end": 10107.32
+    },
+    {
+      "name": "control",
+      "start": 10124.54,
+      "end": 10159.61
+    },
+    {
+      "name": "recovery",
+      "start": 10160.27,
+      "end": 10177.98
+    }
+  ],
+  "npu": {
+    "returncode": 75,
+    "exited_early": false,
+    "events": [
+      [
+        10126.985,
+        40
+      ],
+      [
+        10142.242,
+        40
+      ],
+      [
+        10155.743,
+        -1
+      ]
+    ],
+    "completed_decode_tokens": 239,
+    "prefill_s": [
+      0.083
+    ],
+    "signed_htp_runs": 2,
+    "rpc_errors": [],
+    "device_log": "/data/local/tmp/heatinfer_pace_c3trans_v3trans_01_fixed40_t40_r0.log"
+  },
+  "metrics": {
+    "frames": 3013,
+    "janky": 5,
+    "jank_pct": 0.166,
+    "swipes_completed": 1,
+    "first_swipe_uptime": 10126.91,
+    "first_swipe_offset_s": 2.37,
+    "first_second_jank_pct": 0.0,
+    "action_timing_err_median_s": 1.14,
+    "action_timing_err_p95_s": 1.14,
+    "cap_pct_min": 58.72,
+    "cap_pct_max": 58.72,
+    "cap_pct_mean": 58.72,
+    "quiet_max_C": 40.503,
+    "quiet_start_C": 40.234,
+    "completed_tokens": 239,
+    "effective_tps": 6.815,
+    "running_seconds": 0,
+    "running_tps": null,
+    "npu_returncode": 75,
+    "npu_exited_early": false,
+    "signed_htp_runs": 2,
+    "rpc_errors": []
+  }
+}
